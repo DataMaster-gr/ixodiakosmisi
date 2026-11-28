@@ -211,7 +211,7 @@ def footer():
 <div class="soc"><a href="{IG}" rel="noopener" aria-label="Instagram" title="Instagram">{ic("ig","")}</a><a href="{TT}" rel="noopener" aria-label="TikTok" title="TikTok">{ic("tt","")}</a><a href="{FB}" rel="noopener" aria-label="Facebook" title="Facebook">{ic("fb","")}</a></div></div>
 <div><h4>Υπηρεσίες</h4><ul>{sv}<li><a href="ypiresies.html">Όλες οι υπηρεσίες</a></li></ul></div>
 <div><h4>Η εταιρεία</h4><ul><li><a href="paketa.html">Πακέτα</a></li><li><a href="portfolio.html">Δουλειές μας</a></li><li><a href="asfaleia.html">Ασφάλεια</a></li><li><a href="epoxiaka.html">Εποχιακά</a></li><li><a href="gender-reveal.html">Gender reveal</a></li></ul></div>
-<div><h4>Επικοινωνία</h4><ul><li><a href="tel:{PHONE}">{PHONE_FMT}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{VIBER}">Viber</a> · <a href="{WA}">WhatsApp</a> · <a href="{MSG}">Messenger</a></li><li>Όλη η Αττική και εκτός, κατόπιν συνεννόησης</li></ul></div>
+<div><h4>Επικοινωνία</h4><ul><li><a href="tel:{PHONE}">{PHONE_FMT}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{VIBER}">Viber</a> · <a href="{WA}">WhatsApp</a> · <a href="{MSG}">Messenger</a></li></ul></div>
 </div><div class="legal"><span>© <span id="y">{date.today().year}</span> {NAME}</span><a href="politiki-aporritou.html">Πολιτική απορρήτου</a></div></footer>
 <nav class="callbar" aria-label="Γρήγορη επικοινωνία"><a href="tel:{PHONE}">{ic("phone","")}Κλήση</a><a href="{VIBER}">{ic("viber","")}Viber</a><a href="{WA}">{ic("wa","")}WhatsApp</a></nav>'''
 
