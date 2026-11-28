@@ -1,0 +1,121 @@
+{
+  // mobile menu
+  const b = document.querySelector('.burger'), n = document.getElementById('nav');
+  if (b && n) b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+
+  // seasonal banner: shows the block matching the current month (Dec-Jan Christmas, Mar-Apr Easter, May-Sep summer)
+  const m = new Date().getMonth() + 1;
+  const key = (m === 12 || m === 1) ? 'xmas' : (m >= 3 && m <= 4) ? 'easter' : (m >= 5 && m <= 9) ? 'summer' : 'default';
+  document.querySelectorAll('[data-season]').forEach(el => { el.hidden = el.dataset.season !== key; });
+
+  // gallery filter
+  const chips = document.querySelectorAll('[data-filter]');
+  chips.forEach(c => c.addEventListener('click', () => {
+    const f = c.dataset.filter;
+    chips.forEach(x => x.setAttribute('aria-pressed', x === c));
+    document.querySelectorAll('.gal figure').forEach(fig => { fig.hidden = f !== 'all' && fig.dataset.cat !== f; });
+  }));
+
+  // contact form: prefill package, handle submit
+  const form = document.getElementById('contact-form');
+  if (form) {
+    try {
+      const p = new URLSearchParams(location.search).get('paketo');
+      if (p) { const t = form.querySelector('#msg'); t.value = 'Ενδιαφέρομαι για το πακέτο «' + p + '». '; }
+    } catch (e) {}
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const endpoint = form.dataset.endpoint;
+      const done = msg => { let ok = form.querySelector('.ok'); if (!ok) { ok = document.createElement('p'); ok.className = 'ok'; form.appendChild(ok); } ok.textContent = msg; };
+      if (!endpoint) { done('Προεπισκόπηση: η φόρμα θα συνδεθεί με το email της επιχείρησης στην τελική έκδοση. Μέχρι τότε καλέστε στο 6945 303 729.'); return; }
+      fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(r => { if (!r.ok) throw 0; form.reset(); done('Ευχαριστούμε! Λάβαμε το μήνυμά σας και θα σας καλέσουμε σύντομα.'); })
+        .catch(() => done('Κάτι δεν πήγε καλά. Καλέστε μας στο 6945 303 729 ή στείλτε email στο ixodiakosmisi@yahoo.com.'));
+    });
+  }
+  // hero carousel
+  const sl = document.querySelectorAll('#slides .slide');
+  if (sl.length) {
+    let i = 0, t = null;
+    const dots = document.querySelectorAll('.car .dot');
+    const go = n => { i = (n + sl.length) % sl.length; sl.forEach((s, k) => s.classList.toggle('on', k === i)); dots.forEach((d, k) => d.setAttribute('aria-current', k === i)); };
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const play = () => { if (!still) { clearInterval(t); t = setInterval(() => go(i + 1), 6000); } };
+    dots.forEach(d => d.addEventListener('click', () => { go(+d.dataset.go); play(); }));
+    document.querySelectorAll('[data-car]').forEach(b => b.addEventListener('click', () => { go(i + (b.dataset.car === 'next' ? 1 : -1)); play(); }));
+    const h = document.querySelector('.hero');
+    h.addEventListener('mouseenter', () => clearInterval(t)); h.addEventListener('mouseleave', play);
+    play();
+  }
+  // spectrum divider (variation B): coloured bar clusters + flowing waves. Palette is easy to change below.
+  const SPEC_HUES = [160, 190, 222, 268, 318, 345, 22, 48]; // green, cyan, blue, violet, magenta, red, orange, yellow
+  const hueAt = x => { const p = x * (SPEC_HUES.length - 1), i = Math.floor(p), f = p - i; const a = SPEC_HUES[i], b = SPEC_HUES[Math.min(i + 1, SPEC_HUES.length - 1)]; let d = b - a; if (d < -180) d += 360; return (a + d * f + 360) % 360; };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.spec canvas').forEach(cv => {
+    const ctx = cv.getContext('2d'); let W = 0, H = 0, vis = true, raf = 0;
+    const bumps = [{c: .14, w: .075, f: 1.3, p: 0}, {c: .38, w: .07, f: 1.7, p: 1.4}, {c: .62, w: .08, f: 1.1, p: 2.6}, {c: .86, w: .07, f: 1.5, p: 4.1}];
+    let seeds = [];
+    const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); const n = Math.floor(W / (W < 600 ? 7 : 9)); seeds = Array.from({length: n}, (_, i) => ({f: 2 + ((i * 7919) % 97) / 18, p: ((i * 104729) % 360) / 57})); };
+    const env = (x, t) => bumps.reduce((s, b) => s + (0.72 + 0.28 * Math.sin(t * b.f + b.p)) * Math.exp(-((x - b.c) ** 2) / (2 * b.w * b.w)), 0);
+    const draw = t => {
+      ctx.clearRect(0, 0, W, H); const mid = H / 2, n = seeds.length, step = W / n, bw = Math.max(2, step * .55);
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < n; i++) {
+        const x = (i + .5) / n, e = Math.min(1.1, env(x, t)), j = 0.6 + 0.4 * Math.sin(t * seeds[i].f + seeds[i].p);
+        const h = Math.max(4, H * .48 * e * j), hue = hueAt(x), X = i * step + (step - bw) / 2;
+        const g = ctx.createLinearGradient(0, mid - h, 0, mid + h);
+        g.addColorStop(0, `hsla(${hue},95%,60%,0)`); g.addColorStop(.42, `hsla(${hue},95%,62%,.85)`); g.addColorStop(.5, `hsla(${hue},90%,85%,1)`); g.addColorStop(.58, `hsla(${hue},95%,62%,.85)`); g.addColorStop(1, `hsla(${hue},95%,60%,0)`);
+        ctx.fillStyle = g; ctx.fillRect(X, mid - h, bw, h * 2);
+        if (e > .25) { ctx.fillStyle = `hsla(${hue},95%,60%,${.12 * e})`; ctx.fillRect(X - bw * .6, mid - h * .8, bw * 2.2, h * 1.6); }
+      }
+      const lg = ctx.createLinearGradient(0, 0, W, 0); SPEC_HUES.forEach((h, k) => lg.addColorStop(k / (SPEC_HUES.length - 1), `hsla(${h},90%,75%,.55)`));
+      ctx.strokeStyle = lg; ctx.lineWidth = 1;
+      for (let k = 0; k < 9; k++) {
+        ctx.beginPath();
+        for (let px = 0; px <= W; px += 4) { const x = px / W, a = H * .2 * (0.35 + Math.min(1, env(x, t * .8))); const y = mid + a * Math.sin(x * 11 + t * 1.6 + k * .33) * (0.75 + .25 * Math.sin(t + k)); px ? ctx.lineTo(px, y) : ctx.moveTo(px, y); }
+        ctx.stroke();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    };
+    const loop = ms => { draw(ms / 1000); if (vis && !still) raf = requestAnimationFrame(loop); };
+    size(); draw(1.2);
+    new ResizeObserver(() => { size(); draw(performance.now() / 1000); }).observe(cv);
+    if (!still) new IntersectionObserver(es => { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(loop); }).observe(cv);
+  });
+  // LED equalizer divider (variation C): segmented columns, cyan→blue→violet→magenta, with reflection and peak ghosts
+  const LED_HUES = [188, 205, 222, 250, 275, 300, 292, 278];
+  const ledHue = x => { const p = x * (LED_HUES.length - 1), i = Math.floor(p), f = p - i; return LED_HUES[i] + ((LED_HUES[Math.min(i + 1, LED_HUES.length - 1)] - LED_HUES[i]) * f); };
+  document.querySelectorAll('.leds canvas').forEach(cv => {
+    const ctx = cv.getContext('2d'); let W = 0, H = 0, cols = [], vis = true, raf = 0, last = 0;
+    const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); const n = Math.max(10, Math.floor(W / (W < 600 ? 22 : 34))); cols = Array.from({length: n}, (_, i) => ({f: 1.1 + ((i * 7919) % 89) / 40, p: ((i * 104729) % 360) / 57, v: .3, pk: .3})); };
+    const draw = (t, dt) => {
+      ctx.clearRect(0, 0, W, H);
+      const n = cols.length, gap = W < 600 ? 4 : 6, cw = (W - gap * (n - 1)) / n, seg = W < 600 ? 4 : 5, sg = W < 600 ? 3 : 4, stp = seg + sg;
+      const base = Math.round(H * .64), up = base - 4, maxSeg = Math.floor(up / stp), refl = Math.floor((H - base) / stp);
+      for (let i = 0; i < n; i++) {
+        const c = cols[i], x = i / (n - 1);
+        const wave = .5 + .5 * Math.sin(x * 6.5 - t * 1.9), beat = .5 + .5 * Math.sin(t * c.f * 2.2 + c.p);
+        const target = Math.min(1, .12 + .55 * wave * (.5 + .5 * beat) + .33 * beat * beat);
+        c.v += (target - c.v) * Math.min(1, dt * 9);
+        c.pk = Math.max(c.v, c.pk - dt * .35);
+        const lit = Math.max(1, Math.round(c.v * maxSeg)), peak = Math.round(c.pk * maxSeg) + 3, hue = ledHue(x), X = i * (cw + gap);
+        for (let s = 0; s < maxSeg; s++) {
+          const y = up - (s + 1) * stp + sg;
+          if (s < lit) { const l = 52 + 18 * (s / maxSeg); ctx.fillStyle = `hsl(${hue},92%,${l}%)`; }
+          else if (s < peak) ctx.fillStyle = `hsla(${hue},80%,70%,.09)`;
+          else continue;
+          ctx.fillRect(X, y, cw, seg);
+        }
+        ctx.fillStyle = `hsl(${hue},95%,62%)`; ctx.fillRect(X - gap / 2, base - 3, cw + gap, 3);
+        const rl = Math.min(refl, Math.round(lit * .7));
+        for (let s = 0; s < rl; s++) { ctx.fillStyle = `hsla(${hue},90%,68%,${.38 * (1 - s / Math.max(refl, 1))})`; ctx.fillRect(X, base + 3 + s * stp + sg, cw, seg); }
+      }
+    };
+    const loop = ms => { const t = ms / 1000, dt = Math.min(.05, t - (last || t)); last = t; draw(t, dt); if (vis && !still) raf = requestAnimationFrame(loop); };
+    size(); for (let k = 0; k < 40; k++) draw(1 + k * .03, .03);
+    new ResizeObserver(() => { size(); draw(performance.now() / 1000, .5); }).observe(cv);
+    if (!still) new IntersectionObserver(es => { vis = es[0].isIntersecting; cancelAnimationFrame(raf); last = 0; if (vis) raf = requestAnimationFrame(loop); }).observe(cv);
+  });
+  const y = document.getElementById('y'); if (y) y.textContent = new Date().getFullYear();
+}
