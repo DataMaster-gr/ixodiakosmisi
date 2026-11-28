@@ -293,6 +293,12 @@ def season_banner():
     return out
 
 # ---------------- pages ----------------
+def svc_hero(slug, cr, h1, lead, quote_href="epikoinonia.html"):
+    # one photo per service page: img/<slug>.jpg (replace the file to change the photo)
+    return f'''<section class="hero sub"><div class="slides"><figure class="slide on"><img src="img/{slug}.jpg" alt="{esc(h1)}" fetchpriority="high"></figure></div><div class="shade"></div>
+<div class="in">{crumbs_html(cr)}<h1>{h1}</h1><p class="lead">{lead}</p>
+<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="{quote_href}">Ζήτησε προσφορά</a></div></div></section>'''
+
 def build():
     os.makedirs(OUT, exist_ok=True)
     # HOME
@@ -350,8 +356,7 @@ def build():
         cr = [("Αρχική","index.html"),("Υπηρεσίες","ypiresies.html"),(s["name"], s["slug"]+".html")]
         related = [x for x in SERVICES if x is not s][:3]
         quote = f'<p class="quote" style="margin-top:28px">{s["quote"]}</p>' if s.get("quote") else ""
-        body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>{s["h1"]}</h1><p class="lead">{s["lead"]}</p>
-<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="epikoinonia.html">Ζήτησε προσφορά</a></div></div><div class="ico">{ic(s["icon"],"")}</div></div></section>
+        body = f'''{svc_hero(s["slug"], cr, s["h1"], s["lead"])}
 {PULSE}
 <section class="band" style="padding-top:24px"><div class="wrap two" style="align-items:start"><div class="prose">{s["body"]}{draft(s["draft"]) if s.get("draft") else ""}{quote}</div>
 <div><h2 style="font-size:28px">Τι περιλαμβάνει</h2><ul class="feat" style="grid-template-columns:1fr">{"".join(f"<li><b>{b}</b><span>{t}</span></li>" for b,t in s["feats"])}</ul></div></div></section>
@@ -367,8 +372,7 @@ def build():
     # GENDER REVEAL
     cr = [("Αρχική","index.html"),("Υπηρεσίες","ypiresies.html"),("Gender reveal","gender-reveal.html")]
     grfaq = [("Τι περιλαμβάνει ένα gender reveal;","Μουσική και ήχο με σωστό timing για τη στιγμή της αποκάλυψης, μπαλόνια reveal, θεματική διακόσμηση και, όπου επιτρέπεται, πυροτεχνήματα εδάφους. Το προσαρμόζουμε στον χώρο και στην παρέα σας."),("Μπορεί να γίνει σε σπίτι ή κήπο;","Ναι. Στήνουμε σε σπίτια, κήπους, αίθουσες και καταστήματα, αφού δούμε μαζί σας τον χώρο.")]
-    body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>{GR["h1"]}</h1><p class="lead">{GR["lead"]}</p>
-<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="epikoinonia.html?paketo=Gender%20Reveal">Ζήτησε προσφορά</a></div></div><div class="ico">{ic("heart","")}</div></div></section>
+    body = f'''{svc_hero("gender-reveal", cr, GR["h1"], GR["lead"], "epikoinonia.html?paketo=Gender%20Reveal")}
 {PULSE}
 <section class="band" style="padding-top:24px"><div class="wrap two" style="align-items:start"><div class="prose">
 <p>Τα μπαλόνια γεμάτα χρώμα σκάνε και αποκαλύπτουν το μυστικό, ροζ ή μπλε, ενώ όλοι κρατούν την ανάσα τους. Και εδώ μπαίνει η μαγεία του σωστού ήχου: η μουσική ανεβάζει την ένταση και την αγωνία, ο ήχος γεμίζει τον χώρο χωρίς παραμορφώσεις και κάθε αντίδραση γίνεται αξέχαστη στιγμή.</p>

@@ -266,3 +266,10 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
 
 /* draft notes: remove before launch */
 .draft{border-left:2px solid #d98b3a;color:#e0a463;padding:6px 0 6px 14px;font-size:14px;margin:18px 0}
+/* service pages: same hero as the home page, one photo (img/<slug>.jpg), no carousel */
+.hero.sub{min-height:clamp(440px,58svh,580px)}
+.hero.sub h1{max-width:19ch;font-size:clamp(34px,3.5vw,50px)}
+.hero.sub .lead{max-width:50ch}
+.hero.sub .crumbs{margin-bottom:22px}
+.hero.sub .ctas{margin-bottom:0}
+@media(max-width:900px){.hero.sub .in{padding-top:18px}}
