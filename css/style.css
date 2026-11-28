@@ -31,7 +31,7 @@ p{margin:0 0 1em}
 .top .wrap{display:flex;align-items:center;gap:24px;height:80px}
 .brand{display:flex;align-items:center;text-decoration:none;color:var(--ink);flex:none}
 .brand svg,.brand span{display:none}
-.brand img{height:64px;width:auto}
+.brand img{height:72px;width:auto}
 .brand b{display:block;font:500 17px/1 "Inter Tight",sans-serif;letter-spacing:.32em}
 .brand small{display:block;font:italic 300 15px "Noto Serif Display",serif;letter-spacing:.04em;color:var(--gold);margin-top:5px}
 .nav{display:flex;gap:2px;margin-left:auto;align-items:center}

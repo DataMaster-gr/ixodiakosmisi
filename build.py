@@ -196,7 +196,7 @@ def nav(cur):
     sv = "".join(f'<a href="{s["slug"]}.html"{" aria-current=page" if cur==s["slug"] else ""}>{s["name"]}</a>' for s in SERVICES) + f'<a href="gender-reveal.html"{" aria-current=page" if cur=="gender-reveal" else ""}>Gender reveal</a>' + f'<a href="epoxiaka.html"{" aria-current=page" if cur=="epoxiaka" else ""}>Εποχιακά (Χριστούγεννα, Πάσχα, καλοκαίρι)</a>'
     def a(h, t, k): return f'<a href="{h}"{" aria-current=page" if cur==k else ""}>{t}</a>'
     return f'''<header class="top"><div class="wrap">
-<a class="brand" href="index.html" aria-label="{NAME} αρχική"><img src="img/logo-nav.png" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="280" height="148">{LOGO}<span><b>ΗΧΟΔΙΑΚΟΣΜΗΣΗ</b><small>events</small></span></a>
+<a class="brand" href="index.html" aria-label="{NAME} αρχική"><img src="img/logo-nav.png" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="404" height="184">{LOGO}<span><b>ΗΧΟΔΙΑΚΟΣΜΗΣΗ</b><small>events</small></span></a>
 <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Μενού">{ic("menu","")}</button>
 <nav class="nav" id="nav" aria-label="Κύριο μενού">{a("index.html","Αρχική","index")}
 <div class="dd"><button type="button" aria-haspopup="true">Υπηρεσίες ▾</button><div class="dd-menu"><a href="ypiresies.html"{" aria-current=page" if cur=="ypiresies" else ""}>Όλες οι υπηρεσίες</a>{sv}</div></div>
@@ -207,7 +207,7 @@ def nav(cur):
 def footer():
     sv = "".join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES[:6])
     return f'''<footer class="foot band"><div class="wrap">
-<div><img class="flogo" src="img/logo-nav.png" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="280" height="148" loading="lazy"><p>{TAGLINE}</p>
+<div><img class="flogo" src="img/logo-nav.png" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="404" height="184" loading="lazy"><p>{TAGLINE}</p>
 <div class="soc"><a href="{IG}" rel="noopener" aria-label="Instagram" title="Instagram">{ic("ig","")}</a><a href="{TT}" rel="noopener" aria-label="TikTok" title="TikTok">{ic("tt","")}</a><a href="{FB}" rel="noopener" aria-label="Facebook" title="Facebook">{ic("fb","")}</a></div></div>
 <div><h4>Υπηρεσίες</h4><ul>{sv}<li><a href="ypiresies.html">Όλες οι υπηρεσίες</a></li></ul></div>
 <div><h4>Η εταιρεία</h4><ul><li><a href="paketa.html">Πακέτα</a></li><li><a href="portfolio.html">Δουλειές μας</a></li><li><a href="asfaleia.html">Ασφάλεια</a></li><li><a href="epoxiaka.html">Εποχιακά</a></li><li><a href="gender-reveal.html">Gender reveal</a></li></ul></div>
