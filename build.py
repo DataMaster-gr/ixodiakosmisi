@@ -201,7 +201,7 @@ def nav(cur):
 <nav class="nav" id="nav" aria-label="Κύριο μενού">{a("index.html","Αρχική","index")}
 <div class="dd"><button type="button" aria-haspopup="true">Υπηρεσίες ▾</button><div class="dd-menu"><a href="ypiresies.html"{" aria-current=page" if cur=="ypiresies" else ""}>Όλες οι υπηρεσίες</a>{sv}</div></div>
 {a("paketa.html","Πακέτα","paketa")}{a("portfolio.html","Δουλειές μας","portfolio")}{a("asfaleia.html","Ασφάλεια","asfaleia")}{a("epikoinonia.html","Επικοινωνία","epikoinonia")}</nav>
-<a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}{PHONE_FMT}</a>
+<a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a>
 </div></header>'''
 
 def footer():
@@ -217,7 +217,7 @@ def footer():
 
 def cta(h="Κλείσε ημερομηνία τώρα", p="Εσύ φέρνεις τη στιγμή, εμείς τη μετατρέπουμε σε αξέχαστη. Πες μας για την εκδήλωσή σου και θα σου ετοιμάσουμε προσωπική πρόταση."):
     return f'''<section class="band cta"><div class="wrap"><div><h2>{h}</h2><p class="lead">{p}</p></div>
-<div class="ctas" style="margin:0"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Κάλεσε {PHONE_FMT}</a><a class="btn btn-g" href="epikoinonia.html">{ic("mail","")}Ζήτησε προσφορά</a></div></div></section>'''
+<div class="ctas" style="margin:0"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="epikoinonia.html">{ic("mail","")}Ζήτησε προσφορά</a></div></div></section>'''
 
 BUSINESS = {"@context":"https://schema.org","@type":"EntertainmentBusiness","@id":BASE+"/#business","name":NAME,"alternateName":"Ηχοδιακόσμηση Events","url":BASE+"/","telephone":PHONE_INT,"email":EMAIL,"image":BASE+"/img/og.jpg","logo":BASE+"/img/og.jpg","description":"DJ, ηχητική κάλυψη, φωτορυθμικά, διακόσμηση, πυροτεχνήματα εδάφους, ανιματέρ και καραόκε για γάμους, βαπτίσεις, πάρτι και εταιρικές εκδηλώσεις.","areaServed":[{"@type":"AdministrativeArea","name":"Αττική"},{"@type":"Country","name":"Ελλάδα"}],"sameAs":[IG,TT,FB],"slogan":TAGLINE}
 
@@ -309,7 +309,7 @@ def build():
 </div><div class="shade"></div>
 <div class="in"><h1>Ήχος, φως και διακόσμηση για τις στιγμές σας</h1>
 <p class="lead">DJ, ηχητική κάλυψη, φωτορυθμικά και διακόσμηση για γάμους, βαπτίσεις, γενέθλια και εταιρικά events σε όλη την {AREA}.</p>
-<div class="row"><div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Κάλεσε {PHONE_FMT}</a><a class="btn btn-g" href="epikoinonia.html">Ζήτησε προσφορά</a></div>
+<div class="row"><div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="epikoinonia.html">Ζήτησε προσφορά</a></div>
 <div class="car"><button type="button" data-car="prev" aria-label="Προηγούμενο">←</button><button type="button" class="dot" data-go="0" aria-current="true" aria-label="Εικόνα 1"></button><button type="button" class="dot" data-go="1" aria-label="Εικόνα 2"></button><button type="button" class="dot" data-go="2" aria-label="Εικόνα 3"></button><button type="button" class="dot" data-go="3" aria-label="Εικόνα 4"></button><button type="button" data-car="next" aria-label="Επόμενο">→</button></div></div></div></section>
 {PULSE}
 <section class="band" style="border-top:0;padding-block:clamp(32px,4vw,56px) clamp(40px,5vw,72px)"><div class="wrap"><ul class="facts"><li><b>10</b>χρόνια εμπειρία σε εκδηλώσεις</li><li><b>30΄</b>έτοιμοι πριν τη συμφωνημένη έναρξη</li><li><b>1</b>ομάδα για ήχο, φως και διακόσμηση</li></ul></div></section>
@@ -351,7 +351,7 @@ def build():
         related = [x for x in SERVICES if x is not s][:3]
         quote = f'<p class="quote" style="margin-top:28px">{s["quote"]}</p>' if s.get("quote") else ""
         body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>{s["h1"]}</h1><p class="lead">{s["lead"]}</p>
-<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Κάλεσε {PHONE_FMT}</a><a class="btn btn-g" href="epikoinonia.html">Ζήτησε προσφορά</a></div></div><div class="ico">{ic(s["icon"],"")}</div></div></section>
+<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="epikoinonia.html">Ζήτησε προσφορά</a></div></div><div class="ico">{ic(s["icon"],"")}</div></div></section>
 {PULSE}
 <section class="band" style="padding-top:24px"><div class="wrap two" style="align-items:start"><div class="prose">{s["body"]}{draft(s["draft"]) if s.get("draft") else ""}{quote}</div>
 <div><h2 style="font-size:28px">Τι περιλαμβάνει</h2><ul class="feat" style="grid-template-columns:1fr">{"".join(f"<li><b>{b}</b><span>{t}</span></li>" for b,t in s["feats"])}</ul></div></div></section>
@@ -368,7 +368,7 @@ def build():
     cr = [("Αρχική","index.html"),("Υπηρεσίες","ypiresies.html"),("Gender reveal","gender-reveal.html")]
     grfaq = [("Τι περιλαμβάνει ένα gender reveal;","Μουσική και ήχο με σωστό timing για τη στιγμή της αποκάλυψης, μπαλόνια reveal, θεματική διακόσμηση και, όπου επιτρέπεται, πυροτεχνήματα εδάφους. Το προσαρμόζουμε στον χώρο και στην παρέα σας."),("Μπορεί να γίνει σε σπίτι ή κήπο;","Ναι. Στήνουμε σε σπίτια, κήπους, αίθουσες και καταστήματα, αφού δούμε μαζί σας τον χώρο.")]
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>{GR["h1"]}</h1><p class="lead">{GR["lead"]}</p>
-<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Κάλεσε {PHONE_FMT}</a><a class="btn btn-g" href="epikoinonia.html?paketo=Gender%20Reveal">Ζήτησε προσφορά</a></div></div><div class="ico">{ic("heart","")}</div></div></section>
+<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="epikoinonia.html?paketo=Gender%20Reveal">Ζήτησε προσφορά</a></div></div><div class="ico">{ic("heart","")}</div></div></section>
 {PULSE}
 <section class="band" style="padding-top:24px"><div class="wrap two" style="align-items:start"><div class="prose">
 <p>Τα μπαλόνια γεμάτα χρώμα σκάνε και αποκαλύπτουν το μυστικό, ροζ ή μπλε, ενώ όλοι κρατούν την ανάσα τους. Και εδώ μπαίνει η μαγεία του σωστού ήχου: η μουσική ανεβάζει την ένταση και την αγωνία, ο ήχος γεμίζει τον χώρο χωρίς παραμορφώσεις και κάθε αντίδραση γίνεται αξέχαστη στιγμή.</p>
