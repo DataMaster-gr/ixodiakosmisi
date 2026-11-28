@@ -342,7 +342,7 @@ def build():
 
     # SERVICES OVERVIEW
     cr = [("Αρχική","index.html"),("Υπηρεσίες","ypiresies.html")]
-    body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Υπηρεσίες για εκδηλώσεις</h1><p class="lead">Ήχος, φωτισμός, διακόσμηση, πυροτεχνήματα, photobooth, bar, ανιματέρ και music games. Ό,τι χρειάζεται μια γιορτή, από μία ομάδα που τα συντονίζει όλα.</p></div><div class="ico">{ic("head","")}</div></div></section>
+    body = f'''{svc_hero("ypiresies", cr, "Υπηρεσίες για εκδηλώσεις", "Ήχος, φωτισμός, διακόσμηση, πυροτεχνήματα, photobooth, bar, ανιματέρ και music games. Ό,τι χρειάζεται μια γιορτή, από μία ομάδα που τα συντονίζει όλα.")}
 {PULSE}<section class="band" style="padding-top:20px"><div class="wrap">{svc_cards(SERVICES + [GR | {"short":"Μπαλόνια, μουσική και σωστό timing για τη μεγάλη αποκάλυψη."}])}</div></section>
 <section class="band alt"><div class="wrap two"><div><h2>Γιατί όλα από έναν</h2><p class="lead">Όταν ήχος, φως και διακόσμηση σχεδιάζονται μαζί, το αποτέλεσμα δένει. Έχετε έναν άνθρωπο επικοινωνίας, ένα πρόγραμμα και μία αισθητική.</p><p><a class="btn btn-g" href="paketa.html">{ic("gift","")}Δείτε τα πακέτα</a></p></div>
 <ul class="feat"><li><b>Ενιαία αισθητική</b><span>Διακόσμηση και φωτισμός στο ίδιο ύφος.</span></li><li><b>Συγχρονισμός</b><span>Μουσική, φως και εφέ στη σωστή στιγμή.</span></li><li><b>Ένα τηλέφωνο</b><span>Χωρίς συντονισμό πολλών συνεργατών.</span></li><li><b>Ασφάλεια</b><span>Τακτοποιημένη, ελεγμένη εγκατάσταση.</span></li></ul></div></section>
@@ -432,7 +432,7 @@ def build():
     for k,icn,name,head,txt,items in SEASONS:
         lis = "".join(f"<li><b>{x}</b></li>" for x in items.split(";"))
         blocks += f'''<section class="band" id="{k}"><div class="wrap two" style="align-items:start"><div><div class="season" style="grid-template-columns:auto 1fr;margin-bottom:22px">{ic(icn,"")}<div><span class="tag">{name}</span><h3>{head}</h3></div></div><p class="lead">{txt}</p><a class="btn btn-p" href="epikoinonia.html">Κλείσε ημερομηνία</a></div><ul class="feat" style="grid-template-columns:1fr">{lis}</ul></div></section>'''
-    body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Εποχιακές εκδηλώσεις και προτάσεις</h1><p class="lead">Χριστούγεννα, Πάσχα και καλοκαίρι: οι εποχές που η χαρά βγαίνει στον δρόμο. Δείτε τι ετοιμάζουμε για κάθε μία.</p></div><div class="ico">{ic("star","")}</div></div></section>
+    body = f'''{svc_hero("epoxiaka", cr, "Εποχιακές εκδηλώσεις και προτάσεις", "Χριστούγεννα, Πάσχα και καλοκαίρι: οι εποχές που η χαρά βγαίνει στον δρόμο. Δείτε τι ετοιμάζουμε για κάθε μία.")}
 {PULSE}{draft("Η ενότητα ενημερώνεται ανά εποχή με banner, κείμενο και αντίστοιχο post στα social. Στην αρχική εμφανίζεται αυτόματα το banner της τρέχουσας εποχής.")}
 {blocks}{cta()}'''
     page("epoxiaka.html","Εποχιακές Εκδηλώσεις: Χριστούγεννα, Πάσχα, Καλοκαίρι | ΗΧΟΔΙΑΚΟΣΜΗΣΗ",

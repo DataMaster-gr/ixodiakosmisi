@@ -32,6 +32,8 @@ python3 build.py .
 | animater.html | img/animater.jpg |
 | music-games.html | img/music-games.jpg |
 | gender-reveal.html | img/gender-reveal.jpg |
+| ypiresies.html | img/ypiresies.jpg |
+| epoxiaka.html | img/epoxiaka.jpg |
 
 Προς το παρόν όλες είναι αντίγραφα του κεντρικού banner. Προτείνεται οριζόντια φωτογραφία, περίπου 1600 px πλάτος, με το θέμα στα δεξιά ή στο κέντρο, γιατί το κείμενο κάθεται αριστερά πάνω σε σκούρο ντεγκραντέ.
 
