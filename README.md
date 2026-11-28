@@ -1,5 +1,9 @@
 # ΗΧΟΔΙΑΚΟΣΜΗΣΗ events — website
 
+**Δοκιμαστική προβολή (GitHub Pages):** https://datamaster-gr.github.io/ixodiakosmisi/
+
+Ενημερώνεται αυτόματα με κάθε push στο `main`.
+
 Στατικό site (HTML/CSS/JS, χωρίς framework). Τα αρχεία στη ρίζα του repo είναι το έτοιμο site και ανεβαίνουν όπως είναι σε οποιοδήποτε static hosting.
 
 ## Αλλαγές στο περιεχόμενο
