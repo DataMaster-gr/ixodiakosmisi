@@ -278,3 +278,11 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
 .hero.sub .crumbs{margin-bottom:22px}
 .hero.sub .ctas{margin-bottom:0}
 @media(max-width:900px){.hero.sub .in{padding-top:18px}}
+.soc.con{margin-top:4px;flex-wrap:wrap;gap:8px}
+.soc.con a{width:40px;height:40px;border-radius:10px}
+.soc.con svg{width:22px;height:22px}
+.soc a[data-k="phone"]{background:#f3f2ee;color:#0a0c13}
+.soc a[data-k="mail"]{background:#93b8ff;color:#0a0c13}
+.soc a[data-k="viber"]{background:#7360f2}
+.soc a[data-k="wa"]{background:#25d366}
+.soc a[data-k="msg"]{background:linear-gradient(45deg,#0a7cff 0%,#a033ff 60%,#ff5c87 100%)}
