@@ -286,3 +286,6 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
 .soc a[data-k="viber"]{background:#7360f2}
 .soc a[data-k="wa"]{background:#25d366}
 .soc a[data-k="msg"]{background:linear-gradient(45deg,#0a7cff 0%,#a033ff 60%,#ff5c87 100%)}
+svg.brand{fill:currentColor!important;stroke:none!important}
+.soc a[aria-label="TikTok"] svg{filter:drop-shadow(1px 1px 0 #fe2c55) drop-shadow(-1px -1px 0 #25f4ee);width:24px;height:24px}
+.soc a[aria-label="Facebook"] svg{width:26px;height:26px}
