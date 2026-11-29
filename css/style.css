@@ -72,17 +72,19 @@ p{margin:0 0 1em}
 .hero .row{max-width:620px}
 .hero .lead{color:#d6daea}
 .hero .row{display:flex;flex-direction:column;align-items:flex-start;gap:26px}
-.car{display:flex;align-items:center;gap:10px}
-.car button{background:none;border:1px solid var(--line2);color:var(--ink);width:44px;height:44px;border-radius:2px;cursor:pointer;font-size:18px}
-.car button:hover{border-color:var(--ink)}
-.car .dot{width:34px;height:44px;border:0;position:relative}
-.car .dot::after{content:"";position:absolute;left:4px;right:4px;top:21px;height:2px;background:var(--line2)}
-.car .dot[aria-current=true]::after{background:var(--ink)}
+/* carousel controls sit on the picture itself, so picture and controls are always seen together */
+.car{position:absolute;z-index:2;right:max(5vw,16px);bottom:26px;display:flex;align-items:center;gap:8px}
+.car button{background:rgba(10,12,19,.6);border:1px solid rgba(255,255,255,.38);color:#fff;width:44px;height:44px;border-radius:2px;cursor:pointer;font-size:18px;line-height:1;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.car button:hover{border-color:#fff;background:rgba(10,12,19,.8)}
+.car .dot{width:34px;height:44px;border:0;background:none;position:relative;-webkit-backdrop-filter:none;backdrop-filter:none}
+.car .dot:hover{background:none}
+.car .dot::after{content:"";position:absolute;left:4px;right:4px;top:20px;height:3px;background:rgba(255,255,255,.4);box-shadow:0 0 6px rgba(0,0,0,.7)}
+.car .dot[aria-current=true]::after{background:#fff}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .facts li{padding:22px 16px 0 0;font-size:15px;color:var(--mute);line-height:1.4}
 .facts b{display:block;font:300 clamp(30px,3vw,44px)/1.1 "Noto Serif Display",serif;color:var(--ink);margin-bottom:6px}
-@media(max-width:900px){.hero{min-height:0;display:block;background:var(--bg)}.slides{position:relative;aspect-ratio:900/536}.slide .main,.slide .main img{top:0;left:0;right:auto;transform:none;width:100%;height:100%;object-fit:cover;-webkit-mask-image:none;mask-image:none}.slide .fit{right:auto;left:25%;width:50%}.slide.ph span{left:0;right:0;top:45%}.hero .row{max-width:none}.slide .fit{height:88%}.shade{bottom:auto;height:0;padding-bottom:calc(100% * 536 / 900);background:linear-gradient(180deg,rgba(42,22,112,0) 55%,var(--bg) 100%)}.hero .in{padding-block:8px 40px}.hero .in{padding-top:8px}.car{margin-top:20px}}
+@media(max-width:900px){.hero{min-height:0;display:block;background:var(--bg)}.slides{position:relative;aspect-ratio:900/536}.slide .main,.slide .main img{top:0;left:0;right:auto;transform:none;width:100%;height:100%;object-fit:cover;-webkit-mask-image:none;mask-image:none}.slide .fit{right:auto;left:25%;width:50%}.slide.ph span{left:0;right:0;top:45%}.hero .row{max-width:none}.slide .fit{height:88%}.shade{bottom:auto;height:0;padding-bottom:calc(100% * 536 / 900);background:linear-gradient(180deg,rgba(42,22,112,0) 55%,var(--bg) 100%)}.hero .in{padding-block:8px 40px}.hero .in{padding-top:8px}.car{top:0;left:0;right:0;bottom:auto;aspect-ratio:900/536;justify-content:center;align-items:flex-end;gap:0;padding-bottom:2px;pointer-events:none}.car button{pointer-events:auto}.car [data-car]{position:absolute;top:50%;transform:translateY(-50%)}.car [data-car=prev]{left:10px}.car [data-car=next]{right:10px}.car .dot{width:30px}}
 
 /* LED divider (variation C) */
 .leds{height:170px;margin:0;padding:0 max(2vw,8px)}
