@@ -168,7 +168,7 @@ a.card:hover .more{color:var(--gold)}
 .season{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;padding:30px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 .season svg{display:none}
 .season .tag{font-size:14px;color:var(--gold);display:block;margin-bottom:8px}
-.season h3{margin:0 0 6px;font-size:clamp(24px,2.4vw,32px);font-weight:300}
+.season h2,.season h3{margin:0 0 6px;font-size:clamp(24px,2.4vw,32px);font-weight:300}
 .season p{margin:0;color:var(--mute)}
 @media(max-width:700px){.season{grid-template-columns:1fr}}
 

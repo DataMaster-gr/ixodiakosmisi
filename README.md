@@ -22,7 +22,7 @@ python3 build.py .
 
 | Σελίδα | Φωτογραφία |
 |---|---|
-| ixos-dj.html | img/ixos-dj.jpg |
+| dj-ixitiki-kalypsi.html | img/dj-ixitiki-kalypsi.jpg |
 | diakosmisi.html | img/diakosmisi.jpg |
 | fotismos.html | img/fotismos.jpg |
 | pyrotexnimata.html | img/pyrotexnimata.jpg |
@@ -30,8 +30,12 @@ python3 build.py .
 | fotografos.html | img/fotografos.jpg |
 | bar.html | img/bar.jpg |
 | animater.html | img/animater.jpg |
-| music-games.html | img/music-games.jpg |
+| mousika-paixnidia-karaoke.html | img/mousika-paixnidia-karaoke.jpg |
 | gender-reveal.html | img/gender-reveal.jpg |
+| vaftisi.html | img/vaftisi.jpg |
+| paidiko-parti.html | img/paidiko-parti.jpg |
+| gamos.html | img/gamos.jpg |
+| etairikes-ekdiloseis.html | img/etairikes-ekdiloseis.jpg |
 | ypiresies.html | img/ypiresies.jpg |
 | epoxiaka.html | img/epoxiaka.jpg |
 
