@@ -39,9 +39,10 @@ p{margin:0 0 1em}
 .nav a:hover,.nav button:hover,.nav a[aria-current=page]{color:var(--ink)}
 .nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--gold)}
 .dd{position:relative}
-.dd-menu{position:absolute;top:100%;left:0;min-width:290px;background:var(--panel);border:1px solid var(--line);padding:10px 0;display:none}
+/* the menu takes the width of its longest item (never wider than the screen); a very long title wraps instead of spilling out */
+.dd-menu{position:absolute;top:100%;left:0;min-width:220px;width:max-content;max-width:min(420px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);padding:10px 0;display:none}
 .dd:hover .dd-menu,.dd:focus-within .dd-menu{display:grid}
-.dd-menu a{padding:9px 20px}
+.dd-menu a{padding:9px 20px;white-space:normal;overflow-wrap:anywhere}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:500 15px "Inter Tight",sans-serif;letter-spacing:.02em;text-decoration:none;padding:15px 26px;border:1px solid transparent;border-radius:2px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
 .btn svg{width:18px;height:18px;flex:none}
 .btn-p{background:var(--ink);color:#0c0c0d}
@@ -51,7 +52,7 @@ p{margin:0 0 1em}
 .top .btn{padding:11px 18px;font-size:14px}
 .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line2);color:var(--ink);width:46px;height:46px;cursor:pointer;border-radius:2px}
 .burger svg{width:22px;height:22px}
-@media(max-width:1260px){.nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px) 22px;max-height:calc(100svh - 76px);overflow:auto}.nav.open{display:flex}.burger{display:grid;place-items:center}.dd-menu{position:static;display:grid;border:0;background:none;padding:0 0 0 14px;min-width:0}.dd>button{display:none}.top .wrap>.btn{display:none}}
+@media(max-width:1260px){.nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px) 22px;max-height:calc(100svh - 76px);overflow:auto}.nav.open{display:flex}.burger{display:grid;place-items:center}.dd-menu{position:static;display:grid;border:0;background:none;padding:0 0 0 14px;min-width:0;width:auto;max-width:none}.dd>button{display:none}.top .wrap>.btn{display:none}}
 
 /* hero carousel */
 .hero{position:relative;min-height:clamp(520px,66svh,640px);display:grid;align-items:center;overflow:hidden;isolation:isolate;background:linear-gradient(90deg,var(--bg) 0%,#0e0d2a 40%,#0d0520 100%)}

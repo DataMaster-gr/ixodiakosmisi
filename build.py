@@ -212,7 +212,7 @@ STEPS = [("Επικοινωνία","Καλέστε μας ή στείλτε μή
 def esc(s): return html.escape(s, quote=True)
 
 def nav(cur):
-    sv = "".join(f'<a href="{s["slug"]}.html"{" aria-current=page" if cur==s["slug"] else ""}>{s["name"]}</a>' for s in SERVICES) + f'<a href="gender-reveal.html"{" aria-current=page" if cur=="gender-reveal" else ""}>Gender reveal</a>' + f'<a href="epoxiaka.html"{" aria-current=page" if cur=="epoxiaka" else ""}>Εποχιακά (Χριστούγεννα, Πάσχα, καλοκαίρι)</a>'
+    sv = "".join(f'<a href="{s["slug"]}.html"{" aria-current=page" if cur==s["slug"] else ""}>{s["name"]}</a>' for s in SERVICES) + f'<a href="gender-reveal.html"{" aria-current=page" if cur=="gender-reveal" else ""}>Gender reveal</a>' + f'<a href="epoxiaka.html"{" aria-current=page" if cur=="epoxiaka" else ""}>Εποχιακά</a>'
     def a(h, t, k): return f'<a href="{h}"{" aria-current=page" if cur==k else ""}>{t}</a>'
     ev = "".join(a(e["slug"]+".html", e["nav"], e["slug"]) for e in EVENT_PAGES) + a("gender-reveal.html", "Gender reveal", "gender-reveal")
     return f'''<header class="top"><div class="wrap">
