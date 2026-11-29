@@ -238,7 +238,7 @@ def footer():
 
 def cta(h="Κλείσε ημερομηνία τώρα", p="Εσύ φέρνεις τη στιγμή, εμείς τη μετατρέπουμε σε αξέχαστη. Πες μας για την εκδήλωσή σου και θα σου ετοιμάσουμε προσωπική πρόταση."):
     return f'''<section class="band cta"><div class="wrap"><div><h2>{h}</h2><p class="lead">{p}</p></div>
-<div class="ctas" style="margin:0"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="epikoinonia.html">{ic("mail","")}Ζήτησε προσφορά</a><a class="btn btn-g" href="kratisi.html">{ic("clock","")}Κράτηση online</a></div></div></section>'''
+<div class="ctas" style="margin:0"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">{ic("clock","")}Κράτηση online</a></div></div></section>'''
 
 AREA_LD = [{"@type":"City","name":"Αθήνα"},{"@type":"City","name":"Πειραιάς"},{"@type":"AdministrativeArea","name":"Αττική"}]
 BUSINESS = {"@context":"https://schema.org","@type":"EntertainmentBusiness","@id":BASE+"/#business","name":NAME,"alternateName":"Ηχοδιακόσμηση Events","url":BASE+"/","telephone":PHONE_INT,"email":EMAIL,"image":BASE+"/img/og.jpg","logo":BASE+"/img/logo-square.png","description":"DJ, ηχητική κάλυψη, φωτορυθμικά, διακόσμηση, πυροτεχνήματα εδάφους, ανιματέρ και καραόκε για γάμους, βαπτίσεις, πάρτι και εταιρικές εκδηλώσεις.","areaServed":AREA_LD+[{"@type":"Country","name":"Ελλάδα"}],"sameAs":[IG,TT,FB],"slogan":TAGLINE}
@@ -317,11 +317,11 @@ def season_banner():
     return out
 
 # ---------------- pages ----------------
-def svc_hero(slug, cr, h1, lead, quote_href="epikoinonia.html", alt=None):
+def svc_hero(slug, cr, h1, lead, quote_href="kratisi.html", alt=None):
     # one photo per service page: img/<slug>.jpg (replace the file to change the photo)
     return f'''<section class="hero sub"><div class="slides"><figure class="slide on"><img src="img/{slug}.jpg" alt="{esc(alt or h1)}" fetchpriority="high"></figure></div><div class="shade"></div>
 <div class="in">{crumbs_html(cr)}<h1>{h1}</h1><p class="lead">{lead}</p>
-<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="{quote_href}">Ζήτησε προσφορά</a></div></div></section>'''
+<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="{quote_href}">Κράτηση online</a></div></div></section>'''
 
 def build():
     os.makedirs(OUT, exist_ok=True)
@@ -340,7 +340,7 @@ def build():
 <div class="car"><button type="button" data-car="prev" aria-label="Προηγούμενο">←</button><button type="button" class="dot" data-go="0" aria-current="true" aria-label="Εικόνα 1"></button><button type="button" class="dot" data-go="1" aria-label="Εικόνα 2"></button><button type="button" class="dot" data-go="2" aria-label="Εικόνα 3"></button><button type="button" class="dot" data-go="3" aria-label="Εικόνα 4"></button><button type="button" data-car="next" aria-label="Επόμενο">→</button></div>
 <div class="in"><h1>DJ, ήχος, φως και διακόσμηση εκδηλώσεων στην Αθήνα</h1>
 <p class="lead">DJ, ηχητική κάλυψη, φωτορυθμικά και διακόσμηση για βαφτίσεις, γάμους, παιδικά πάρτι και εταιρικά events σε Αθήνα και Αττική. Ήχος, φως και διακόσμηση για τις στιγμές σας.</p>
-<div class="row"><div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="epikoinonia.html">Ζήτησε προσφορά</a></div>
+<div class="row"><div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div>
 </div></div></section>
 {PULSE}
 <section class="band" style="border-top:0;padding-block:clamp(32px,4vw,56px) clamp(40px,5vw,72px)"><div class="wrap"><ul class="facts"><li><b>10</b>χρόνια εμπειρία σε εκδηλώσεις</li><li><b>30΄</b>έτοιμοι πριν τη συμφωνημένη έναρξη</li><li><b>1</b>ομάδα για ήχο, φως και διακόσμηση</li></ul></div></section>
@@ -385,7 +385,7 @@ def build():
 <div class="lgm-glow"></div>{layers}<div class="lgm-sparks" aria-hidden="true">{sparks}</div></div>
 <div class="lgm-scrim"></div>
 <div class="lgm-copy"><h1>{h1}</h1><p class="lead">{lead}</p>
-<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="epikoinonia.html">Ζήτησε προσφορά</a></div></div>
+<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div>
 <div class="lgm-hint" aria-hidden="true"><span>Scroll</span><i></i></div></div></section>'''
     page("index-logo.html", "Δοκιμή: κίνηση λογότυπου | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με κίνηση του λογότυπου στο scroll.",
          lgm + rest[:cut] + car + rest[cut:], [], "index", extra='<script src="js/logomotion.js" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
@@ -423,7 +423,7 @@ def build():
     # GENDER REVEAL
     cr = [("Αρχική","index.html"),("Υπηρεσίες","ypiresies.html"),("Gender reveal","gender-reveal.html")]
     grfaq = [("Τι περιλαμβάνει ένα gender reveal;","Μουσική και ήχο με σωστό timing για τη στιγμή της αποκάλυψης, μπαλόνια reveal, θεματική διακόσμηση και, όπου επιτρέπεται, πυροτεχνήματα εδάφους. Το προσαρμόζουμε στον χώρο και στην παρέα σας."),("Μπορεί να γίνει σε σπίτι ή κήπο;","Ναι. Στήνουμε σε σπίτια, κήπους, αίθουσες και καταστήματα, αφού δούμε μαζί σας τον χώρο.")]
-    body = f'''{svc_hero("gender-reveal", cr, GR["h1"], GR["lead"], "epikoinonia.html?paketo=Gender%20Reveal")}
+    body = f'''{svc_hero("gender-reveal", cr, GR["h1"], GR["lead"], "kratisi.html?paketo=" + __import__("urllib.parse").parse.quote("Πακέτο gender reveal"))}
 {PULSE}
 <section class="band" style="padding-top:24px"><div class="wrap two" style="align-items:start"><div class="prose">
 <p>Τα μπαλόνια γεμάτα χρώμα σκάνε και αποκαλύπτουν το μυστικό, ροζ ή μπλε, ενώ όλοι κρατούν την ανάσα τους. Ετοιμάζουμε τη <a href="diakosmisi.html">διακόσμηση με μπαλόνια</a>, και όπου επιτρέπεται, <a href="pyrotexnimata.html">πυροτεχνήματα εδάφους</a>. Και εδώ μπαίνει η μαγεία του σωστού ήχου: η μουσική ανεβάζει την ένταση και την αγωνία, ο ήχος γεμίζει τον χώρο χωρίς παραμορφώσεις και κάθε αντίδραση γίνεται αξέχαστη στιγμή.</p>
@@ -494,25 +494,12 @@ def build():
     cr = [("Αρχική","index.html"),("Επικοινωνία","epikoinonia.html")]
     ways = [(MSG,"msg","Messenger","Στείλτε μήνυμα"),(f"mailto:{EMAIL}","mail","Email",EMAIL),(IG,"ig","Instagram","@ixodiakosmisi_events"),(TT,"tt","TikTok","@ixodiakosmisi_events"),(FB,"fb","Facebook","ΗΧΟΔΙΑΚΟΣΜΗΣΗ events")]
     svcs = "".join(f'<label><input type="checkbox" name="services" value="{s["name"]}">{s["name"]}</label>' for s in SERVICES[:5]) + '<label><input type="checkbox" name="services" value="Άλλο">Άλλο</label>'
-    body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Επικοινωνία και κρατήσεις</h1><p class="lead">Θα είμαστε πάντα κοντά σας. Καλέστε μας, στείλτε μήνυμα όπου σας βολεύει ή συμπληρώστε τη φόρμα και θα σας απαντήσουμε σύντομα.</p></div><div class="ico">{ic("phone","")}</div></div></section>
+    body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Επικοινωνία και κρατήσεις</h1><p class="lead">Θα είμαστε πάντα κοντά σας. Καλέστε μας ή στείλτε μήνυμα όπου σας βολεύει. Για να κλείσετε ημερομηνία, συμπληρώστε την κράτηση online.</p></div><div class="ico">{ic("phone","")}</div></div></section>
 {PULSE}<section class="band" style="padding-top:24px"><div class="wrap"><div class="ways"><div class="way multi">{ic("phone","")}<span><b>Τηλέφωνο, Viber και WhatsApp</b><a class="num" href="tel:{PHONE}">{PHONE_FMT}</a></span><span class="opts"><a href="tel:{PHONE}">{ic("phone","")}Κλήση</a><a href="{VIBER}">{ic("viber","")}Viber</a><a href="{WA}">{ic("wa","")}WhatsApp</a></span></div>{"".join(f'<a class="way" href="{h}">{ic(i,"")}<span><b>{t}</b><small>{s}</small></span></a>' for h,i,t,s in ways)}</div></div></section>
-<section class="band alt"><div class="wrap two" style="align-items:start"><div><h2>Ζητήστε προσφορά</h2><p class="lead">Πείτε μας λίγα λόγια για την εκδήλωσή σας. Όσο περισσότερα ξέρουμε, τόσο πιο ακριβή θα είναι η πρότασή μας.</p><p class="mute">{AREA_LINE}</p><p>Έχετε ήδη αποφασίσει; Συμπληρώστε όλα τα στοιχεία της εκδήλωσης στη σελίδα <a href="kratisi.html">Κράτηση online</a>.</p>{draft("Η φόρμα θα συνδεθεί με το email της επιχείρησης (π.χ. Formspree ή δική μας φόρμα στον server).")}</div>
-<form class="f" id="contact-form" novalidate>
-<label>Ονοματεπώνυμο *<input id="name" name="name" required autocomplete="name"></label>
-<label>Τηλέφωνο *<input id="tel" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></label>
-<label>Email<input id="email" name="email" type="email" autocomplete="email"></label>
-<label>Είδος εκδήλωσης<select id="type" name="event"><option>Γάμος</option><option>Βάφτιση</option><option>Παιδικό πάρτι</option><option>Γενέθλια / πάρτι</option><option>Εταιρικό event</option><option>Gender reveal</option><option>Άλλο</option></select></label>
-<label>Ημερομηνία<input id="date" name="date" type="date"></label>
-<label>Περιοχή / χώρος<input id="place" name="place" placeholder="π.χ. Γλυφάδα, κτήμα"></label>
-<label>Καλεσμένοι (περίπου)<input id="guests" name="guests" type="number" min="1" inputmode="numeric"></label>
-<span></span>
-<fieldset class="full"><legend>Τι σας ενδιαφέρει</legend><div class="checks">{svcs}</div></fieldset>
-<label class="full">Μήνυμα<textarea id="msg" name="message" rows="4"></textarea></label>
-<label class="full consent"><input id="consent" type="checkbox" required><span>Συμφωνώ με την επεξεργασία των στοιχείων μου για την απάντηση στο αίτημά μου, σύμφωνα με την <a href="politiki-aporritou.html">πολιτική απορρήτου</a>.</span></label>
-<div class="full"><button class="btn btn-p" type="submit">{ic("mail","")}Αποστολή αιτήματος</button></div>
-</form></div></section>'''
+<section class="band alt cta"><div class="wrap"><div><h2>Κράτηση online</h2><p class="lead">Θέλετε να κλείσετε ημερομηνία; Συμπληρώστε τα στοιχεία της εκδήλωσής σας και θα σας καλέσουμε για επιβεβαίωση.</p><p class="mute">{AREA_LINE}</p></div>
+<div class="ctas" style="margin:0"><a class="btn btn-p" href="kratisi.html">{ic("clock","")}Κράτηση online</a></div></div></section>'''
     page("epikoinonia.html","Επικοινωνία & Προσφορά για Εκδήλωση | Ηχοδιακόσμηση",
-         f"Κλείστε ημερομηνία για την εκδήλωσή σας. Τηλέφωνο {PHONE_FMT}, Viber, WhatsApp, Messenger ή φόρμα. Εξυπηρετούμε Αθήνα, Πειραιά και όλη την Αττική.",
+         f"Κλείστε ημερομηνία για την εκδήλωσή σας. Τηλέφωνο {PHONE_FMT}, Viber, WhatsApp, Messenger ή κράτηση online. Εξυπηρετούμε Αθήνα, Πειραιά και όλη την Αττική.",
          body, [BUSINESS, crumbs_ld(cr)], "epikoinonia")
 
     # BOOKING (online reservation request; fields follow the "Επιβεβαίωση Κράτησης" PDF, without the financial part that we fill in)
@@ -559,7 +546,7 @@ def build():
     cr = [("Αρχική","index.html"),("Πολιτική απορρήτου","politiki-aporritou.html")]
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Πολιτική απορρήτου</h1></div></div></section>
 <section class="band"><div class="wrap prose">{draft("Χρειάζονται επωνυμία, ΑΦΜ και διεύθυνση της επιχείρησης για το τελικό κείμενο.")}
-<p>Η {NAME} σέβεται την ιδιωτικότητά σας. Τα στοιχεία που μας δίνετε μέσω της φόρμας επικοινωνίας (όνομα, τηλέφωνο, email και πληροφορίες για την εκδήλωση) χρησιμοποιούνται αποκλειστικά για να απαντήσουμε στο αίτημά σας και να σας στείλουμε προσφορά.</p>
+<p>Η {NAME} σέβεται την ιδιωτικότητά σας. Τα στοιχεία που μας δίνετε μέσω της φόρμας κράτησης (όνομα, τηλέφωνο, email και πληροφορίες για την εκδήλωση) χρησιμοποιούνται αποκλειστικά για να απαντήσουμε στο αίτημά σας και να σας στείλουμε προσφορά.</p>
 <h2>Ποια στοιχεία συλλέγουμε</h2><p>Μόνο όσα συμπληρώνετε εσείς στη φόρμα. Ο ιστότοπος μπορεί να χρησιμοποιεί εργαλεία στατιστικών (π.χ. Google Analytics) για ανώνυμη μέτρηση επισκεψιμότητας, εφόσον το αποδεχτείτε.</p>
 <h2>Πόσο τα κρατάμε</h2><p>Για όσο χρειάζεται για την εξυπηρέτηση του αιτήματός σας και την εκτέλεση της εκδήλωσης, εκτός αν ο νόμος προβλέπει διαφορετικά.</p>
 <h2>Τα δικαιώματά σας</h2><p>Έχετε δικαίωμα πρόσβασης, διόρθωσης και διαγραφής των στοιχείων σας, σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (ΓΚΠΔ). Επικοινωνήστε μαζί μας στο <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div></section>'''
@@ -651,7 +638,7 @@ def build_events():
         from urllib.parse import quote
         feats = "".join(f'<li><b><a href="{u}.html">{b}</a></b><span>{t}</span></li>' for b,t,u in e["feats"])
         flow = '<ol class="steps">' + "".join(f'<li><b>{b}</b><span>{t}</span></li>' for b,t in e["flow"]) + '</ol>'
-        body = f'''{svc_hero(e["slug"], cr, e["h1"], e["lead"], "epikoinonia.html?paketo=" + quote(e["pkg"]))}
+        body = f'''{svc_hero(e["slug"], cr, e["h1"], e["lead"], "kratisi.html?paketo=" + quote(e["pkg"]))}
 {PULSE}
 <section class="band" style="padding-top:24px"><div class="wrap two" style="align-items:start"><div class="prose">{e["body"]}</div>
 <div><h2 style="font-size:28px">Τι αναλαμβάνουμε</h2><ul class="feat" style="grid-template-columns:1fr">{feats}</ul>
@@ -672,7 +659,7 @@ def build_404():
 def pk_card(p):
     n, forwho, hot, items = p
     from urllib.parse import quote
-    return f'<article><span class="for">{forwho}</span><h3>{n}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul><a class="btn btn-g" href="epikoinonia.html?paketo={quote(n)}">Ζητήστε προσφορά</a></article>'
+    return f'<article><span class="for">{forwho}</span><h3>{n}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul><a class="btn btn-g" href="kratisi.html?paketo={quote(n)}">Κράτηση online</a></article>'
 
 build()
 print("\n".join(PAGES))
