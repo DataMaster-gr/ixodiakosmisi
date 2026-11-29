@@ -396,6 +396,36 @@ def build():
     page("index-logo.html", "Δοκιμή: κίνηση λογότυπου | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με κίνηση του λογότυπου στο scroll.",
          lgm + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/logomotion.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
 
+    # HOME, TEST VARIATION 2: the headphones assemble from their parts while the view zooms out (index-parts.html). index.html is untouched.
+    # img/parts/ = the logo headphones cut into band / outer cap / ring / ear cushion per side + drawn internals (driver, board, battery, mic).
+    # Rollback = delete this block, js/partsmotion.js, img/parts/ and the "Exploded headphones" block in css/style.css.
+    def xp(key, src, cx, dx, a, b, lab="", flip=False, dy=0):
+        if src.endswith(".svg"):
+            im = f'<img src="img/parts/{src}" alt="" width="120" height="140" style="left:{(cx-60)/492*100:.3f}%;top:{130/296*100:.3f}%;width:{120/492*100:.3f}%{";transform:scaleX(-1)" if flip else ""}">'
+        else:
+            im = f'<img src="img/parts/{src}" alt="" width="492" height="296" style="left:0;top:0;width:100%">'
+        up = dy or lab in ("Μπαταρία", "Κέλυφος", "Μαξιλαράκι", "Μικρόφωνο")
+        lb = f'<span class="xp-lab{" up" if up else ""}" style="left:{cx/492*100:.2f}%;top:{(4 if dy else 126 if up else 276)/296*100:.2f}%">{lab}</span>' if lab else ""
+        return f'<div class="xp-p{" xp-in" if src.endswith(".svg") else ""}" data-dx="{dx}" data-dy="{dy}" data-a="{a}" data-b="{b}">{im}{lb}</div>'
+    XP = [("bat","bat.svg",72,-235,.20,.42,"Μπαταρία"),("pcb","pcb.svg",90,-183,.14,.36,"Κύκλωμα"),("drv","drv.svg",112,-57,.08,.30,"Ηχείο")]
+    parts = "".join(xp(*t) for t in XP)
+    parts += xp("mic","mic.svg",491-72,235,.20,.42,"Μικρόφωνο",True) + xp("pcb","pcb.svg",491-90,183,.14,.36,"",True) + xp("drv","drv.svg",491-112,57,.08,.30,"",True)
+    parts += xp("band","band.webp",245,0,.40,.60,"Στέκα",dy=-120)
+    parts += xp("cush","cushL.webp",143,16,.10,.50,"Μαξιλαράκι") + xp("ring","ringL.webp",93,-118,.26,.48,"Κέλυφος") + xp("cap","capL.webp",38,-278,.32,.54,"Περίβλημα")
+    parts += xp("cush","cushR.webp",491-143,-16,.10,.50) + xp("ring","ringR.webp",491-93,118,.26,.48) + xp("cap","capR.webp",491-38,278,.32,.54)
+    layers2 = "".join(f'<img class="lgm-l lgm-{k}" src="img/hero-motion/{k}.webp" width="{w}" height="{h}" alt="" style="left:{x}%;top:{y}%;width:{wd}%">' for k, x, y, wd, w, h in LY if k != "hp")
+    xpm = f'''<section class="lgm xp"><div class="lgm-stage"><div class="lgm-frame">
+<div class="xp-bg"><img class="lgm-plate" src="img/hero-motion/plate.jpg" width="1400" height="933" alt="">
+<img class="lgm-final" src="img/hero-banner.jpg" width="1400" height="933" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events: DJ, φωτισμός, διακόσμηση και κόσμος που χορεύει" fetchpriority="high"></div>
+<div class="lgm-glow"></div>{layers2}<div class="lgm-sparks" aria-hidden="true">{sparks}</div>
+<div class="xp-rig" aria-hidden="true">{parts}</div></div>
+<div class="lgm-scrim"></div>
+<div class="lgm-copy"><h1>{h1}</h1><p class="lead">{lead}</p>
+<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div>
+<div class="lgm-hint" aria-hidden="true"><span>Scroll</span><i></i></div></div></section>'''
+    page("index-parts.html", "Δοκιμή: συναρμολόγηση ακουστικών | Ηχοδιακόσμηση", "Δοκιμαστική αρχική: τα ακουστικά του λογότυπου συναρμολογούνται από τα εξαρτήματά τους στο scroll.",
+         xpm + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/partsmotion.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
+
     # SERVICES OVERVIEW
     cr = [("Αρχική","index.html"),("Υπηρεσίες","ypiresies.html")]
     body = f'''{svc_hero("ypiresies", cr, "Υπηρεσίες εκδηλώσεων στην Αθήνα: ήχος, φως, διακόσμηση και διασκέδαση", "Ήχος, φωτισμός, διακόσμηση, πυροτεχνήματα, photobooth, bar, ανιματέρ και music games. Ό,τι χρειάζεται μια γιορτή, από μία ομάδα που τα συντονίζει όλα.")}

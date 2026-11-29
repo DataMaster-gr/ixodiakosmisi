@@ -51,3 +51,9 @@ python3 build.py .
 https://datamaster-gr.github.io/ixodiakosmisi/index-logo.html
 
 Δοκιμή μόνο (noindex, εκτός sitemap). Η κανονική αρχική `index.html` δεν αλλάζει. Για αφαίρεση: σβήνουμε το μπλοκ «HOME, TEST VARIATION» στο `build.py`, τα `js/logomotion.js`, `img/hero-motion/` και `index-logo.html`.
+
+## Δοκιμαστική σελίδα 2: συναρμολόγηση ακουστικών με το scroll
+
+https://datamaster-gr.github.io/ixodiakosmisi/index-parts.html
+
+Δοκιμή μόνο (noindex, εκτός sitemap). Τα ακουστικά του λογότυπου ξεκινούν «λυμένα» (στέκα, περίβλημα, κέλυφος, μαξιλαράκι κομμένα από το ίδιο το λογότυπο· ηχείο, κύκλωμα, μπαταρία, μικρόφωνο σχεδιασμένα σε SVG) και ενώνονται ενώ το πλάνο απομακρύνεται. Η τελική εικόνα δεν ξεπερνά το 100% του μεγέθους της. Τα κομμάτια παράγονται από το `img/parts/make-parts.py` (θέλει Pillow και numpy). Για αφαίρεση: μπλοκ «TEST VARIATION 2» στο `build.py`, `js/partsmotion.js`, `img/parts/`, `index-parts.html`.
