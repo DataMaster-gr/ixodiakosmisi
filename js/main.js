@@ -34,6 +34,35 @@
         .catch(() => done('Κάτι δεν πήγε καλά. Καλέστε μας στο 6945 303 729 ή στείλτε email στο ixodiakosmisi@yahoo.com.'));
     });
   }
+  // online booking form (kratisi.html): with no server endpoint yet, the request is sent from the visitor's own email app or WhatsApp
+  const bk = document.getElementById('booking-form');
+  if (bk) {
+    const q = n => bk.elements[n];
+    try { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); q('event_date').min = d.toISOString().slice(0, 10);
+      const p = new URLSearchParams(location.search).get('paketo'); if (p) [...q('package').options].forEach(o => { if (o.text === p) o.selected = true; }); } catch (e) {}
+    const other = document.getElementById('b-other'), on = document.getElementById('b-other-on');
+    on.addEventListener('change', () => { other.hidden = !on.checked; });
+    bk.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!bk.reportValidity()) return;
+      const v = n => (q(n).value || '').trim(), dt = v('event_date').split('-').reverse().join('/');
+      const sv = [...bk.querySelectorAll('[name=services]:checked')].map(x => x.value === 'Άλλο' && v('services_other') ? 'Άλλο: ' + v('services_other') : x.value);
+      const rows = [['Είδος εκδήλωσης', v('event_type')], ['Ονοματεπώνυμο', v('client_name')], ['Τηλέφωνο', v('phone')], ['Email', v('email')], ['Ημερομηνία', dt], ['Χώρος', v('venue')], ['Διεύθυνση χώρου', v('venue_address')], ['Περιοχή', v('location')],
+        ['Καλεσμένοι', v('guests')], ['Ηλικίες', v('ages')], ['Στήσιμο από', v('setup_time')], ['Ώρα έναρξης', v('start_time')], ['Ώρα λήξης', v('end_time')], ['Πακέτο', v('package')], ['Υπηρεσίες', sv.join(', ')], ['Μουσικές προτιμήσεις', v('music')], ['Σημειώσεις', v('notes')]];
+      const text = 'ΑΙΤΗΜΑ ΚΡΑΤΗΣΗΣ\n\n' + rows.filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n');
+      const done = msg => { let ok = bk.querySelector('.ok'); if (!ok) { ok = document.createElement('p'); ok.className = 'ok'; bk.appendChild(ok); } ok.textContent = msg; };
+      const via = (e.submitter && e.submitter.dataset.via) || 'mail', endpoint = bk.dataset.endpoint;
+      if (via === 'wa') { window.open(bk.dataset.wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener'); done('Άνοιξε το WhatsApp με έτοιμο το μήνυμα. Πατήστε «Αποστολή» εκεί για να το λάβουμε.'); return; }
+      if (endpoint) {
+        fetch(endpoint, { method: 'POST', body: new FormData(bk), headers: { Accept: 'application/json' } })
+          .then(r => { if (!r.ok) throw 0; bk.reset(); other.hidden = true; done('Ευχαριστούμε! Λάβαμε το αίτημα κράτησης και θα σας καλέσουμε σύντομα για επιβεβαίωση.'); })
+          .catch(() => done('Κάτι δεν πήγε καλά. Καλέστε μας στο 6945 303 729 ή στείλτε το αίτημα στο WhatsApp.'));
+        return;
+      }
+      location.href = 'mailto:' + bk.dataset.mail + '?subject=' + encodeURIComponent('Αίτημα κράτησης: ' + v('event_type') + ' ' + dt) + '&body=' + encodeURIComponent(text);
+      done('Άνοιξε το email σας με έτοιμο το μήνυμα. Πατήστε «Αποστολή» εκεί για να το λάβουμε. Αν δεν άνοιξε, στείλτε το στο WhatsApp ή καλέστε στο 6945 303 729.');
+    });
+  }
   // hero carousel
   const sl = document.querySelectorAll('#slides .slide');
   if (sl.length) {

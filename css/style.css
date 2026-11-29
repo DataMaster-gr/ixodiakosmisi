@@ -35,7 +35,7 @@ p{margin:0 0 1em}
 .brand b{display:block;font:500 17px/1 "Inter Tight",sans-serif;letter-spacing:.32em}
 .brand small{display:block;font:italic 300 15px "Noto Serif Display",serif;letter-spacing:.04em;color:var(--gold);margin-top:5px}
 .nav{display:flex;gap:2px;margin-left:auto;align-items:center}
-.nav a,.nav button{color:var(--mute);text-decoration:none;font:400 15px "Inter Tight",sans-serif;padding:10px 12px;background:none;border:0;cursor:pointer}
+.nav a,.nav button{color:var(--mute);text-decoration:none;font:400 15px "Inter Tight",sans-serif;padding:10px 12px;white-space:nowrap;background:none;border:0;cursor:pointer}
 .nav a:hover,.nav button:hover,.nav a[aria-current=page]{color:var(--ink)}
 .nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--gold)}
 .dd{position:relative}
@@ -51,7 +51,7 @@ p{margin:0 0 1em}
 .top .btn{padding:11px 18px;font-size:14px}
 .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line2);color:var(--ink);width:46px;height:46px;cursor:pointer;border-radius:2px}
 .burger svg{width:22px;height:22px}
-@media(max-width:1100px){.nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px) 22px;max-height:calc(100svh - 76px);overflow:auto}.nav.open{display:flex}.burger{display:grid;place-items:center}.dd-menu{position:static;display:grid;border:0;background:none;padding:0 0 0 14px;min-width:0}.dd>button{display:none}.top .wrap>.btn{display:none}}
+@media(max-width:1260px){.nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px) 22px;max-height:calc(100svh - 76px);overflow:auto}.nav.open{display:flex}.burger{display:grid;place-items:center}.dd-menu{position:static;display:grid;border:0;background:none;padding:0 0 0 14px;min-width:0}.dd>button{display:none}.top .wrap>.btn{display:none}}
 
 /* hero carousel */
 .hero{position:relative;min-height:clamp(520px,66svh,640px);display:grid;align-items:center;overflow:hidden;isolation:isolate;background:linear-gradient(90deg,var(--bg) 0%,#0e0d2a 40%,#0d0520 100%)}
@@ -322,3 +322,16 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 @media(max-width:900px){.hero.low h2{font-size:clamp(30px,8vw,40px)}}
 @media(max-width:700px){.lgm.js{height:280svh}.lgm.js .lgm-copy{padding-bottom:84px}.lgm.js .lgm-hint{bottom:84px}.lgm-copy .lead{font-size:15px;margin-bottom:16px}.lgm-copy h1{font-size:clamp(24px,6.6vw,32px)}.lgm-copy .ctas{flex-direction:row;flex-wrap:nowrap;gap:8px}.lgm-copy .ctas .btn{width:auto;flex:1 1 0;padding-inline:10px;white-space:nowrap}.lgm-sparks i{width:7px;height:7px;margin:-3.5px}}
 @media(max-height:560px){.lgm-copy .lead{display:none}}
+
+/* Online booking page (kratisi.html) */
+.bk{max-width:900px}
+.bk form.f h2{font-size:clamp(22px,2.2vw,28px);margin:18px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.bk form.f h2:first-child{margin-top:0;padding-top:0;border-top:0}
+.f small{font-size:13px;color:var(--mute)}
+.f input[type=date],.f input[type=time]{color-scheme:dark}
+.f [hidden]{display:none}
+.f :user-invalid{border-bottom-color:#e0795f}
+.bk-send{display:flex;flex-wrap:wrap;gap:12px}
+.steps.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:800px){.steps.s3{grid-template-columns:1fr;gap:18px}}
+@media(max-width:640px){.bk-send .btn{width:100%;justify-content:center}}

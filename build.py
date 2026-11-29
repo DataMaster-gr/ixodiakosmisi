@@ -221,7 +221,7 @@ def nav(cur):
 <nav class="nav" id="nav" aria-label="Κύριο μενού">{a("index.html","Αρχική","index")}
 <div class="dd"><button type="button" aria-haspopup="true">Υπηρεσίες ▾</button><div class="dd-menu"><a href="ypiresies.html"{" aria-current=page" if cur=="ypiresies" else ""}>Όλες οι υπηρεσίες</a>{sv}</div></div>
 <div class="dd"><button type="button" aria-haspopup="true">Εκδηλώσεις ▾</button><div class="dd-menu">{ev}</div></div>
-{a("paketa.html","Πακέτα","paketa")}{a("portfolio.html","Δουλειές μας","portfolio")}{a("asfaleia.html","Ασφάλεια","asfaleia")}{a("epikoinonia.html","Επικοινωνία","epikoinonia")}</nav>
+{a("paketa.html","Πακέτα","paketa")}{a("portfolio.html","Δουλειές μας","portfolio")}{a("asfaleia.html","Ασφάλεια","asfaleia")}{a("kratisi.html","Κράτηση online","kratisi")}{a("epikoinonia.html","Επικοινωνία","epikoinonia")}</nav>
 <a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a>
 </div></header>'''
 
@@ -231,14 +231,14 @@ def footer():
 <div><img class="flogo" src="img/logo-nav.webp" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="404" height="184" loading="lazy"><p>{TAGLINE}</p>
 <div class="soc"><a href="{IG}" rel="noopener" aria-label="Instagram" title="Instagram">{ic("ig","")}</a><a href="{TT}" rel="noopener" aria-label="TikTok" title="TikTok">{ic("tt","")}</a><a href="{FB}" rel="noopener" aria-label="Facebook" title="Facebook">{ic("fb","")}</a></div></div>
 <div><h4>Υπηρεσίες</h4><ul>{sv}<li><a href="ypiresies.html">Όλες οι υπηρεσίες</a></li></ul></div>
-<div><h4>Η εταιρεία</h4><ul><li><a href="paketa.html">Πακέτα</a></li><li><a href="portfolio.html">Δουλειές μας</a></li><li><a href="asfaleia.html">Ασφάλεια</a></li><li><a href="epoxiaka.html">Εποχιακά</a></li><li><a href="gender-reveal.html">Gender reveal</a></li></ul></div>
+<div><h4>Η εταιρεία</h4><ul><li><a href="kratisi.html">Κράτηση online</a></li><li><a href="paketa.html">Πακέτα</a></li><li><a href="portfolio.html">Δουλειές μας</a></li><li><a href="asfaleia.html">Ασφάλεια</a></li><li><a href="epoxiaka.html">Εποχιακά</a></li><li><a href="gender-reveal.html">Gender reveal</a></li></ul></div>
 <div><h4>Επικοινωνία</h4><div class="soc con"><a href="tel:{PHONE}" aria-label="Τηλέφωνο {PHONE_FMT}" title="Τηλέφωνο {PHONE_FMT}" data-k="phone">{ic("phone","")}</a><a href="mailto:{EMAIL}" aria-label="Email {EMAIL}" title="Email {EMAIL}" data-k="mail">{ic("mail","")}</a><a href="{VIBER}" rel="noopener" aria-label="Viber" title="Viber" data-k="viber">{ic("viber","")}</a><a href="{WA}" rel="noopener" aria-label="WhatsApp" title="WhatsApp" data-k="wa">{ic("wa","")}</a><a href="{MSG}" rel="noopener" aria-label="Messenger" title="Messenger" data-k="msg">{ic("msg","")}</a></div></div>
 </div><div class="legal"><span>© <span id="y">{date.today().year}</span> {NAME}</span><a href="politiki-aporritou.html">Πολιτική απορρήτου</a></div></footer>
 <nav class="callbar" aria-label="Γρήγορη επικοινωνία"><a href="tel:{PHONE}">{ic("phone","")}Κλήση</a><a href="{VIBER}">{ic("viber","")}Viber</a><a href="{WA}">{ic("wa","")}WhatsApp</a></nav>'''
 
 def cta(h="Κλείσε ημερομηνία τώρα", p="Εσύ φέρνεις τη στιγμή, εμείς τη μετατρέπουμε σε αξέχαστη. Πες μας για την εκδήλωσή σου και θα σου ετοιμάσουμε προσωπική πρόταση."):
     return f'''<section class="band cta"><div class="wrap"><div><h2>{h}</h2><p class="lead">{p}</p></div>
-<div class="ctas" style="margin:0"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="epikoinonia.html">{ic("mail","")}Ζήτησε προσφορά</a></div></div></section>'''
+<div class="ctas" style="margin:0"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="epikoinonia.html">{ic("mail","")}Ζήτησε προσφορά</a><a class="btn btn-g" href="kratisi.html">{ic("clock","")}Κράτηση online</a></div></div></section>'''
 
 AREA_LD = [{"@type":"City","name":"Αθήνα"},{"@type":"City","name":"Πειραιάς"},{"@type":"AdministrativeArea","name":"Αττική"}]
 BUSINESS = {"@context":"https://schema.org","@type":"EntertainmentBusiness","@id":BASE+"/#business","name":NAME,"alternateName":"Ηχοδιακόσμηση Events","url":BASE+"/","telephone":PHONE_INT,"email":EMAIL,"image":BASE+"/img/og.jpg","logo":BASE+"/img/logo-square.png","description":"DJ, ηχητική κάλυψη, φωτορυθμικά, διακόσμηση, πυροτεχνήματα εδάφους, ανιματέρ και καραόκε για γάμους, βαπτίσεις, πάρτι και εταιρικές εκδηλώσεις.","areaServed":AREA_LD+[{"@type":"Country","name":"Ελλάδα"}],"sameAs":[IG,TT,FB],"slogan":TAGLINE}
@@ -496,7 +496,7 @@ def build():
     svcs = "".join(f'<label><input type="checkbox" name="services" value="{s["name"]}">{s["name"]}</label>' for s in SERVICES[:5]) + '<label><input type="checkbox" name="services" value="Άλλο">Άλλο</label>'
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Επικοινωνία και κρατήσεις</h1><p class="lead">Θα είμαστε πάντα κοντά σας. Καλέστε μας, στείλτε μήνυμα όπου σας βολεύει ή συμπληρώστε τη φόρμα και θα σας απαντήσουμε σύντομα.</p></div><div class="ico">{ic("phone","")}</div></div></section>
 {PULSE}<section class="band" style="padding-top:24px"><div class="wrap"><div class="ways"><div class="way multi">{ic("phone","")}<span><b>Τηλέφωνο, Viber και WhatsApp</b><a class="num" href="tel:{PHONE}">{PHONE_FMT}</a></span><span class="opts"><a href="tel:{PHONE}">{ic("phone","")}Κλήση</a><a href="{VIBER}">{ic("viber","")}Viber</a><a href="{WA}">{ic("wa","")}WhatsApp</a></span></div>{"".join(f'<a class="way" href="{h}">{ic(i,"")}<span><b>{t}</b><small>{s}</small></span></a>' for h,i,t,s in ways)}</div></div></section>
-<section class="band alt"><div class="wrap two" style="align-items:start"><div><h2>Ζητήστε προσφορά</h2><p class="lead">Πείτε μας λίγα λόγια για την εκδήλωσή σας. Όσο περισσότερα ξέρουμε, τόσο πιο ακριβή θα είναι η πρότασή μας.</p><p class="mute">{AREA_LINE}</p>{draft("Η φόρμα θα συνδεθεί με το email της επιχείρησης (π.χ. Formspree ή δική μας φόρμα στον server).")}</div>
+<section class="band alt"><div class="wrap two" style="align-items:start"><div><h2>Ζητήστε προσφορά</h2><p class="lead">Πείτε μας λίγα λόγια για την εκδήλωσή σας. Όσο περισσότερα ξέρουμε, τόσο πιο ακριβή θα είναι η πρότασή μας.</p><p class="mute">{AREA_LINE}</p><p>Έχετε ήδη αποφασίσει; Συμπληρώστε όλα τα στοιχεία της εκδήλωσης στη σελίδα <a href="kratisi.html">Κράτηση online</a>.</p>{draft("Η φόρμα θα συνδεθεί με το email της επιχείρησης (π.χ. Formspree ή δική μας φόρμα στον server).")}</div>
 <form class="f" id="contact-form" novalidate>
 <label>Ονοματεπώνυμο *<input id="name" name="name" required autocomplete="name"></label>
 <label>Τηλέφωνο *<input id="tel" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></label>
@@ -514,6 +514,46 @@ def build():
     page("epikoinonia.html","Επικοινωνία & Προσφορά για Εκδήλωση | Ηχοδιακόσμηση",
          f"Κλείστε ημερομηνία για την εκδήλωσή σας. Τηλέφωνο {PHONE_FMT}, Viber, WhatsApp, Messenger ή φόρμα. Εξυπηρετούμε Αθήνα, Πειραιά και όλη την Αττική.",
          body, [BUSINESS, crumbs_ld(cr)], "epikoinonia")
+
+    # BOOKING (online reservation request; fields follow the "Επιβεβαίωση Κράτησης" PDF, without the financial part that we fill in)
+    cr = [("Αρχική","index.html"),("Κράτηση online","kratisi.html")]
+    bsv = ["DJ / Μουσική κάλυψη","Ηχητική κάλυψη","Φωτισμός / Φωτορυθμικά","Καπνομηχανή","Ειδικά εφέ","Μικρόφωνο / Μικροφωνική κάλυψη","Ασύρματο μικρόφωνο","Διακόσμηση","Πυροτεχνήματα εδάφους","Ανιματέρ / παιδικά παιχνίδια","Καραόκε / music games"]
+    bchecks = "".join(f'<label><input type="checkbox" name="services" value="{x}">{x}</label>' for x in bsv) + '<label><input type="checkbox" name="services" value="Άλλο" id="b-other-on">Άλλο</label>'
+    bpk = '<option value="">Δεν έχω αποφασίσει ακόμη</option>' + "".join(f'<option>{p[0]}</option>' for p in PACKAGES) + '<option>Προσαρμοσμένο, θα το συζητήσουμε</option>'
+    bsteps = [("Συμπληρώνετε τη φόρμα","Μας δίνετε τα στοιχεία της εκδήλωσης: ημερομηνία, χώρο, ώρες και υπηρεσίες."),("Σας καλούμε","Ελέγχουμε τη διαθεσιμότητα της ημερομηνίας και συμφωνούμε μαζί τις λεπτομέρειες και το κόστος."),("Επιβεβαίωση κράτησης","Σας στέλνουμε γραπτή επιβεβαίωση. Η κράτηση γίνεται οριστική με την καταβολή της συμφωνημένης προκαταβολής.")]
+    body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Κράτηση online</h1><p class="lead">Συμπληρώστε τα στοιχεία της εκδήλωσής σας και θα επικοινωνήσουμε μαζί σας για να επιβεβαιώσουμε τη διαθεσιμότητα και να κλείσουμε την ημερομηνία.</p></div></div></section>
+{PULSE}<section class="band" style="padding-top:24px"><div class="wrap"><ol class="steps s3">{"".join(f"<li><b>{b}</b><span>{t}</span></li>" for b,t in bsteps)}</ol></div></section>
+<section class="band alt"><div class="wrap bk">
+<form class="f" id="booking-form" novalidate data-wa="{WA}" data-mail="{EMAIL}">
+<h2 class="full">Στοιχεία επικοινωνίας</h2>
+<label>Ονοματεπώνυμο *<input name="client_name" required autocomplete="name"></label>
+<label>Τηλέφωνο επικοινωνίας *<input name="phone" type="tel" required autocomplete="tel" inputmode="tel"></label>
+<label class="full">Email<input name="email" type="email" autocomplete="email"></label>
+<h2 class="full">Στοιχεία εκδήλωσης</h2>
+<label>Είδος εκδήλωσης *<select name="event_type" required><option value="">Επιλέξτε</option><option>Γάμος</option><option>Βάφτιση</option><option>Παιδικό πάρτι</option><option>Γενέθλια / πάρτι</option><option>Εταιρικό event</option><option>Εγκαίνια</option><option>Gender reveal</option><option>Άλλο</option></select></label>
+<label>Ημερομηνία εκδήλωσης *<input name="event_date" type="date" required></label>
+<label>Χώρος εκδήλωσης<input name="venue" placeholder="π.χ. όνομα κτήματος, αίθουσας ή «σπίτι»"></label>
+<label>Διεύθυνση χώρου<input name="venue_address" autocomplete="street-address"></label>
+<label>Τοποθεσία / περιοχή *<input name="location" required placeholder="π.χ. Γλυφάδα"></label>
+<label>Αριθμός καλεσμένων (περίπου)<input name="guests" type="number" min="1" inputmode="numeric"></label>
+<label class="full">Ηλικίες καλεσμένων<input name="ages" placeholder="π.χ. κυρίως παιδιά 5 έως 10, ή όλες οι ηλικίες"></label>
+<label>Ώρα έναρξης<input name="start_time" type="time"></label>
+<label>Ώρα λήξης<input name="end_time" type="time"></label>
+<label class="full">Από τι ώρα μπορούμε να στήσουμε στον χώρο;<input name="setup_time" type="time"><small>Ο εξοπλισμός είναι έτοιμος τουλάχιστον 30 λεπτά πριν την έναρξη.</small></label>
+<h2 class="full">Πακέτο και υπηρεσίες</h2>
+<label class="full">Πακέτο επιλογής<select name="package" id="b-package">{bpk}</select><small>Δείτε τι περιλαμβάνει κάθε πακέτο στη σελίδα <a href="paketa.html">Πακέτα</a>.</small></label>
+<fieldset class="full"><legend>Υπηρεσίες που σας ενδιαφέρουν</legend><div class="checks">{bchecks}</div></fieldset>
+<label class="full" id="b-other" hidden>Άλλο: περιγράψτε τι χρειάζεστε<input name="services_other"></label>
+<h2 class="full">Μουσική και σημειώσεις</h2>
+<label class="full">Μουσικές προτιμήσεις<textarea name="music" rows="3" placeholder="Είδη, καλλιτέχνες ή τραγούδια που θέλετε (ή δεν θέλετε) να ακουστούν"></textarea><small>Μπορείτε να μας στείλετε λίστα τραγουδιών και αργότερα, έως και 5 ημέρες πριν την εκδήλωση.</small></label>
+<label class="full">Σημειώσεις / επιπλέον πληροφορίες<textarea name="notes" rows="4"></textarea></label>
+<label class="full consent"><input type="checkbox" required><span>Συμφωνώ με την επεξεργασία των στοιχείων μου για την εξυπηρέτηση του αιτήματος κράτησης, σύμφωνα με την <a href="politiki-aporritou.html">πολιτική απορρήτου</a>.</span></label>
+<div class="full bk-send"><button class="btn btn-p" type="submit" data-via="mail">{ic("mail","")}Αποστολή με email</button><button class="btn btn-g" type="submit" data-via="wa">{ic("wa","")}Αποστολή στο WhatsApp</button></div>
+<p class="full mute" style="margin:0">Η αποστολή της φόρμας είναι αίτημα κράτησης, όχι οριστική κράτηση. Το κόστος, η προκαταβολή και ο τρόπος πληρωμής συμφωνούνται μαζί σας και αναγράφονται στη γραπτή επιβεβαίωση που θα λάβετε.</p>
+</form></div></section>'''
+    page("kratisi.html","Κράτηση Online για DJ, Ήχο & Διακόσμηση Εκδήλωσης | Ηχοδιακόσμηση",
+         "Κλείστε online την ημερομηνία της εκδήλωσής σας. Συμπληρώστε χώρο, ώρες, πακέτο και υπηρεσίες και θα σας καλέσουμε για επιβεβαίωση. Αθήνα και όλη η Αττική.",
+         body, [BUSINESS, crumbs_ld(cr)], "kratisi")
 
     # PRIVACY
     cr = [("Αρχική","index.html"),("Πολιτική απορρήτου","politiki-aporritou.html")]
