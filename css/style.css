@@ -343,9 +343,6 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 .xp-rig{display:none;position:absolute;left:33%;top:11.147%;width:35.143%;aspect-ratio:492/296;transform-origin:50% 55%;will-change:transform}
 .xp.js .xp-rig{display:block}
 .xp-p{position:absolute;inset:0;will-change:transform,opacity}
-.xp-p img{position:absolute;display:block;height:auto;max-width:none}
-.xp-lab{position:absolute;transform:translate(-50%,0) scale(var(--ls,1));transform-origin:50% 0;white-space:nowrap;font:500 11px/1 "Inter Tight",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#cfe0ff;text-shadow:0 1px 6px #000;padding-top:10px}
-.xp-lab::before{content:"";position:absolute;left:50%;top:0;width:1px;height:6px;background:#9fc2ff}
-.xp-lab.up{transform:translate(-50%,-100%) scale(var(--ls,1));transform-origin:50% 100%;padding:0 0 10px}
-.xp-lab.up::before{top:auto;bottom:0}
-@media(max-width:700px){.xp.js{height:380svh}.xp-lab{display:none}}
+.xp-p img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none}
+.xp.js .lgm-final{opacity:0}
+@media(max-width:700px){.xp.js{height:380svh}}

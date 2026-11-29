@@ -397,21 +397,17 @@ def build():
          lgm + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/logomotion.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
 
     # HOME, TEST VARIATION 2: the headphones assemble from their parts while the view zooms out (index-parts.html). index.html is untouched.
-    # img/parts/ = the logo headphones cut into band / outer cap / ring / ear cushion per side + drawn internals (driver, board, battery, mic).
+    # img/parts/ = the logo headphones redrawn from scratch as independent vector parts (img/parts/make-parts.py writes them):
+    # band.svg, cap.svg, shell.svg, cush.svg, drv.svg, all in the 492x296 frame of the logo headphones. Cup parts are drawn for the left side and mirrored for the right.
     # Rollback = delete this block, js/partsmotion.js, img/parts/ and the "Exploded headphones" block in css/style.css.
-    def xp(key, src, cx, dx, a, b, lab="", flip=False, dy=0, ea=0, eb=.1):
-        if src.endswith(".svg"):
-            im = f'<img src="img/parts/{src}" alt="" width="120" height="140" style="left:{(cx-60)/492*100:.3f}%;top:{130/296*100:.3f}%;width:{120/492*100:.3f}%{";transform:scaleX(-1)" if flip else ""}">'
-        else:
-            im = f'<img src="img/parts/{src}" alt="" width="492" height="296" style="left:0;top:0;width:100%">'
-        up = dy or lab in ("Μαξιλαράκι",)
-        lb = f'<span class="xp-lab{" up" if up else ""}" style="left:{cx/492*100:.2f}%;top:{(4 if dy else 126 if up else 276)/296*100:.2f}%">{lab}</span>' if lab else ""
-        return f'<div class="xp-p{" xp-in" if src.endswith(".svg") else ""}" data-dx="{dx}" data-dy="{dy}" data-a="{a}" data-b="{b}" data-ea="{ea}" data-eb="{eb}" data-s="{-1 if cx < 245 else 1 if cx > 246 else 0}">{im}{lb}</div>'
-    # (key, file, rest x, exploded offset, join from, join to, label, mirrored, exploded y offset, enter from, enter to)
-    parts = xp("drv","drv.svg",112,-70,.36,.52,"Ηχείο",ea=.02,eb=.16) + xp("drv","drv.svg",491-112,70,.36,.52,"",True,ea=.02,eb=.16)
-    parts += xp("band","band.webp",245,0,.44,.62,"Στέκα",dy=-120,ea=.20,eb=.34)
-    parts += xp("cush","cushL.webp",143,10,.34,.56,"Μαξιλαράκι",ea=.08,eb=.22) + xp("shell","shellL.webp",62,-170,.40,.58,"Περίβλημα",ea=.14,eb=.28)
-    parts += xp("cush","cushR.webp",491-143,-10,.34,.56,ea=.08,eb=.22) + xp("shell","shellR.webp",491-62,170,.40,.58,ea=.14,eb=.28)
+    def xp(src, side, dx, a, b, ea, eb, dy=0):
+        flip = ' style="transform:scaleX(-1)"' if side > 0 else ""
+        return (f'<div class="xp-p{" xp-in" if src == "drv" else ""}" data-dx="{-dx * side if side else dx}" data-dy="{dy}" data-a="{a}" data-b="{b}" data-ea="{ea}" data-eb="{eb}" data-s="{side}">'
+                f'<img src="img/parts/{src}.svg" alt="" width="492" height="296"{flip}></div>')
+    # (file, exploded x offset for the left cup, join from, join to, enter from, enter to); the right cup mirrors the left
+    CUP = (("drv", -70, .36, .52, .02, .16), ("cap", -230, .44, .60, .18, .32), ("shell", -150, .40, .58, .13, .27), ("cush", 10, .34, .56, .07, .21))
+    parts = "".join(xp(n, sd, dx, a, b, ea, eb) for sd in (-1, 1) for n, dx, a, b, ea, eb in CUP)
+    parts += xp("band", 0, 0, .46, .64, .22, .36, dy=-120)
     layers2 = "".join(f'<img class="lgm-l lgm-{k}" src="img/hero-motion/{k}.webp" width="{w}" height="{h}" alt="" style="left:{x}%;top:{y}%;width:{wd}%">' for k, x, y, wd, w, h in LY if k != "hp")
     xpm = f'''<section class="lgm xp"><div class="lgm-stage"><div class="lgm-frame">
 <div class="xp-bg"><img class="lgm-plate" src="img/hero-motion/plate.jpg" width="1400" height="933" alt="">
