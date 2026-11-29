@@ -1,6 +1,6 @@
 // Exploded-view intro (test page index-parts.html). The logo headphones start taken apart and seen up close:
-// band, outer caps, chrome shells, ear cushions and speaker drivers are vector drawings (img/parts/*.svg). The parts fly in from outside the stage.
-// Scrolling pushes every part into place while the view zooms out; then the waves and the name come in around the assembled vector headset.
+// band, shells and ear cushions are the logo artwork itself at 4x resolution (img/parts/*.webp); the speaker drivers are drawn. The parts fly in from outside the stage.
+// Scrolling pushes every part into place while the view zooms out; then the waves and the name come in around the assembled headset.
 // The picture is never shown larger than its own size.
 {
   const sec = document.querySelector('.lgm.xp');
@@ -23,7 +23,7 @@
       lift = Math.max(0, Math.min(top + h * 0.6 - (sh - ch - 14), top + h * 0.07));
       scrim.style.height = Math.min(sh, ch + 110) + 'px';
       u = w * 0.35143 / 492;                                   // screen px per unit of the headphones artwork
-      Z0 = Math.max(1.12, Math.min(2.6, sw * 0.96 / (952 * u))); spread = Math.max(0.3, Math.min(1, (sw * 0.96 / (u * Z0) - 492) / 460));   // close-up that fits the screen (vector parts stay sharp at any size)
+      Z0 = Math.max(1.12, Math.min(2, sw * 0.96 / (832 * u))); spread = Math.max(0.3, Math.min(1, (sw * 0.96 / (u * Z0) - 492) / 340));   // close-up that fits the screen (the parts are 4x the logo, so they stay sharp)
       offX = sw / (u * Z0) + 200; offY = sh / (u * Z0) + 200;   // far enough (in artwork units) to start outside the visible stage
       cy0 = sh / 2 - (top + h * 0.11147 + 296 * u * 0.55);     // how far the headphones are from the middle of the stage
     };
@@ -32,7 +32,7 @@
     const draw = now => {
       const t = now / 1000;
       // zoom out from the close-up while the parts come together
-      const k = 1 - inOut(seg(p, 0.3, 0.64)), z = 1 + (Z0 - 1) * k;
+      const k = 1 - inOut(seg(p, 0.3, 0.62)), z = 1 + (Z0 - 1) * k;
       rig.style.transform = 'translateY(' + (cy0 * k).toFixed(1) + 'px) scale(' + z.toFixed(4) + ')';
       const hideIn = 1 - seg(p, 0.5, 0.56), bob = 1 - seg(p, 0.34, 0.6);
       parts.forEach((q, i) => {
@@ -53,7 +53,7 @@
       wl.style.transform = 'scaleY(' + (1 + calm * 0.16 * Math.sin(p * 60 + 1)).toFixed(3) + ')'; wr.style.transform = 'scaleY(' + (1 + calm * 0.16 * Math.sin(p * 60 + 2.4)).toFixed(3) + ')';
       wl.style.opacity = flick(p, 0.64, 0.82, 0.13) * out; wr.style.opacity = flick(p, 0.66, 0.84, 0.57) * out;
       sparks.forEach((s, i) => { const a = 0.62 + (i % 7) * 0.025, on = flick(p, a, a + 0.14, i * 0.37), gone = 1 - seg(p, 0.84, 0.9); s.style.opacity = (on * gone * (0.65 + 0.35 * Math.sin(t * (5 + i % 4) + i))).toFixed(2); s.style.transform = 'scale(' + (0.6 + on * (0.6 + 0.4 * Math.sin(p * 40 + i))).toFixed(2) + ')'; });
-      // the name fades in and the stage lights come up; the vector headset stays (the flattened banner is only the no-JS fallback)
+      // the name fades in and the stage lights come up; the assembled headset stays (the flattened banner is only the no-JS fallback)
       const n = seg(p, 0.7, 0.84);
       name.style.opacity = n * out; name.style.transform = 'translateY(' + ((1 - outCubic(n)) * 22).toFixed(1) + '%)';
       const f = seg(p, 0.82, 0.93); glow.style.opacity = (Math.sin(f * Math.PI) * 0.7).toFixed(2);

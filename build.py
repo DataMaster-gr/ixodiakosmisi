@@ -397,17 +397,18 @@ def build():
          lgm + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/logomotion.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
 
     # HOME, TEST VARIATION 2: the headphones assemble from their parts while the view zooms out (index-parts.html). index.html is untouched.
-    # img/parts/ = the logo headphones redrawn from scratch as independent vector parts (img/parts/make-parts.py writes them):
-    # band.svg, cap.svg, shell.svg, cush.svg, drv.svg, all in the 492x296 frame of the logo headphones. Cup parts are drawn for the left side and mirrored for the right.
+    # img/parts/ = the logo headphones at 4x resolution (hp4-source.webp, super-resolved from the original artwork), cut by make-parts.py into
+    # band / shell / ear cushion per side, with the hidden open face of each shell painted in. drv.svg = drawn speaker driver (left cup; mirrored for the right).
     # Rollback = delete this block, js/partsmotion.js, img/parts/ and the "Exploded headphones" block in css/style.css.
     def xp(src, side, dx, a, b, ea, eb, dy=0):
-        flip = ' style="transform:scaleX(-1)"' if side > 0 else ""
-        return (f'<div class="xp-p{" xp-in" if src == "drv" else ""}" data-dx="{-dx * side if side else dx}" data-dy="{dy}" data-a="{a}" data-b="{b}" data-ea="{ea}" data-eb="{eb}" data-s="{side}">'
-                f'<img src="img/parts/{src}.svg" alt="" width="492" height="296"{flip}></div>')
-    # (file, exploded x offset for the left cup, join from, join to, enter from, enter to); the right cup mirrors the left
-    CUP = (("drv", -70, .36, .52, .02, .16), ("cap", -230, .44, .60, .18, .32), ("shell", -150, .40, .58, .13, .27), ("cush", 10, .34, .56, .07, .21))
-    parts = "".join(xp(n, sd, dx, a, b, ea, eb) for sd in (-1, 1) for n, dx, a, b, ea, eb in CUP)
-    parts += xp("band", 0, 0, .46, .64, .22, .36, dy=-120)
+        flip = ' style="transform:scaleX(-1)"' if side > 0 and src.endswith(".svg") else ""
+        return (f'<div class="xp-p{" xp-in" if src.endswith(".svg") else ""}" data-dx="{dx}" data-dy="{dy}" data-a="{a}" data-b="{b}" data-ea="{ea}" data-eb="{eb}" data-s="{side}">'
+                f'<img src="img/parts/{src}" alt="" width="492" height="296"{flip}></div>')
+    # (file, side, exploded x offset, join from, join to, enter from, enter to)
+    parts = xp("drv.svg", -1, -70, .36, .52, .02, .16) + xp("drv.svg", 1, 70, .36, .52, .02, .16)
+    parts += xp("shellL.webp", -1, -170, .40, .58, .14, .28) + xp("cushL.webp", -1, 10, .34, .56, .08, .22)
+    parts += xp("shellR.webp", 1, 170, .40, .58, .14, .28) + xp("cushR.webp", 1, -10, .34, .56, .08, .22)
+    parts += xp("band.webp", 0, 0, .44, .62, .20, .34, dy=-120)
     layers2 = "".join(f'<img class="lgm-l lgm-{k}" src="img/hero-motion/{k}.webp" width="{w}" height="{h}" alt="" style="left:{x}%;top:{y}%;width:{wd}%">' for k, x, y, wd, w, h in LY if k != "hp")
     xpm = f'''<section class="lgm xp"><div class="lgm-stage"><div class="lgm-frame">
 <div class="xp-bg"><img class="lgm-plate" src="img/hero-motion/plate.jpg" width="1400" height="933" alt="">
