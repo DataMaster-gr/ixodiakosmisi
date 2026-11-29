@@ -251,6 +251,12 @@ def crumbs_html(items):
     return '<nav class="crumbs" aria-label="Διαδρομή">' + '<span>/</span>'.join(f'<a href="{u}">{n}</a>' if i < len(items)-1 else f'<span aria-current="page" style="margin:0;opacity:1">{n}</span>' for i,(n,u) in enumerate(items)) + '</nav>'
 
 PAGES = []
+# cache-busting: css/js links carry a short hash of the file, so browsers never show a new page with an old stylesheet
+import hashlib
+def ver(path):
+    try: return path + "?v=" + hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), path), "rb").read()).hexdigest()[:8]
+    except OSError: return path
+
 def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots=None, og="og.jpg", sitemap=True):
     cf = canon_fn or fn
     ld = list(ld)
@@ -272,7 +278,7 @@ def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="{ver("css/style.css")}">
 {lds}
 </head>
 <body>
@@ -282,7 +288,7 @@ def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots
 {body}
 </main>
 {footer()}
-<script src="js/main.js" defer></script>{extra}
+<script src="{ver("js/main.js")}" defer></script>{extra}
 </body>
 </html>
 '''
@@ -388,7 +394,7 @@ def build():
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div>
 <div class="lgm-hint" aria-hidden="true"><span>Scroll</span><i></i></div></div></section>'''
     page("index-logo.html", "Δοκιμή: κίνηση λογότυπου | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με κίνηση του λογότυπου στο scroll.",
-         lgm + rest[:cut] + car + rest[cut:], [], "index", extra='<script src="js/logomotion.js" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
+         lgm + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/logomotion.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
 
     # SERVICES OVERVIEW
     cr = [("Αρχική","index.html"),("Υπηρεσίες","ypiresies.html")]
