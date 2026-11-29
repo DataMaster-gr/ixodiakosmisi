@@ -56,4 +56,4 @@ https://datamaster-gr.github.io/ixodiakosmisi/index-logo.html
 
 https://datamaster-gr.github.io/ixodiakosmisi/index-parts.html
 
-Δοκιμή μόνο (noindex, εκτός sitemap). Τα ακουστικά του λογότυπου ξεκινούν «λυμένα» (στέκα, περίβλημα, κέλυφος, μαξιλαράκι κομμένα από το ίδιο το λογότυπο· ηχείο, κύκλωμα, μπαταρία, μικρόφωνο σχεδιασμένα σε SVG) και ενώνονται ενώ το πλάνο απομακρύνεται. Η τελική εικόνα δεν ξεπερνά το 100% του μεγέθους της. Τα κομμάτια παράγονται από το `img/parts/make-parts.py` (θέλει Pillow και numpy). Για αφαίρεση: μπλοκ «TEST VARIATION 2» στο `build.py`, `js/partsmotion.js`, `img/parts/`, `index-parts.html`.
+Δοκιμή μόνο (noindex, εκτός sitemap). Τα ακουστικά του λογότυπου έρχονται «λυμένα» (στέκα, περίβλημα και μαξιλαράκι κομμένα από το ίδιο το λογότυπο· το ηχείο σχεδιασμένο σε SVG), μπαίνουν από έξω από το κάδρο και ενώνονται ενώ το πλάνο απομακρύνεται. Η τελική εικόνα δεν ξεπερνά το 100% του μεγέθους της. Τα κομμάτια παράγονται από το `img/parts/make-parts.py` (θέλει Pillow και numpy). Για αφαίρεση: μπλοκ «TEST VARIATION 2» στο `build.py`, `js/partsmotion.js`, `img/parts/`, `index-parts.html`.
