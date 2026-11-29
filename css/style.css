@@ -123,19 +123,18 @@ p{margin:0 0 1em}
 .card::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 20% 0%,rgba(120,150,255,.14),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
 .card .i,.card h3,.card p,.card .more{position:relative;transition:transform .45s cubic-bezier(.2,.7,.2,1),color .3s}
 .card .i{transform-origin:left center}
-a.card:hover::before,a.card:focus-visible::before{transform:scaleX(1)}
-a.card:hover::after,a.card:focus-visible::after{opacity:1}
-a.card:hover .i,a.card:focus-visible .i{transform:scale(1.4) rotate(-6deg);color:#cfe0ff}
-a.card:hover h3,a.card:focus-visible h3{transform:translateY(-2px) scale(1.04);transform-origin:left}
-a.card:hover p{transform:translateY(-2px)}
-a.card:hover .more{transform:translateX(8px)}
-a.card:hover{background:var(--panel);color:var(--ink)}
-div.card:hover .i{transform:scale(1.25);color:#cfe0ff}
+.card:hover::before,a.card:focus-visible::before{transform:scaleX(1)}
+.card:hover::after,a.card:focus-visible::after{opacity:1}
+.card:hover .i,a.card:focus-visible .i{transform:scale(1.4) rotate(-6deg);color:#cfe0ff}
+.card:hover h3,a.card:focus-visible h3{transform:translateY(-2px) scale(1.04);transform-origin:left}
+.card:hover p{transform:translateY(-2px)}
+.card:hover .more{transform:translateX(8px)}
+.card:hover{background:var(--panel);color:var(--ink)}
 .card .i{width:30px;height:30px;color:var(--gold);margin-bottom:18px;stroke-width:1.2}
 .card h3{margin:0 0 4px}
 .card p{margin:0;color:var(--mute);font-size:16px}
 .card .more{margin-top:auto;padding-top:22px;font-size:14px;color:var(--ink);letter-spacing:.02em}
-a.card:hover .more{color:var(--gold)}
+.card:hover .more{color:var(--gold)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px);align-items:center}
 @media(max-width:860px){.two{grid-template-columns:1fr}}
 .prose{max-width:66ch}
