@@ -46,3 +46,10 @@ python3 build.py .
 - Οι πορτοκαλί σημειώσεις στις σελίδες δείχνουν τι περιμένει επιβεβαίωση από τον πελάτη.
 - Το `BASE` στο `build.py` υποθέτει το domain `https://www.ixodiakosmisi.gr`.
 - Η φόρμα επικοινωνίας θέλει endpoint (`data-endpoint` στο `#contact-form`).
+
+
+## Δοκιμαστική σελίδα: κίνηση λογότυπου με το scroll
+
+https://datamaster-gr.github.io/ixodiakosmisi/index-logo.html
+
+Δοκιμή μόνο (noindex, εκτός sitemap). Η κανονική αρχική `index.html` δεν αλλάζει. Για αφαίρεση: σβήνουμε το μπλοκ «HOME, TEST VARIATION» στο `build.py`, τα `js/logomotion.js`, `img/logo/` και `index-logo.html`.

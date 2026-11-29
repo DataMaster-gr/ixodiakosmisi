@@ -289,3 +289,28 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
 svg.brand{fill:currentColor!important;stroke:none!important}
 .soc a[aria-label="TikTok"] svg{filter:drop-shadow(1px 1px 0 #fe2c55) drop-shadow(-1px -1px 0 #25f4ee);width:24px;height:24px}
 .soc a[aria-label="Facebook"] svg{width:26px;height:26px}
+/* Scroll-driven logo intro (test page index-logo.html). Rollback: delete this block, js/logomotion.js, img/logo/ and the TEST block in build.py */
+.lgm{position:relative;background:var(--bg)}
+.lgm.js{height:300svh}
+.lgm-stage{overflow:hidden;display:grid;place-items:center;isolation:isolate;min-height:min(640px,80svh);background:radial-gradient(ellipse 70% 62% at 50% 40%,#3a1f96 0%,#22135f 34%,#121a3e 62%,var(--bg) 100%)}
+.lgm.js .lgm-stage{position:sticky;top:var(--navh,80px);height:calc(100svh - var(--navh,80px));min-height:0}
+.lgm-in{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;padding:12px max(5vw,16px) 28px}
+.lgm-logo{position:relative;width:min(86vw,640px,66svh);aspect-ratio:808/368;margin-bottom:clamp(4px,1.5svh,18px)}
+.lgm-logo img{position:absolute;inset:0;width:100%;height:100%;will-change:transform,opacity}
+.lgm-wave{transform-origin:50.2% 55.5%}
+.lgm-head{transform-origin:50% 45%}
+.lgm-glow{position:absolute;inset:-30% -10%;background:radial-gradient(ellipse 45% 40% at 50% 52%,rgba(120,170,255,.55),rgba(90,60,255,.18) 45%,transparent 70%);opacity:0;pointer-events:none;mix-blend-mode:screen}
+.lgm-sparks{position:absolute;inset:0;pointer-events:none}
+.lgm-sparks i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;opacity:0;background:radial-gradient(circle,#fff 0%,var(--c,#6fb6ff) 35%,transparent 70%);box-shadow:0 0 12px 2px var(--c,#6fb6ff)}
+.lgm-copy h1{font-size:clamp(30px,3.6vw,50px);max-width:20ch;margin:0 auto 14px}
+.lgm-copy .lead{max-width:52ch;margin:0 auto 24px;color:#d6daea}
+.lgm-copy .ctas{justify-content:center;margin:0}
+.lgm-hint{display:none}
+.lgm.js .lgm-hint{display:flex;position:absolute;left:50%;bottom:26px;transform:translateX(-50%);flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#cfd6f3;pointer-events:none}
+.lgm-hint i{width:1px;height:44px;background:linear-gradient(180deg,#cfd6f3,rgba(207,214,243,0));animation:lgmhint 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes lgmhint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.hero.low{border-top:1px solid var(--line)}
+.hero.low h2{max-width:13ch;font-size:clamp(40px,4.2vw,60px)}
+@media(max-width:900px){.hero.low h2{font-size:clamp(30px,8vw,40px)}}
+@media(max-width:700px){.lgm.js{height:260svh}.lgm.js .lgm-stage{padding-bottom:64px}.lgm.js .lgm-hint{bottom:84px}.lgm-copy .lead{font-size:15px;margin-bottom:18px}.lgm-copy h1{font-size:clamp(27px,7.6vw,34px)}}
+@media(max-height:560px){.lgm-copy .lead{display:none}}

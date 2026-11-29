@@ -364,6 +364,25 @@ def build():
          "DJ, ηχητικά, φωτορυθμικά και διακόσμηση για βαφτίσεις, γάμους, παιδικά και εταιρικά πάρτι σε Αθήνα και Αττική. 10 χρόνια εμπειρία. Ζητήστε προσφορά.",
          body, [BUSINESS, faq_ld(HOME_FAQ)], "index")
 
+    # HOME, TEST VARIATION: scroll-driven logo intro (flat layers cut from the logo). index.html is untouched.
+    # Rollback = delete this block, js/logomotion.js, img/logo/ and the "Scroll-driven logo intro" block in css/style.css.
+    a = body.index('<section class="hero"'); b = body.index('</section>', a) + len('</section>')
+    hero = body[a:b]; rest = body[b:]
+    h1 = hero[hero.index('<h1>') + 4:hero.index('</h1>')]; la = hero.index('<p class="lead">'); lb = hero.index('</p>', la); lead = hero[la + 16:lb]
+    car = hero.replace('<h1>' + h1 + '</h1>', '<h2>Στιγμές από τις εκδηλώσεις μας</h2>').replace(hero[la:lb], '<p class="lead">Κονσόλα, φώτα, στολισμένα τραπέζια και κόσμος που χορεύει. Μια μικρή γεύση από όσα στήνουμε σε κάθε γιορτή.').replace('fetchpriority="high"', 'loading="lazy"').replace('class="hero"', 'class="hero low"')
+    cut = rest.index('<section class="band"', rest.index('class="facts"')); cut = rest.index('<section class="band"', cut + 10)
+    SP = [(21,52,"#6fb6ff"),(16,44,"#ffffff"),(12,58,"#ffb070"),(8,49,"#6fb6ff"),(25,61,"#9d7bff"),(19,36,"#6fb6ff"),(5,55,"#ffffff"),(28,47,"#ffb070"),
+          (79,52,"#6fb6ff"),(84,45,"#ffffff"),(88,57,"#ffb070"),(92,50,"#6fb6ff"),(75,60,"#9d7bff"),(81,37,"#6fb6ff"),(95,54,"#ffffff"),(72,46,"#ffb070")]
+    sparks = "".join(f'<i style="left:{x}%;top:{y}%;--c:{c}"></i>' for x, y, c in SP)
+    layers = "".join(f'<img class="lgm-{k}" src="img/logo/{k}.webp" width="808" height="368" alt="{alt}">' for k, alt in (("left",""),("right",""),("head","ΗΧΟΔΙΑΚΟΣΜΗΣΗ events"),("wave",""),("text","")))
+    lgm = f'''<section class="lgm"><div class="lgm-stage"><div class="lgm-in">
+<div class="lgm-logo"><div class="lgm-glow"></div>{layers}<div class="lgm-sparks" aria-hidden="true">{sparks}</div></div>
+<div class="lgm-copy"><h1>{h1}</h1><p class="lead">{lead}</p>
+<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="epikoinonia.html">Ζήτησε προσφορά</a></div></div></div>
+<div class="lgm-hint" aria-hidden="true"><span>Scroll</span><i></i></div></div></section>'''
+    page("index-logo.html", "Δοκιμή: κίνηση λογότυπου | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με κίνηση του λογότυπου στο scroll.",
+         lgm + rest[:cut] + car + rest[cut:], [], "index", extra='<script src="js/logomotion.js" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
+
     # SERVICES OVERVIEW
     cr = [("Αρχική","index.html"),("Υπηρεσίες","ypiresies.html")]
     body = f'''{svc_hero("ypiresies", cr, "Υπηρεσίες εκδηλώσεων στην Αθήνα: ήχος, φως, διακόσμηση και διασκέδαση", "Ήχος, φωτισμός, διακόσμηση, πυροτεχνήματα, photobooth, bar, ανιματέρ και music games. Ό,τι χρειάζεται μια γιορτή, από μία ομάδα που τα συντονίζει όλα.")}
