@@ -52,4 +52,4 @@ python3 build.py .
 
 https://datamaster-gr.github.io/ixodiakosmisi/index-logo.html
 
-Δοκιμή μόνο (noindex, εκτός sitemap). Η κανονική αρχική `index.html` δεν αλλάζει. Για αφαίρεση: σβήνουμε το μπλοκ «HOME, TEST VARIATION» στο `build.py`, τα `js/logomotion.js`, `img/logo/` και `index-logo.html`.
+Δοκιμή μόνο (noindex, εκτός sitemap). Η κανονική αρχική `index.html` δεν αλλάζει. Για αφαίρεση: σβήνουμε το μπλοκ «HOME, TEST VARIATION» στο `build.py`, τα `js/logomotion.js`, `img/hero-motion/` και `index-logo.html`.
