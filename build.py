@@ -302,7 +302,7 @@ def svc_cards(items):
 def events_chips():
     return '<ul class="chips">' + "".join(f'<li><a href="{u}">{n}</a></li>' if u else f'<li><span>{n}</span></li>' for n,u in EVENTS) + '</ul>'
 
-def draft(t): return f'<p class="draft">Σημείωση προσχεδίου: {t}</p>'
+def draft(t): return ""   # draft notes are no longer shown on the site; they live in EKKREMOTITES.md
 
 SEASONS = [
  ("xmas","tree","Χριστούγεννα","Χριστουγεννιάτικα πάρτι και εταιρικές γιορτές","Εταιρικά πάρτι, οικογενειακές γιορτές και εορταστικός στολισμός χώρων. Κλείστε νωρίς, οι ημερομηνίες του Δεκεμβρίου φεύγουν γρήγορα.","Ήχος και DJ για εταιρικά και οικογενειακά πάρτι;Χριστουγεννιάτικη διακόσμηση και φωτεινά στοιχεία;Ανιματέρ και παιχνίδια για τα παιδιά;Πρωτοχρονιάτικα πάρτι"),
@@ -467,7 +467,7 @@ def build():
     cr = [("Αρχική","index.html"),("Δουλειές μας","portfolio.html")]
     tiles = [("wedding","Γάμος","head"),("baptism","Βάπτιση","decor"),("party","Πάρτι","light"),("corporate","Εταιρικό event","note"),("baptism","Θεματικός στολισμός","decor"),("wedding","Πρώτος χορός","fire"),("party","Γενέθλια","kids"),("party","Gender reveal","heart"),("corporate","Εγκαίνια","star")]
     gal = '<figure data-cat="party"><img src="img/stage.jpg" alt="Σκηνή με νέον φωτισμό" loading="lazy"><figcaption>Σκηνικό ήχου και φωτισμού</figcaption></figure>'
-    gal += "".join(f'<figure class="ph" data-cat="{c}">{ic(i,"")}<figcaption>Θέση φωτογραφίας: {t}</figcaption></figure>' for c,t,i in tiles)
+    gal += "".join(f'<figure class="ph" data-cat="{c}">{ic(i,"")}<figcaption>{t}</figcaption></figure>' for c,t,i in tiles)
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Οι δουλειές μας</h1><p class="lead">Γάμοι, βαπτίσεις, πάρτι και εταιρικά events που ζωντανέψαμε με ήχο, φως και διακόσμηση. Περισσότερα καθημερινά στο <a href="{IG}">Instagram</a> και στο <a href="{TT}">TikTok</a>.</p></div><div class="ico">{ic("camera","")}</div></div></section>
 {PULSE}<section class="band" style="padding-top:24px"><div class="wrap">{draft("Χρειαζόμαστε 15 έως 30 φωτογραφίες από πραγματικές εκδηλώσεις του πελάτη (με άδεια των εικονιζόμενων). Τα πλαίσια είναι θέσεις φωτογραφιών.")}
 <div class="filters" role="group" aria-label="Φίλτρο"><button data-filter="all" aria-pressed="true">Όλα</button><button data-filter="wedding" aria-pressed="false">Γάμοι</button><button data-filter="baptism" aria-pressed="false">Βαπτίσεις</button><button data-filter="party" aria-pressed="false">Πάρτι</button><button data-filter="corporate" aria-pressed="false">Εταιρικά</button></div>
