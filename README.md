@@ -6,6 +6,10 @@
 
 Στατικό site (HTML/CSS/JS, χωρίς framework). Τα αρχεία στη ρίζα του repo είναι το έτοιμο site και ανεβαίνουν όπως είναι σε οποιοδήποτε static hosting.
 
+## Σελίδα «Έρχεται σύντομα»
+
+Όσο ισχύει `COMING_SOON = True` στην αρχή του `build.py`, το `index.html` είναι μια απλή σελίδα «έρχεται σύντομα» με τηλέφωνο, Viber, WhatsApp, email και social. Η πλήρης αρχική χτίζεται ως `index2.html` (noindex, εκτός sitemap) και όλα τα links «Αρχική» του site δείχνουν εκεί. Για το launch: `COMING_SOON = False`, `python3 build.py .`, push.
+
 ## Αλλαγές στο περιεχόμενο
 
 Όλα τα κείμενα και η δομή των σελίδων βρίσκονται στο `build.py`. Μετά από κάθε αλλαγή:

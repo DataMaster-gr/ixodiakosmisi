@@ -5,6 +5,10 @@ from datetime import date
 
 OUT = sys.argv[1]
 BASE = "https://www.ixodiakosmisi.gr"   # TODO: final domain
+# COMING_SOON = True: index.html is a simple "coming soon" page and the full home page is built as index2.html.
+# Set to False (and rebuild) to launch: the full home page goes back to index.html.
+COMING_SOON = True
+HOME = "index2.html" if COMING_SOON else "index.html"
 NAME = "ΗΧΟΔΙΑΚΟΣΜΗΣΗ events"
 PHONE = "6945303729"; PHONE_FMT = "6945 303 729"; PHONE_INT = "+306945303729"
 EMAIL = "ixodiakosmisi@yahoo.com"
@@ -216,9 +220,9 @@ def nav(cur):
     def a(h, t, k): return f'<a href="{h}"{" aria-current=page" if cur==k else ""}>{t}</a>'
     ev = "".join(a(e["slug"]+".html", e["nav"], e["slug"]) for e in EVENT_PAGES) + a("gender-reveal.html", "Gender reveal", "gender-reveal")
     return f'''<header class="top"><div class="wrap">
-<a class="brand" href="index.html" aria-label="{NAME} αρχική"><img src="img/logo-mark.webp" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="484" height="312"></a>
+<a class="brand" href="{HOME}" aria-label="{NAME} αρχική"><img src="img/logo-mark.webp" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="484" height="312"></a>
 <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Μενού">{ic("menu","")}</button>
-<nav class="nav" id="nav" aria-label="Κύριο μενού">{a("index.html","Αρχική","index")}
+<nav class="nav" id="nav" aria-label="Κύριο μενού">{a(HOME,"Αρχική","index")}
 <div class="dd"><button type="button" aria-haspopup="true">Υπηρεσίες ▾</button><div class="dd-menu"><a href="ypiresies.html"{" aria-current=page" if cur=="ypiresies" else ""}>Όλες οι υπηρεσίες</a>{sv}</div></div>
 <div class="dd"><button type="button" aria-haspopup="true">Εκδηλώσεις ▾</button><div class="dd-menu">{ev}</div></div>
 {a("paketa.html","Πακέτα","paketa")}{a("portfolio.html","Δουλειές μας","portfolio")}{a("asfaleia.html","Ασφάλεια","asfaleia")}{a("kratisi.html","Κράτηση online","kratisi")}{a("epikoinonia.html","Επικοινωνία","epikoinonia")}</nav>
@@ -367,9 +371,9 @@ def build():
 <div class="pk">{"".join(pk_card(p) for p in PACKAGES[:3])}</div></div></section>
 {faq_html(HOME_FAQ)}
 {cta()}'''
-    page("index.html", "DJ, Ήχος & Διακόσμηση Εκδηλώσεων στην Αθήνα | Ηχοδιακόσμηση",
+    page(HOME, "DJ, Ήχος & Διακόσμηση Εκδηλώσεων στην Αθήνα | Ηχοδιακόσμηση",
          "DJ, ηχητικά, φωτορυθμικά και διακόσμηση για βαφτίσεις, γάμους, παιδικά και εταιρικά πάρτι σε Αθήνα και Αττική. 10 χρόνια εμπειρία. Ζητήστε προσφορά.",
-         body, [BUSINESS, faq_ld(HOME_FAQ)], "index")
+         body, [BUSINESS, faq_ld(HOME_FAQ)], "index", robots="noindex" if COMING_SOON else None, sitemap=not COMING_SOON)
 
     # HOME, TEST VARIATION: scroll-driven logo intro built on the hero banner (img/hero-banner.jpg). index.html is untouched.
     # img/hero-motion/ holds the banner without its logo (plate.jpg) and the logo parts cut from the same picture, in the same frame.
@@ -423,7 +427,7 @@ def build():
          xpm + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/partsmotion.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
 
     # SERVICES OVERVIEW
-    cr = [("Αρχική","index.html"),("Υπηρεσίες","ypiresies.html")]
+    cr = [("Αρχική",HOME),("Υπηρεσίες","ypiresies.html")]
     body = f'''{svc_hero("ypiresies", cr, "Υπηρεσίες εκδηλώσεων στην Αθήνα: ήχος, φως, διακόσμηση και διασκέδαση", "Ήχος, φωτισμός, διακόσμηση, πυροτεχνήματα, photobooth, bar, ανιματέρ και music games. Ό,τι χρειάζεται μια γιορτή, από μία ομάδα που τα συντονίζει όλα.")}
 {PULSE}<section class="band" style="padding-top:20px"><div class="wrap">{svc_cards(SERVICES + [GR | {"short":"Μπαλόνια, μουσική και σωστό timing για τη μεγάλη αποκάλυψη."}])}</div></section>
 <section class="band alt"><div class="wrap two"><div><h2>Γιατί όλα από έναν</h2><p class="lead">Όταν ήχος, φως και διακόσμηση σχεδιάζονται μαζί, το αποτέλεσμα δένει. Έχετε έναν άνθρωπο επικοινωνίας, ένα πρόγραμμα και μία αισθητική.</p><p><a class="btn btn-g" href="paketa.html">{ic("gift","")}Δείτε τα πακέτα</a></p></div>
@@ -436,7 +440,7 @@ def build():
 
     # SERVICE PAGES
     for s in SERVICES:
-        cr = [("Αρχική","index.html"),("Υπηρεσίες","ypiresies.html"),(s["name"], s["slug"]+".html")]
+        cr = [("Αρχική",HOME),("Υπηρεσίες","ypiresies.html"),(s["name"], s["slug"]+".html")]
         related = [x for x in SERVICES if x["slug"] in s.get("rel", [])] or [x for x in SERVICES if x is not s][:3]
         quote = f'<p class="quote" style="margin-top:28px">{s["quote"]}</p>' if s.get("quote") else ""
         body = f'''{svc_hero(s["slug"], cr, s["h1"], s["lead"], alt=s.get("alt"))}
@@ -453,7 +457,7 @@ def build():
         page(s["slug"]+".html", s["title"], s["desc"], body, ld, s["slug"])
 
     # GENDER REVEAL
-    cr = [("Αρχική","index.html"),("Υπηρεσίες","ypiresies.html"),("Gender reveal","gender-reveal.html")]
+    cr = [("Αρχική",HOME),("Υπηρεσίες","ypiresies.html"),("Gender reveal","gender-reveal.html")]
     grfaq = [("Τι περιλαμβάνει ένα gender reveal;","Μουσική και ήχο με σωστό timing για τη στιγμή της αποκάλυψης, μπαλόνια reveal, θεματική διακόσμηση και, όπου επιτρέπεται, πυροτεχνήματα εδάφους. Το προσαρμόζουμε στον χώρο και στην παρέα σας."),("Μπορεί να γίνει σε σπίτι ή κήπο;","Ναι. Στήνουμε σε σπίτια, κήπους, αίθουσες και καταστήματα, αφού δούμε μαζί σας τον χώρο.")]
     body = f'''{svc_hero("gender-reveal", cr, GR["h1"], GR["lead"], "kratisi.html?paketo=" + __import__("urllib.parse").parse.quote("Πακέτο gender reveal"))}
 {PULSE}
@@ -468,7 +472,7 @@ def build():
     page("gender-reveal.html", GR["title"], GR["desc"], body, [crumbs_ld(cr), faq_ld(grfaq), {"@context":"https://schema.org","@type":"Service","name":"Gender reveal","serviceType":"Gender reveal party","description":GR["desc"],"provider":{"@id":BASE+"/#business"},"areaServed":AREA_LD,"url":BASE+"/gender-reveal.html"}], "gender-reveal")
 
     # PACKAGES
-    cr = [("Αρχική","index.html"),("Πακέτα","paketa.html")]
+    cr = [("Αρχική",HOME),("Πακέτα","paketa.html")]
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Πακέτα για κάθε εκδήλωση</h1><p class="lead">Έτοιμοι συνδυασμοί υπηρεσιών για να ξεκινήσετε εύκολα. Κάθε πακέτο προσαρμόζεται στον χώρο, στη διάρκεια και στους καλεσμένους σας.</p></div><div class="ico">{ic("gift","")}</div></div></section>
 {PULSE}<section class="band" style="padding-top:24px"><div class="wrap">{draft("Προτεινόμενα πακέτα για έγκριση από τον πελάτη. Χωρίς τιμές, όπως αποφασίστηκε.")}<div class="pk">{"".join(pk_card(p) for p in PACKAGES)}</div><p class="mute" style="margin-top:24px">Δείτε αναλυτικά τι προτείνουμε για <a href="vaftisi.html">βάφτιση</a>, <a href="paidiko-parti.html">παιδικό πάρτι</a>, <a href="gamos.html">γάμο</a>, <a href="etairikes-ekdiloseis.html">εταιρικές εκδηλώσεις</a> και <a href="gender-reveal.html">gender reveal</a>.</p></div></section>
 <section class="band alt"><div class="wrap two"><div><h2>Γιατί δεν βλέπετε τιμές</h2><p class="lead">Το κόστος ενός DJ ή ενός πακέτου εκδήλωσης εξαρτάται από πολλά. Δύο εκδηλώσεις δεν είναι ποτέ ίδιες. Η διάρκεια, ο χώρος, ο αριθμός των καλεσμένων και οι επιλογές σας αλλάζουν το τι χρειάζεται.</p><p>Αντί για μια γενική τιμή που δεν σας αντιπροσωπεύει, σας δίνουμε προσωπική προσφορά μετά από μια σύντομη κουβέντα, χωρίς καμία δέσμευση.</p><h3>Τι επηρεάζει το κόστος</h3><ul><li>Η διάρκεια της εκδήλωσης</li><li>Ο αριθμός των καλεσμένων και το μέγεθος του χώρου</li><li>Εσωτερικός ή εξωτερικός χώρος και η περιοχή</li><li>Οι επιπλέον υπηρεσίες: διακόσμηση, φωτισμός, ανιματέρ, photobooth</li></ul></div>
@@ -479,7 +483,7 @@ def build():
          body, [crumbs_ld(cr)], "paketa")
 
     # SAFETY
-    cr = [("Αρχική","index.html"),("Ασφάλεια","asfaleia.html")]
+    cr = [("Αρχική",HOME),("Ασφάλεια","asfaleia.html")]
     checks = [("Στήσιμο 30 λεπτά νωρίτερα","Ο εξοπλισμός είναι στημένος και ελεγμένος τουλάχιστον μισή ώρα πριν τη συμφωνημένη έναρξη. Καμία βιασύνη, καμία καθυστέρηση."),
               ("Τακτοποιημένα καλώδια","Καλώδια περασμένα και στερεωμένα, ώστε να μη σκοντάφτει κανείς: καλεσμένοι, σερβιτόροι, παιδιά."),
               ("Χωρίς εκτεθειμένα στοιχεία","Τίποτα πεταμένο ή εκτεθειμένο που θα μπορούσε να θέσει σε κίνδυνο την εκδήλωση ή την ομάδα μας."),
@@ -496,7 +500,7 @@ def build():
          body, [crumbs_ld(cr)], "asfaleia")
 
     # PORTFOLIO
-    cr = [("Αρχική","index.html"),("Δουλειές μας","portfolio.html")]
+    cr = [("Αρχική",HOME),("Δουλειές μας","portfolio.html")]
     tiles = [("wedding","Γάμος","head"),("baptism","Βάπτιση","decor"),("party","Πάρτι","light"),("corporate","Εταιρικό event","note"),("baptism","Θεματικός στολισμός","decor"),("wedding","Πρώτος χορός","fire"),("party","Γενέθλια","kids"),("party","Gender reveal","heart"),("corporate","Εγκαίνια","star")]
     gal = '<figure data-cat="party"><img src="img/stage.jpg" alt="Σκηνή με νέον φωτισμό" loading="lazy"><figcaption>Σκηνικό ήχου και φωτισμού</figcaption></figure>'
     gal += "".join(f'<figure class="ph" data-cat="{c}">{ic(i,"")}<figcaption>{t}</figcaption></figure>' for c,t,i in tiles)
@@ -510,7 +514,7 @@ def build():
          body, [crumbs_ld(cr)], "portfolio")
 
     # SEASONAL
-    cr = [("Αρχική","index.html"),("Εποχιακά","epoxiaka.html")]
+    cr = [("Αρχική",HOME),("Εποχιακά","epoxiaka.html")]
     blocks = ""
     for k,icn,name,head,txt,items in SEASONS:
         lis = "".join(f"<li><b>{x}</b></li>" for x in items.split(";"))
@@ -523,7 +527,7 @@ def build():
          body, [crumbs_ld(cr)], "epoxiaka")
 
     # CONTACT
-    cr = [("Αρχική","index.html"),("Επικοινωνία","epikoinonia.html")]
+    cr = [("Αρχική",HOME),("Επικοινωνία","epikoinonia.html")]
     ways = [(MSG,"msg","Messenger","Στείλτε μήνυμα"),(f"mailto:{EMAIL}","mail","Email",EMAIL),(IG,"ig","Instagram","@ixodiakosmisi_events"),(TT,"tt","TikTok","@ixodiakosmisi_events"),(FB,"fb","Facebook","ΗΧΟΔΙΑΚΟΣΜΗΣΗ events")]
     svcs = "".join(f'<label><input type="checkbox" name="services" value="{s["name"]}">{s["name"]}</label>' for s in SERVICES[:5]) + '<label><input type="checkbox" name="services" value="Άλλο">Άλλο</label>'
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Επικοινωνία και κρατήσεις</h1><p class="lead">Θα είμαστε πάντα κοντά σας. Καλέστε μας ή στείλτε μήνυμα όπου σας βολεύει. Για να κλείσετε ημερομηνία, συμπληρώστε την κράτηση online.</p></div><div class="ico">{ic("phone","")}</div></div></section>
@@ -535,7 +539,7 @@ def build():
          body, [BUSINESS, crumbs_ld(cr)], "epikoinonia")
 
     # BOOKING (online reservation request; fields follow the "Επιβεβαίωση Κράτησης" PDF, without the financial part that we fill in)
-    cr = [("Αρχική","index.html"),("Κράτηση online","kratisi.html")]
+    cr = [("Αρχική",HOME),("Κράτηση online","kratisi.html")]
     bsv = ["DJ / Μουσική κάλυψη","Ηχητική κάλυψη","Φωτισμός / Φωτορυθμικά","Καπνομηχανή","Ειδικά εφέ","Μικρόφωνο / Μικροφωνική κάλυψη","Ασύρματο μικρόφωνο","Διακόσμηση","Πυροτεχνήματα εδάφους","Ανιματέρ / παιδικά παιχνίδια","Καραόκε / music games"]
     bchecks = "".join(f'<label><input type="checkbox" name="services" value="{x}">{x}</label>' for x in bsv) + '<label><input type="checkbox" name="services" value="Άλλο" id="b-other-on">Άλλο</label>'
     bpk = '<option value="">Δεν έχω αποφασίσει ακόμη</option>' + "".join(f'<option>{p[0]}</option>' for p in PACKAGES) + '<option>Προσαρμοσμένο, θα το συζητήσουμε</option>'
@@ -575,7 +579,7 @@ def build():
          body, [BUSINESS, crumbs_ld(cr)], "kratisi")
 
     # PRIVACY
-    cr = [("Αρχική","index.html"),("Πολιτική απορρήτου","politiki-aporritou.html")]
+    cr = [("Αρχική",HOME),("Πολιτική απορρήτου","politiki-aporritou.html")]
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Πολιτική απορρήτου</h1></div></div></section>
 <section class="band"><div class="wrap prose">{draft("Χρειάζονται επωνυμία, ΑΦΜ και διεύθυνση της επιχείρησης για το τελικό κείμενο.")}
 <p>Η {NAME} σέβεται την ιδιωτικότητά σας. Τα στοιχεία που μας δίνετε μέσω της φόρμας κράτησης (όνομα, τηλέφωνο, email και πληροφορίες για την εκδήλωση) χρησιμοποιούνται αποκλειστικά για να απαντήσουμε στο αίτημά σας και να σας στείλουμε προσφορά.</p>
@@ -586,6 +590,7 @@ def build():
 
     build_events()
     build_404()
+    if COMING_SOON: build_coming_soon()
 
     # sitemap & robots
     with open(os.path.join(OUT,"sitemap.xml"),"w",encoding="utf-8") as f:
@@ -665,7 +670,7 @@ EVENT_PAGES = [
 
 def build_events():
     for e in EVENT_PAGES:
-        cr = [("Αρχική","index.html"),(e["name"], e["slug"]+".html")]
+        cr = [("Αρχική",HOME),(e["name"], e["slug"]+".html")]
         rel = [x for x in SERVICES if x["slug"] in e["rel"]]
         from urllib.parse import quote
         feats = "".join(f'<li><b><a href="{u}.html">{b}</a></b><span>{t}</span></li>' for b,t,u in e["feats"])
@@ -681,6 +686,71 @@ def build_events():
 {cta()}'''
         ld = [crumbs_ld(cr), {"@context":"https://schema.org","@type":"Service","name":e["h1"],"serviceType":e["name"],"description":e["desc"],"provider":{"@id":BASE+"/#business"},"areaServed":AREA_LD,"url":BASE+"/"+e["slug"]+".html"}, faq_ld(e["faq"])]
         page(e["slug"]+".html", e["title"], e["desc"], body, ld, e["slug"])
+
+def build_coming_soon():
+    """Standalone "coming soon" page written as index.html while COMING_SOON is True."""
+    title = "Ηχοδιακόσμηση events | Έρχεται σύντομα"
+    desc = "DJ, ήχος, φωτισμός και διακόσμηση εκδηλώσεων σε Αθήνα και Αττική. Ο νέος μας ιστότοπος έρχεται σύντομα. Καλέστε μας στο " + PHONE_FMT + "."
+    ld = f'<script type="application/ld+json">{json.dumps(BUSINESS, ensure_ascii=False)}</script>'
+    soc = lambda href, label: f'<a href="{href}" target="_blank" rel="noopener">{label}</a>'
+    doc = f'''<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{BASE}/">
+<meta name="theme-color" content="#0a0c13">
+<meta property="og:type" content="website"><meta property="og:locale" content="el_GR"><meta property="og:site_name" content="{NAME}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}/"><meta property="og:image" content="{BASE}/img/og.jpg">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root{{color-scheme:dark;--bg:#0a0c13;--line2:rgba(222,230,255,.22);--ink:#f3f2ee;--mute:#a4a9bb;--gold:#93b8ff}}
+*{{box-sizing:border-box;margin:0}}
+html,body{{height:100%}}
+body{{min-height:100%;display:flex;align-items:center;justify-content:center;padding:32px 20px;font:400 17px/1.6 "Inter Tight",system-ui,sans-serif;color:var(--ink);text-align:center;
+background:linear-gradient(rgba(10,12,19,.80),rgba(10,12,19,.92)),url("img/hero-banner.jpg") center/cover no-repeat fixed,var(--bg)}}
+main{{max-width:640px}}
+.logo{{width:min(260px,62vw);height:auto;margin-bottom:28px}}
+.kicker{{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}}
+h1{{font:300 clamp(34px,7vw,56px)/1.1 "Noto Serif Display",Georgia,serif;margin-bottom:18px}}
+h1 em{{font-style:italic;color:var(--gold)}}
+p{{color:var(--mute)}}
+.cta{{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:32px 0 26px}}
+.btn{{display:inline-block;padding:13px 24px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-weight:500;transition:.2s}}
+.btn:hover{{border-color:var(--gold);color:var(--gold)}}
+.btn-g{{background:var(--gold);border-color:var(--gold);color:#0a0c13}}
+.btn-g:hover{{background:transparent}}
+.soc{{display:flex;gap:22px;justify-content:center;font-size:15px}}
+.soc a{{color:var(--mute);text-decoration:none}}.soc a:hover{{color:var(--gold)}}
+small{{display:block;margin-top:34px;font-size:13px;color:var(--mute);opacity:.7}}
+</style>
+{ld}
+</head>
+<body>
+<main>
+<img class="logo" src="img/logo-mark.webp" alt="{NAME}" width="484" height="312">
+<p class="kicker">DJ · Ήχος · Φωτισμός · Διακόσμηση</p>
+<h1>Ο νέος μας ιστότοπος <em>έρχεται σύντομα</em></h1>
+<p>{esc(TAGLINE)}</p>
+<p style="margin-top:10px">Μέχρι τότε, είμαστε ένα τηλεφώνημα μακριά για την εκδήλωσή σας σε {AREA}.</p>
+<div class="cta">
+<a class="btn btn-g" href="tel:{PHONE}">Κλήση {PHONE_FMT}</a>
+<a class="btn" href="{VIBER}">Viber</a>
+<a class="btn" href="{WA}">WhatsApp</a>
+<a class="btn" href="mailto:{EMAIL}">Email</a>
+</div>
+<div class="soc">{soc(IG,"Instagram")}{soc(FB,"Facebook")}{soc(TT,"TikTok")}</div>
+<small>© {date.today().year} {NAME}</small>
+</main>
+</body>
+</html>
+'''
+    with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f: f.write(doc)
+    PAGES.append("index.html")
 
 def build_404():
     body = f'''<section class="phero"><div class="wrap"><div><h1>Η σελίδα δεν βρέθηκε</h1><p class="lead">Ίσως άλλαξε διεύθυνση. Δείτε τις <a href="ypiresies.html">υπηρεσίες</a> μας, τα <a href="paketa.html">πακέτα</a> ή καλέστε μας στο <a href="tel:{PHONE}">{PHONE_FMT}</a>.</p></div><div class="ico">{ic("note","")}</div></div></section>
