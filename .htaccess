@@ -1,0 +1,13 @@
+# Block working files (notes, build scripts) from being served publicly
+<FilesMatch "\.(md|py|pyc|sh|txt\.bak)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Custom 404 page
+ErrorDocument 404 /404.html
+
+# No directory listings
+Options -Indexes

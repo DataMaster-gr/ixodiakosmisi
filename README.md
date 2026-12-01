@@ -57,3 +57,7 @@ https://datamaster-gr.github.io/ixodiakosmisi/index-logo.html
 https://datamaster-gr.github.io/ixodiakosmisi/index-parts.html
 
 Δοκιμή μόνο (noindex, εκτός sitemap). Τα ακουστικά είναι το ίδιο το λογότυπο σε 4x ανάλυση (`img/parts/hp4-source.webp`), χωρισμένο σε στέκα, περίβλημα και μαξιλαράκι ανά πλευρά, με ζωγραφισμένη την κρυφή όψη του περιβλήματος· το ηχείο είναι σχεδιασμένο σε SVG. Μπαίνουν από έξω από το κάδρο και ενώνονται ενώ το πλάνο απομακρύνεται. Τα κομμάτια παράγονται με `python3 img/parts/make-parts.py img/parts/hp4-source.webp img/parts/` (θέλει Pillow και numpy). Για αφαίρεση: μπλοκ «TEST VARIATION 2» στο `build.py`, `js/partsmotion.js`, `img/parts/`, `index-parts.html`.
+
+## Hosting (Plesk, HappyByte)
+
+Το site ανεβαίνει αυτόματα στο ixodiakosmisi.gr μέσω Git στο Plesk με κάθε push στο `main`. Το `.htaccess` κρύβει τα αρχεία εργασίας (`.md`, `.py`) από το κοινό και ορίζει το `404.html` ως σελίδα σφάλματος.
