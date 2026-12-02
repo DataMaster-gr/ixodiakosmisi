@@ -620,12 +620,18 @@ def build():
 
     # PORTFOLIO
     cr = [("Αρχική",HOME),("Δουλειές μας","portfolio.html")]
-    tiles = [("wedding","Γάμος","head"),("baptism","Βάπτιση","decor"),("party","Πάρτι","light"),("corporate","Εταιρικό event","note"),("baptism","Θεματικός στολισμός","decor"),("wedding","Πρώτος χορός","fire"),("party","Γενέθλια","kids"),("party","Gender reveal","heart"),("corporate","Εγκαίνια","star")]
-    gal = '<figure data-cat="party"><img src="img/stage.jpg" alt="Σκηνή με νέον φωτισμό" loading="lazy"><figcaption>Σκηνικό ήχου και φωτισμού</figcaption></figure>'
-    gal += "".join(f'<figure class="ph" data-cat="{c}">{ic(i,"")}<figcaption>{t}</figcaption></figure>' for c,t,i in tiles)
+    shots = [("wedding","protos-xoros-aithousa",1280,800,True,"Πρώτος χορός νεόνυμφων σε αίθουσα δεξίωσης ανάμεσα σε πυροτεχνήματα εδάφους","Πρώτος χορός με πυροτεχνήματα εδάφους"),
+             ("wedding","dj-gamos",800,1000,False,"Κονσόλα DJ και laptop σε στολισμένη αίθουσα δεξίωσης γάμου","DJ σε δεξίωση γάμου"),
+             ("wedding","protos-xoros-exo",800,1000,False,"Ζευγάρι χορεύει σε υπαίθρια δεξίωση ανάμεσα σε σιντριβάνια ψυχρής φλόγας","Πρώτος χορός κάτω από τα αστέρια"),
+             ("wedding","mr-mrs",1280,800,True,"Φωτεινά γράμματα MR & MRS σε δεξίωση δίπλα στη θάλασσα στο ηλιοβασίλεμα","Φωτεινά γράμματα MR & MRS"),
+             ("party","parti-mov",800,1000,False,"Πάρτι με μοβ ατμοσφαιρικό φωτισμό και κόσμο που χορεύει","Φωτισμός πάρτι"),
+             ("wedding","sintrivania",800,1000,False,"Σιντριβάνια ψυχρής φλόγας στην πίστα κάτω από λευκή τέντα","Σιντριβάνια ψυχρής φλόγας"),
+             ("party","parti-vila",800,1000,False,"Πάρτι δίπλα σε πισίνα με χρωματιστό φωτισμό και μπαλόνια","Πάρτι σε βίλα με πισίνα"),
+             ("party","stage",0,0,False,"Σκηνή με νέον φωτισμό","Σκηνικό ήχου και φωτισμού")]
+    gal = "".join(f'<figure{" class=wide" if wd else ""} data-cat="{c}"><img src="img/{"" if n == "stage" else "portfolio/"}{n}.jpg"{f" width={w} height={h}" if w else ""} alt="{esc(alt)}" loading="lazy"><figcaption>{t}</figcaption></figure>' for c, n, w, h, wd, alt, t in shots)
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Οι δουλειές μας</h1><p class="lead">Γάμοι, βαπτίσεις, πάρτι και εταιρικά events που ζωντανέψαμε με ήχο, φως και διακόσμηση. Περισσότερα καθημερινά στο <a href="{IG}">Instagram</a> και στο <a href="{TT}">TikTok</a>.</p></div><div class="ico">{ic("camera","")}</div></div></section>
 {PULSE}<section class="band" style="padding-top:24px"><div class="wrap">{draft("Χρειαζόμαστε 15 έως 30 φωτογραφίες από πραγματικές εκδηλώσεις του πελάτη (με άδεια των εικονιζόμενων). Τα πλαίσια είναι θέσεις φωτογραφιών.")}
-<div class="filters" role="group" aria-label="Φίλτρο"><button data-filter="all" aria-pressed="true">Όλα</button><button data-filter="wedding" aria-pressed="false">Γάμοι</button><button data-filter="baptism" aria-pressed="false">Βαπτίσεις</button><button data-filter="party" aria-pressed="false">Πάρτι</button><button data-filter="corporate" aria-pressed="false">Εταιρικά</button></div>
+<div class="filters" role="group" aria-label="Φίλτρο"><button data-filter="all" aria-pressed="true">Όλα</button><button data-filter="wedding" aria-pressed="false">Γάμοι</button><button data-filter="party" aria-pressed="false">Πάρτι</button></div>
 <div class="gal">{gal}</div></div></section>
 {cta("Η επόμενη αξέχαστη εκδήλωση μπορεί να είναι η δική σας")}'''
     page("portfolio.html","Δουλειές μας: Βαφτίσεις, Γάμοι & Πάρτι | Ηχοδιακόσμηση",
