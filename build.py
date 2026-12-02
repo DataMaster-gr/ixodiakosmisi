@@ -266,6 +266,21 @@ SVC_GROUPS = [("Ήχος, φωτισμός & εφέ", ["dj-ixitiki-kalypsi","fot
               ("Ψυχαγωγία & διαδραστικές εμπειρίες", ["photobooth","mousika-paixnidia-karaoke","animater"]),
               ("Ολοκληρωμένες λύσεις μέσω έμπιστων συνεργατών", ["live-mousiki","fotografos","catering"])]
 
+GTM_ID = "GTM-KVFW3SVX"
+ANALYTICS = """<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    analytics_storage: 'denied', ad_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied',
+    wait_for_update: 500
+  });
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=%s"></script>
+<script>
+  gtag('js', new Date());
+</script>""" % GTM_ID
+
 def esc(s): return html.escape(s, quote=True)
 
 def nav(cur):
@@ -325,6 +340,7 @@ def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{ANALYTICS}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">{f'<meta name="robots" content="{robots}">' if robots else ""}
@@ -844,6 +860,7 @@ def build_coming_soon():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{ANALYTICS}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{BASE}/">
