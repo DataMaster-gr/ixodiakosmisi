@@ -33,3 +33,7 @@
 - **Εποχιακά** (`epoxiaka.html`): η ενότητα ενημερώνεται ανά εποχή με banner, κείμενο και αντίστοιχο post στα social. Στην αρχική εμφανίζεται αυτόματα το banner της τρέχουσας εποχής.
 - Οι σημειώσεις ανά υπηρεσία υπάρχουν ακόμη στο `build.py` (πεδίο `draft`), αλλά δεν τυπώνονται πια στις σελίδες.
 - Αποφάσεις: custom στατικό site (όχι WordPress), πακέτα χωρίς τιμές, premium σκούρο ύφος, διαχωριστικό LED equalizer.
+
+## Λογότυπο vector (logo/)
+- Έτοιμο vector λογότυπο σε `logo/` (SVG με layers + PNG). Να εγκριθεί από τον πελάτη πριν αντικαταστήσει τα raster `img/logo-*`.
+- Αν εγκριθεί: favicon/apple-touch-icon από το `ixodiakosmisi-mark.svg`, nav logo από το transparent SVG.
