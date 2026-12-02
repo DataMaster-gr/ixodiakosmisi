@@ -372,6 +372,6 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 .credits{max-width:var(--max);margin:0 auto;padding:14px max(5vw,16px);font-size:12px;color:var(--mute);text-align:center}.credits a{color:inherit}
 
 /* Portrait in the "Ο άνθρωπος πίσω από τη μουσική" section of the home page */
-.portrait{margin:0;max-width:520px}
+.portrait{margin:0}
 .portrait img{display:block;width:100%;height:auto;border:1px solid var(--line,rgba(255,255,255,.12))}
 @media(max-width:900px){.portrait{max-width:none}}
