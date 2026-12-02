@@ -34,7 +34,7 @@
     box.className = 'ck' + (document.querySelector('.callbar') ? ' over-bar' : '');
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'ck-t'); box.setAttribute('aria-describedby', 'ck-d');
     var pol = document.querySelector('a[href="politiki-aporritou.html"]') ? ' <a href="politiki-aporritou.html">Πολιτική απορρήτου</a>' : '';
-    box.innerHTML = '<h2 id="ck-t">Cookies</h2><p id="ck-d">Με τη συγκατάθεσή σας χρησιμοποιούμε cookies για να μετράμε την επισκεψιμότητα και την απόδοση των διαφημίσεών μας. Ο ιστότοπος λειτουργεί κανονικά και χωρίς αυτά.' + pol + '</p>' +
+    box.innerHTML = '<h2 id="ck-t">Cookies</h2><p id="ck-d">Χρησιμοποιούμε cookies για να σας προσφέρουμε καλύτερη εμπειρία και να βελτιώνουμε συνεχώς τον ιστότοπο και τις υπηρεσίες μας.' + pol + '</p>' +
       '<div class="ck-opt" hidden><label><input type="checkbox" id="ck-a"><span>Στατιστικά<small>Ανώνυμη μέτρηση επισκέψεων (Google Analytics).</small></span></label>' +
       '<label><input type="checkbox" id="ck-m"><span>Διαφήμιση<small>Μέτρηση αποτελεσμάτων και εξατομίκευση διαφημίσεων (Google Ads).</small></span></label></div>' +
       '<div class="ck-b"><button type="button" data-k="no">Απόρριψη</button><button type="button" data-k="yes">Αποδοχή</button><button type="button" class="ck-s" data-k="set">Ρυθμίσεις</button></div>';
