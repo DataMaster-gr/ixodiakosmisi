@@ -275,6 +275,13 @@ ANALYTICS = """<script>
     ad_user_data: 'denied', ad_personalization: 'denied',
     wait_for_update: 500
   });
+  try {
+    var ck = JSON.parse(localStorage.getItem('ixo-consent'));
+    if (ck && Date.now() - ck.t < 180 * 864e5) {
+      var ca = ck.a ? 'granted' : 'denied', cm = ck.m ? 'granted' : 'denied';
+      gtag('consent', 'update', { analytics_storage: ca, ad_storage: cm, ad_user_data: cm, ad_personalization: cm });
+    }
+  } catch (e) {}
 </script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=%s"></script>
 <script>
@@ -305,7 +312,7 @@ def footer():
 <div><h4>Υπηρεσίες</h4><ul>{sv}<li><a href="ypiresies.html">Όλες οι υπηρεσίες</a></li></ul></div>
 <div><h4>Η εταιρεία</h4><ul><li><a href="kratisi.html">Κράτηση online</a></li><li><a href="paketa.html">Πακέτα</a></li><li><a href="portfolio.html">Δουλειές μας</a></li><li><a href="asfaleia.html">Ασφάλεια</a></li><li><a href="epoxiaka.html">Εποχιακά</a></li><li><a href="gender-reveal.html">Gender reveal</a></li></ul></div>
 <div><h4>Επικοινωνία</h4><div class="soc con"><a href="tel:{PHONE}" aria-label="Τηλέφωνο {PHONE_FMT}" title="Τηλέφωνο {PHONE_FMT}" data-k="phone">{ic("phone","")}</a><a href="mailto:{EMAIL}" aria-label="Email {EMAIL}" title="Email {EMAIL}" data-k="mail">{ic("mail","")}</a><a href="{VIBER}" rel="noopener" aria-label="Viber" title="Viber" data-k="viber">{ic("viber","")}</a><a href="{WA}" rel="noopener" aria-label="WhatsApp" title="WhatsApp" data-k="wa">{ic("wa","")}</a><a href="{MSG}" rel="noopener" aria-label="Messenger" title="Messenger" data-k="msg">{ic("msg","")}</a></div></div>
-</div><div class="legal"><span>© <span id="y">{date.today().year}</span> {NAME}</span><a href="politiki-aporritou.html">Πολιτική απορρήτου</a></div></footer>
+</div><div class="legal"><span>© <span id="y">{date.today().year}</span> {NAME}</span><a href="politiki-aporritou.html">Πολιτική απορρήτου</a><a href="#" data-cookie-settings>Ρυθμίσεις cookies</a></div></footer>
 <nav class="callbar" aria-label="Γρήγορη επικοινωνία"><a href="tel:{PHONE}">{ic("phone","")}Κλήση</a><a href="{VIBER}">{ic("viber","")}Viber</a><a href="{WA}">{ic("wa","")}WhatsApp</a></nav>'''
 
 def cta(h="Κλείσε ημερομηνία τώρα", p="Εσύ φέρνεις τη στιγμή, εμείς τη μετατρέπουμε σε αξέχαστη. Πες μας για την εκδήλωσή σου και θα σου ετοιμάσουμε προσωπική πρόταση."):
@@ -361,6 +368,7 @@ def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots
 {body}
 </main>
 {footer()}
+<script src="{ver("js/consent.js")}" defer></script>
 <script src="{ver("js/main.js")}" defer></script>{extra}
 </body>
 </html>
@@ -694,7 +702,8 @@ def build():
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Πολιτική απορρήτου</h1></div></div></section>
 <section class="band"><div class="wrap prose">{draft("Χρειάζονται επωνυμία, ΑΦΜ και διεύθυνση της επιχείρησης για το τελικό κείμενο.")}
 <p>Η {NAME} σέβεται την ιδιωτικότητά σας. Τα στοιχεία που μας δίνετε μέσω της φόρμας κράτησης (όνομα, τηλέφωνο, email και πληροφορίες για την εκδήλωση) χρησιμοποιούνται αποκλειστικά για να απαντήσουμε στο αίτημά σας και να σας στείλουμε προσφορά.</p>
-<h2>Ποια στοιχεία συλλέγουμε</h2><p>Μόνο όσα συμπληρώνετε εσείς στη φόρμα. Ο ιστότοπος μπορεί να χρησιμοποιεί εργαλεία στατιστικών (π.χ. Google Analytics) για ανώνυμη μέτρηση επισκεψιμότητας, εφόσον το αποδεχτείτε.</p>
+<h2>Ποια στοιχεία συλλέγουμε</h2><p>Μόνο όσα συμπληρώνετε εσείς στη φόρμα. </p>
+<h2>Cookies και στατιστικά</h2><p>Ο ιστότοπος λειτουργεί κανονικά χωρίς cookies. Μόνο εφόσον το αποδεχτείτε στο σχετικό μήνυμα, χρησιμοποιούμε μέσω του Google Tag Manager cookies στατιστικών (Google Analytics) για τη μέτρηση της επισκεψιμότητας και cookies διαφήμισης (Google Ads) για τη μέτρηση των αποτελεσμάτων και την εξατομίκευση των διαφημίσεών μας. Η επιλογή σας αποθηκεύεται στον browser σας για έως έξι μήνες και μπορείτε να την αλλάξετε όποτε θέλετε από τις <a href="#" data-cookie-settings>Ρυθμίσεις cookies</a>.</p>
 <h2>Πόσο τα κρατάμε</h2><p>Για όσο χρειάζεται για την εξυπηρέτηση του αιτήματός σας και την εκτέλεση της εκδήλωσης, εκτός αν ο νόμος προβλέπει διαφορετικά.</p>
 <h2>Τα δικαιώματά σας</h2><p>Έχετε δικαίωμα πρόσβασης, διόρθωσης και διαγραφής των στοιχείων σας, σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (ΓΚΠΔ). Επικοινωνήστε μαζί μας στο <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div></section>'''
     page("politiki-aporritou.html","Πολιτική Απορρήτου | Ηχοδιακόσμηση","Πώς χρησιμοποιούμε και προστατεύουμε τα στοιχεία που μας δίνετε μέσω του ιστότοπου.", body, [crumbs_ld(cr)], robots="noindex, follow", sitemap=False)
@@ -909,6 +918,7 @@ small{{display:block;margin-top:34px;font-size:13px;color:var(--mute);opacity:.7
 <div class="soc">{soc(IG,"Instagram")}{soc(FB,"Facebook")}{soc(TT,"TikTok")}</div>
 <small>© {date.today().year} {NAME}</small>
 </main>
+<script src="{ver("js/consent.js")}" defer></script>
 </body>
 </html>
 '''

@@ -11,6 +11,13 @@
     ad_user_data: 'denied', ad_personalization: 'denied',
     wait_for_update: 500
   });
+  try {
+    var ck = JSON.parse(localStorage.getItem('ixo-consent'));
+    if (ck && Date.now() - ck.t < 180 * 864e5) {
+      var ca = ck.a ? 'granted' : 'denied', cm = ck.m ? 'granted' : 'denied';
+      gtag('consent', 'update', { analytics_storage: ca, ad_storage: cm, ad_user_data: cm, ad_personalization: cm });
+    }
+  } catch (e) {}
 </script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KVFW3SVX"></script>
 <script>
@@ -64,5 +71,6 @@ small{display:block;margin-top:34px;font-size:13px;color:var(--mute);opacity:.7}
 <div class="soc"><a href="https://www.instagram.com/ixodiakosmisi_events" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61579564143759" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@ixodiakosmisi_events" target="_blank" rel="noopener">TikTok</a></div>
 <small>© 2026 ΗΧΟΔΙΑΚΟΣΜΗΣΗ events</small>
 </main>
+<script src="js/consent.js?v=a827ed24" defer></script>
 </body>
 </html>
