@@ -162,16 +162,26 @@ def headset_left():
                # bottom cyan rim
                '<path d="M638,443 C650,447 662,447 674,444" fill="none" stroke="#2aa8ff" stroke-width="2" filter="url(#fGlowS)"/>'
                '</g>')
-    # --- ribbed gap between body and cushion
-    out.append('<path id="cup-gap" d="M660,336 C668,334 672,336 674,338 C679,370 680,410 682,440 '
-               'C679,443 676,444 673,444 C668,415 667,360 660,336 Z" fill="#07072a"/>')
+    # --- cushion side wall: the leather ring that joins the shell rim to the cushion face
+    wall = 'M660,335 L684,334 A20.5,53 0 0 0 684,440 L674,444 C668,415 667,360 660,335 Z'
+    out.append('<g id="cup-wall">'
+               '<path d="%s" fill="url(#gWall)"/>' % wall +
+               '<path d="%s" fill="url(#gWallV)"/>' % wall +
+               ''.join('<path d="M%s,%s C%s,%s %s,%s %s,%s" fill="none" stroke="#5a58d8" stroke-width=".7" opacity=".35"/>' % (
+                   x, 338, x + 5, 365, x + 6, 412, x + 9, 441) for x in (664, 668, 672, 676)) +
+               '<path d="M661,335.5 L681,335" stroke="#b9b4ff" stroke-width="1.2" opacity=".7"/>'
+               '</g>')
     # --- cushion / speaker opening
     out.append('<g id="cup-cushion">'
-               '<ellipse cx="681.5" cy="387" rx="17.5" ry="52.5" fill="url(#gChromeRing)"/>'
-               '<ellipse cx="681.5" cy="387" rx="17.5" ry="52.5" fill="url(#gChromeRingH)"/>'
-               '<ellipse cx="685" cy="388" rx="12.5" ry="46.5" fill="url(#gHole)"/>'
-               '<ellipse cx="686" cy="388.5" rx="10" ry="43" fill="none" stroke="#58d8ff" stroke-width=".9" opacity=".9"/>'
-               '<path d="M671,352 C667,370 667,404 671,424" fill="none" stroke="#c48dff" stroke-width="1" opacity=".55"/>'
+               '<ellipse cx="684" cy="387" rx="20.5" ry="53" fill="url(#gChromeRing)"/>'
+               '<ellipse cx="684" cy="387" rx="20.5" ry="53" fill="url(#gChromeRingH)"/>'
+               # soft padding: inner rounded lip
+               '<ellipse cx="686" cy="387.5" rx="16.5" ry="49" fill="none" stroke="#2a238e" stroke-width="1.8" opacity=".55"/>'
+               # opening, offset away from the viewer -> donut has depth
+               '<ellipse cx="688.5" cy="388" rx="12.5" ry="44.5" fill="url(#gHoleWall)"/>'
+               '<ellipse cx="691.5" cy="388.5" rx="9" ry="40" fill="url(#gHole)"/>'
+               '<ellipse cx="688.5" cy="388" rx="12.5" ry="44.5" fill="none" stroke="#58d8ff" stroke-width=".9" opacity=".9"/>'
+               '<path d="M671,350 C667,370 667,404 671,424" fill="none" stroke="#c48dff" stroke-width="1" opacity=".5"/>'
                '</g>')
     return '\n'.join(out)
 
@@ -180,10 +190,10 @@ def headband():
     cy = 348
     o_rx, o_ry = 134, 118     # outer edge
     c_rx, c_ry = 126, 110     # inner edge of chrome strip
-    i_rx, i_ry = 112, 80      # inner edge (cyan line)
+    i_rx, i_ry, i_dy = 126, 110, 28   # far edge of the underside = chrome edge shifted down (perspective)
     yb = 318                  # band ends at slider
     xo = ell_pt(CX, cy, o_rx, o_ry, yb)
-    xi = ell_pt(CX, cy, i_rx, i_ry, yb)
+    xi = ell_pt(CX, cy + i_dy, i_rx, i_ry, yb)
     xc = ell_pt(CX, cy, c_rx, c_ry, yb)
     shell = ('M%s,%s A%s,%s 0 0 1 %s,%s L%s,%s A%s,%s 0 0 0 %s,%s Z' %
              tuple(map(f, (xo, yb, o_rx, o_ry, 2 * CX - xo, yb, 2 * CX - xi, yb, i_rx, i_ry, xi, yb))))
@@ -192,7 +202,7 @@ def headband():
     # dark cushion between chrome strip and cyan line, ending at the adjusters (y=300)
     ya = 300
     x1 = ell_pt(CX, cy, c_rx - 1, c_ry - 1, ya)
-    x2 = ell_pt(CX, cy, i_rx, i_ry, ya)
+    x2 = ell_pt(CX, cy + i_dy, i_rx, i_ry, ya)
     cushion = ('M%s,%s A%s,%s 0 0 1 %s,%s L%s,%s A%s,%s 0 0 0 %s,%s Z' %
                tuple(map(f, (x1, ya - 2, c_rx - 1, c_ry - 1, 2 * CX - x1, ya - 2,
                              2 * CX - x2, ya, i_rx, i_ry, x2, ya))))
@@ -303,9 +313,19 @@ DEFS = '''
     <stop offset=".55" stop-color="#2b2a9a"/><stop offset=".78" stop-color="#8f86ff"/><stop offset=".9" stop-color="#ffffff"/>
     <stop offset="1" stop-color="#c58cff"/>
   </linearGradient>
-  <linearGradient id="gChromeRingH" x1="664" y1="0" x2="699" y2="0" gradientUnits="userSpaceOnUse">
+  <linearGradient id="gChromeRingH" x1="664" y1="0" x2="705" y2="0" gradientUnits="userSpaceOnUse">
     <stop offset="0" stop-color="#ffffff" stop-opacity=".0"/><stop offset=".25" stop-color="#ffffff" stop-opacity=".35"/>
     <stop offset=".6" stop-color="#3a2aa8" stop-opacity=".2"/><stop offset="1" stop-color="#1a1060" stop-opacity=".6"/>
+  </linearGradient>
+  <linearGradient id="gWall" x1="660" y1="0" x2="682" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#121058"/><stop offset=".4" stop-color="#3634a8"/><stop offset=".75" stop-color="#22208a"/><stop offset="1" stop-color="#100e4a"/>
+  </linearGradient>
+  <linearGradient id="gWallV" x1="0" y1="335" x2="0" y2="444" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#8f8cff" stop-opacity=".35"/><stop offset=".25" stop-color="#8f8cff" stop-opacity="0"/>
+    <stop offset=".75" stop-color="#05051c" stop-opacity="0"/><stop offset="1" stop-color="#05051c" stop-opacity=".55"/>
+  </linearGradient>
+  <linearGradient id="gHoleWall" x1="676" y1="0" x2="701" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#3a35b8"/><stop offset=".35" stop-color="#1c1a78"/><stop offset="1" stop-color="#07062a"/>
   </linearGradient>
   <radialGradient id="gCushion" cx="684" cy="388" r="50" gradientUnits="userSpaceOnUse" gradientTransform="translate(684 388) scale(.32 1) translate(-684 -388)">
     <stop offset="0" stop-color="#05051c"/><stop offset=".8" stop-color="#0c0b3c"/><stop offset="1" stop-color="#28228e"/>
