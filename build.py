@@ -426,6 +426,16 @@ def build():
     page("index-parts.html", "Δοκιμή: συναρμολόγηση ακουστικών | Ηχοδιακόσμηση", "Δοκιμαστική αρχική: τα ακουστικά του λογότυπου συναρμολογούνται από τα εξαρτήματά τους στο scroll.",
          xpm + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/partsmotion.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
 
+    # HOME, TEST VARIATION 3: a real 3D headset (three.js) turns from side view to the logo's front view on scroll (index-3d.html). index.html is untouched.
+    # Rollback = delete this block, js/hero3d.js, js/three.min.js, img/logo-hero.webp and the "3D headset hero" block in css/style.css.
+    h3d = f'''<section class="h3d"><div class="h3d-stage"><div class="spec h3d-spec" aria-hidden="true"><canvas></canvas></div><canvas class="h3d-cv" aria-hidden="true"></canvas>
+<div class="h3d-in"><img class="h3d-logo" src="img/logo-hero.webp" width="1400" height="650" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events">
+<div class="h3d-text"><h1>{h1}</h1><p class="lead">{lead}</p>
+<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div></div>
+<div class="h3d-hint" aria-hidden="true"><span>Scroll</span><i></i></div></div></section>'''
+    page("index-3d.html", "Δοκιμή: 3D ακουστικά | Ηχοδιακόσμηση", "Δοκιμαστική αρχική: 3D ακουστικά που γυρίζουν από το πλάι στην όψη του λογότυπου στο scroll.",
+         h3d + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/three.min.js")}" defer></script><script src="{ver("js/hero3d.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
+
     # SERVICES OVERVIEW
     cr = [("Αρχική",HOME),("Υπηρεσίες","ypiresies.html")]
     body = f'''{svc_hero("ypiresies", cr, "Υπηρεσίες εκδηλώσεων στην Αθήνα: ήχος, φως, διακόσμηση και διασκέδαση", "Ήχος, φωτισμός, διακόσμηση, πυροτεχνήματα, photobooth, bar, ανιματέρ και music games. Ό,τι χρειάζεται μια γιορτή, από μία ομάδα που τα συντονίζει όλα.")}

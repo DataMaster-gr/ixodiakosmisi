@@ -62,6 +62,10 @@ https://datamaster-gr.github.io/ixodiakosmisi/index-parts.html
 
 Δοκιμή μόνο (noindex, εκτός sitemap). Τα ακουστικά είναι το ίδιο το λογότυπο σε 4x ανάλυση (`img/parts/hp4-source.webp`), χωρισμένο σε στέκα, περίβλημα και μαξιλαράκι ανά πλευρά, με ζωγραφισμένη την κρυφή όψη του περιβλήματος· το ηχείο είναι σχεδιασμένο σε SVG. Μπαίνουν από έξω από το κάδρο και ενώνονται ενώ το πλάνο απομακρύνεται. Τα κομμάτια παράγονται με `python3 img/parts/make-parts.py img/parts/hp4-source.webp img/parts/` (θέλει Pillow και numpy). Για αφαίρεση: μπλοκ «TEST VARIATION 2» στο `build.py`, `js/partsmotion.js`, `img/parts/`, `index-parts.html`.
 
+### Δοκιμή 3D ακουστικών: `index-3d.html`
+
+Δοκιμή μόνο (noindex, εκτός sitemap). Τρισδιάστατα ακουστικά (three.js) που γυρίζουν στο scroll από το πλάι στην όψη του λογότυπου και σβήνουν μέσα σε αυτό. Για αφαίρεση: μπλοκ «TEST VARIATION 3» στο `build.py`, `js/hero3d.js`, `js/three.min.js`, `img/logo-hero.webp`, μπλοκ «3D headset hero» στο `css/style.css`, `index-3d.html`.
+
 ## Hosting (Plesk, HappyByte)
 
 Το site ανεβαίνει αυτόματα στο ixodiakosmisi.gr μέσω Git στο Plesk με κάθε push στο `main`. Το `.htaccess` κρύβει τα αρχεία εργασίας (`.md`, `.py`) από το κοινό και ορίζει το `404.html` ως σελίδα σφάλματος.

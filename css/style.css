@@ -346,3 +346,27 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 .xp-p img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none}
 .xp.js .lgm-final{opacity:0}
 @media(max-width:700px){.xp.js{height:380svh}}
+
+/* 3D headset hero (test variation, index-3d.html). Rollback: delete this block, js/hero3d.js, js/three.min.js */
+.h3d{position:relative;height:300svh;background:var(--bg)}
+.h3d-stage{position:sticky;top:var(--navh,76px);height:calc(100svh - var(--navh,76px));overflow:hidden;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse 70% 62% at 50% 40%,#3a1f96 0%,#22135f 34%,#121a3e 62%,var(--bg) 100%)}
+.h3d-stage::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(180deg,rgba(10,12,19,0),var(--bg));pointer-events:none;z-index:-1}
+.h3d-cv{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,10,.55))}
+.h3d-spec{position:absolute;left:0;right:0;top:18%;height:44%;margin:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+@media(max-width:700px){.h3d-spec{height:36%;top:20%}}
+.h3d-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;padding:12px max(5vw,16px) 28px}
+.h3d-logo{width:min(84vw,600px,62svh);height:auto;opacity:0;margin-bottom:clamp(4px,1.5svh,18px)}
+.h3d-text{opacity:0;will-change:opacity,transform}
+.h3d-text h1{font-size:clamp(30px,3.6vw,50px);max-width:20ch;margin:0 auto 14px}
+.h3d-text .lead{max-width:52ch;margin:0 auto 24px;color:#d6daea}
+.h3d-text .ctas{justify-content:center;margin:0}
+.h3d-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#cfd6f3;pointer-events:none}
+.h3d-hint i{width:1px;height:44px;background:linear-gradient(180deg,#cfd6f3,rgba(207,214,243,0));animation:h3dhint 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes h3dhint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.h3d.static{height:auto}.h3d.static .h3d-stage{position:relative;top:0;height:auto;min-height:min(640px,80svh)}.h3d.static .h3d-cv,.h3d.static .h3d-spec,.h3d.static .h3d-hint{display:none}.h3d.static .h3d-logo,.h3d.static .h3d-text{opacity:1}
+.hero.low{border-top:1px solid var(--line)}
+@media(max-width:700px){.h3d{height:260svh}.h3d-stage{padding-bottom:64px}.h3d-hint{bottom:84px}.h3d-text .lead{font-size:15px;margin-bottom:18px}.h3d-text h1{font-size:clamp(27px,7.6vw,34px)}}
+@media(max-height:560px){.h3d-text .lead{display:none}}
+.hero.low h2{max-width:13ch;font-size:clamp(40px,4.2vw,60px)}@media(max-width:900px){.hero.low h2{font-size:clamp(30px,8vw,40px)}}
+.h3d-hint{text-shadow:0 1px 8px #000}
+.credits{max-width:var(--max);margin:0 auto;padding:14px max(5vw,16px);font-size:12px;color:var(--mute);text-align:center}.credits a{color:inherit}
