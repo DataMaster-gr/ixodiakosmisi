@@ -366,9 +366,23 @@ def season_banner():
     return out
 
 # ---------------- pages ----------------
+HERO_ALT = {
+    "pyrotexnimata": "Πρώτος χορός νεόνυμφων ανάμεσα σε πυροτεχνήματα εδάφους, με την κονσόλα του DJ στο βάθος",
+    "gamos": "Πρώτος χορός ζευγαριού σε υπαίθρια δεξίωση γάμου με σιντριβάνια πυροτεχνημάτων εδάφους",
+    "dj-ixitiki-kalypsi": "Κονσόλα DJ με laptop σε στολισμένη αίθουσα δεξίωσης γάμου",
+    "diakosmisi": "Φωτεινά γράμματα MR & MRS σε δεξίωση γάμου δίπλα στη θάλασσα, στο ηλιοβασίλεμα",
+    "fotismos": "Πάρτι σε χώρο φωτισμένο με μοβ φωτορυθμικά, κόσμος που χορεύει",
+    "parti": "Παρέα που χορεύει σε πάρτι με φωτεινά αφρώδη sticks και γυαλιά ηλίου",
+    "genethlia": "Μπουκάλια σαμπάνιας με βεγγαλικά σε γιορτινό πάρτι",
+    "live-mousiki": "Ζωντανή μπάντα με πνευστά και κόσμος που χορεύει σε δεξίωση",
+    "bar": "Πρόποση με ποτήρια που τσουγκρίζουν σε εκδήλωση",
+    "mousika-paixnidia-karaoke": "Κόσμος που χορεύει κάτω από κομφετί και μπαλόνια σε πάρτι",
+}
+
+
 def svc_hero(slug, cr, h1, lead, quote_href="kratisi.html", alt=None):
     # one photo per service page: img/<slug>.jpg (replace the file to change the photo)
-    return f'''<section class="hero sub"><div class="slides"><figure class="slide on"><img src="img/{slug}.jpg" alt="{esc(alt or h1)}" fetchpriority="high"></figure></div><div class="shade"></div>
+    return f'''<section class="hero sub"><div class="slides"><figure class="slide on"><img src="img/{slug}.jpg" alt="{esc(alt or HERO_ALT.get(slug) or h1)}" fetchpriority="high"></figure></div><div class="shade"></div>
 <div class="in">{crumbs_html(cr)}<h1>{h1}</h1><p class="lead">{lead}</p>
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="{quote_href}">Κράτηση online</a></div></div></section>'''
 
