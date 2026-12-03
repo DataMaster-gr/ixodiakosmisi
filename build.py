@@ -266,6 +266,10 @@ SVC_GROUPS = [("Ήχος, φωτισμός & εφέ", ["dj-ixitiki-kalypsi","fot
               ("Ψυχαγωγία & διαδραστικές εμπειρίες", ["photobooth","mousika-paixnidia-karaoke","animater"]),
               ("Ολοκληρωμένες λύσεις μέσω έμπιστων συνεργατών", ["live-mousiki","fotografos","catering"])]
 
+# LAUNCH FLAG: while True, EVERY page (coming soon, 404 and test variants included) gets
+# <meta name="robots" content="noindex">, as Kostas asked on 2026-12-03 for the draft period.
+# Set to False at launch, so pages go back to their own robots setting (indexable unless a page sets one).
+NOINDEX_ALL = True
 GTM_ID = "GTM-KVFW3SVX"
 ANALYTICS = """<script>
   window.dataLayer = window.dataLayer || [];
@@ -350,7 +354,7 @@ def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots
 {ANALYTICS}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{canon}">{f'<meta name="robots" content="{robots}">' if robots else ""}
+<link rel="canonical" href="{canon}">{'<meta name="robots" content="noindex">' if NOINDEX_ALL else (f'<meta name="robots" content="{robots}">' if robots else "")}
 <meta name="theme-color" content="#0a0c13">
 <meta property="og:type" content="website"><meta property="og:locale" content="el_GR"><meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/img/{og}">
@@ -878,7 +882,7 @@ def build_coming_soon():
 {ANALYTICS}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{BASE}/">
+<link rel="canonical" href="{BASE}/">{'<meta name="robots" content="noindex">' if NOINDEX_ALL else ""}
 <meta name="theme-color" content="#0a0c13">
 <meta property="og:type" content="website"><meta property="og:locale" content="el_GR"><meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}/"><meta property="og:image" content="{BASE}/img/og.jpg">
