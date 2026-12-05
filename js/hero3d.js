@@ -14,61 +14,16 @@
       // where the headphones sit inside logo-hero.webp (fractions of the image) and the model's width in units
       const LOGO = { cx: 0.5, cy: 0.442, w: 0.507 }, MODEL_W = 3.55, FOV = 28, DIST = 10;
       const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(FOV, 1, 0.1, 50); cam.position.z = DIST;
-      // studio lighting painted on a canvas (no image files): dark grey room, white softboxes, blue and violet rim lights
-      const ec = document.createElement('canvas'); ec.width = 1024; ec.height = 512; const ex = ec.getContext('2d');
-      const eg = ex.createLinearGradient(0, 0, 0, 512); eg.addColorStop(0, '#3a3d4a'); eg.addColorStop(.45, '#14151c'); eg.addColorStop(1, '#050508'); ex.fillStyle = eg; ex.fillRect(0, 0, 1024, 512);
-      const strip = (x, y, w, h, c, blur) => { ex.save(); ex.filter = 'blur(' + blur + 'px)'; ex.fillStyle = c; ex.fillRect(x, y, w, h); ex.restore(); };
-      strip(330, 30, 360, 90, '#ffffff', 14); strip(0, 60, 150, 60, '#e8ecff', 16); strip(880, 60, 144, 60, '#e8ecff', 16);
-      strip(170, 150, 46, 220, '#ffffff', 10); strip(800, 150, 46, 220, '#f2f0ff', 10);
-      strip(20, 170, 50, 200, '#3f8cff', 16); strip(960, 170, 50, 200, '#9a5cff', 16); strip(500, 200, 30, 160, '#5a64ff', 18);
-      const et = new THREE.CanvasTexture(ec); et.mapping = THREE.EquirectangularReflectionMapping; et.encoding = THREE.sRGBEncoding;
+      // studio lighting painted on a canvas (no image files); gives the chrome its white / periwinkle / navy look
+      const et = new THREE.CanvasTexture(makeEnvCanvas()); et.mapping = THREE.EquirectangularReflectionMapping; et.encoding = THREE.sRGBEncoding;
       const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(et).texture; pm.dispose(); et.dispose();
-      renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
-      // fine grain for leather and matte plastic
-      const grain = (size, lo, rep) => { const c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d'), d = x.createImageData(size, size); for (let i = 0; i < d.data.length; i += 4) { const v = lo + Math.random() * (255 - lo); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); return t; };
-      const gLeather = grain(128, 90, 6), gPlastic = grain(256, 170, 10);
-      const M = (color, roughness, metalness, o) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness, metalness, envMapIntensity: 1, side: THREE.DoubleSide }, o || {}));
-      const plastic = M(0x050507, 0.14, 0.1, { envMapIntensity: 1.7 }), gloss = M(0x030304, 0.07, 0.15, { envMapIntensity: 2 }),
-        leather = M(0x0c0c0f, 0.46, 0, { bumpMap: gLeather, bumpScale: 0.008, envMapIntensity: 1.3 }), cloth = M(0x040405, 0.95, 0),
-        alu = M(0xb9bcc6, 0.26, 1, { envMapIntensity: 1.5 });
-      const rig = new THREE.Group(), g0 = new THREE.Group(), g = new THREE.Group(); rig.add(g0); g0.add(g); scene.add(rig);
-      g.position.y = -0.52; // origin = centre of the ear cups; shift so the whole headset is centred
-      const mesh = (geo, mat, parent) => { const m = new THREE.Mesh(geo, mat); (parent || g).add(m); return m; };
-
-      // headband: a cross-section swept along a half ellipse (A wide, B tall), proportions taken from the logo
-      const A = 1.36, B = 1.56, D = Math.PI / 180;
-      const rr = (d0, d1, zh, r) => { const p = []; [[d1 - r, zh - r, 0], [d0 + r, zh - r, 90], [d0 + r, -zh + r, 180], [d1 - r, -zh + r, 270]].forEach(([cd, cz, a0]) => { for (let k = 0; k <= 5; k++) { const a = (a0 + k * 18) * D; p.push([cd + r * Math.cos(a), cz + r * Math.sin(a)]); } }); return p; };
-      const sweep = (prof, t0, t1, mat, seg) => {
-        seg = seg || 90; const n = prof.length, pos = [], idx = [];
-        const ring = t => { const c = Math.cos(t), s = Math.sin(t); prof.forEach(([dr, z]) => pos.push((A + dr) * c, (B + dr) * s, z)); };
-        for (let i = 0; i <= seg; i++) ring((t0 + (t1 - t0) * i / seg) * D);
-        for (let i = 0; i < seg; i++) for (let j = 0; j < n; j++) { const a = i * n + j, b = i * n + (j + 1) % n; idx.push(a, a + n, b, b, a + n, b + n); }
-        [t0, t1].forEach(t => { const s0 = pos.length / 3; ring(t * D); const md = prof.reduce((q, v) => q + v[0], 0) / n; pos.push((A + md) * Math.cos(t * D), (B + md) * Math.sin(t * D), 0); for (let j = 0; j < n; j++) idx.push(s0 + n, s0 + j, s0 + (j + 1) % n); });
-        const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals(); return mesh(geo, mat);
-      };
-      sweep(rr(-0.04, 0.1, 0.31, 0.065), 43, 137, plastic, 110);    // thick glossy band
-      sweep(rr(-0.21, -0.02, 0.27, 0.095), 48, 132, leather, 100);  // padded underside
-      [[40.5, 43.5], [136.5, 139.5]].forEach(([a, b]) => sweep(rr(-0.05, 0.108, 0.318, 0.065), a, b, alu, 6));  // silver rings
-      [[17, 41], [139, 163]].forEach(([a, b]) => sweep(rr(-0.055, 0.085, 0.25, 0.065), a, b, plastic, 24));     // arms down to the cups
-
-      // ear cups: lathe profiles (x along the cup axis, r = radius); the inner side is -x
-      const lathe = (pts, mat, parent) => { const m = mesh(new THREE.LatheGeometry(pts.map(([x, r]) => new THREE.Vector2(r, x)), 80), mat, parent); m.rotation.z = -Math.PI / 2; return m; };
-      const cups = [];
-      const cup = side => {
-        const c = new THREE.Group(); c.position.set(1.25 * side, 0, 0); c.scale.y = 1.1; g.add(c);
-        const k = new THREE.Group(); c.add(k); cups.push([k, side]);
-        lathe([[-0.2, 0.27], [-0.3, 0.28], [-0.36, 0.33], [-0.385, 0.42], [-0.365, 0.505], [-0.3, 0.55], [-0.2, 0.56], [-0.14, 0.545], [-0.115, 0.52]], leather, k); // cushion
-        lathe([[-0.2, 0], [-0.2, 0.27]], cloth, k);
-        lathe([[-0.115, 0.52], [-0.105, 0.568], [-0.06, 0.58], [0.04, 0.58], [0.12, 0.565], [0.19, 0.525], [0.235, 0.46], [0.25, 0.4]], plastic, k); // glossy shell
-        lathe([[0.25, 0.4], [0.262, 0.392], [0.266, 0.372], [0.258, 0.365]], alu, k);            // thin silver edge
-        lathe([[0.258, 0.365], [0.268, 0.3], [0.272, 0.15], [0.273, 0]], gloss, k);               // piano-black outer plate
-        lathe([[-0.112, 0.566], [-0.104, 0.576], [-0.096, 0.574]], alu, k);
-      };
-      cup(1); cup(-1);
-      const toe = t => cups.forEach(([k, side]) => { k.rotation.y = side > 0 ? t : Math.PI - t; }); toe(0.5);
-      scene.add(new THREE.AmbientLight(0x8890b0, 0.15));
+      renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+      // the headset: chrome model measured from the logo (buildHeadphones, at the end of this file)
+      const rig = new THREE.Group(), g0 = new THREE.Group(); rig.add(g0); scene.add(rig);
+      const hp = buildHeadphones(THREE), HS = MODEL_W / 25;   // the model is 25 units wide, 15 tall, centred at y = 2.55
+      hp.scale.setScalar(HS); hp.position.y = -2.55 * HS; g0.add(hp);
       const L = (c, i, x, y, z) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); scene.add(l); };
-      L(0xffffff, 0.35, 2.5, 4, 6); L(0x6aa8ff, 1.3, -6, 2, -3); L(0xa070ff, 1.3, 6, 1, -3); L(0xdfe4ff, 0.5, 0, 6, -2);
+      L(0xffffff, 0.7, -4, 12, 14); L(0xb9a8ff, 0.3, 8, 6, -10);
 
       let W = 0, H = 0, ppu = 1, fin = { x: 0, y: 0, s: 1 }, start = { x: 0, y: 0, s: 1 }, p = -1;
       const clamp = v => Math.max(0, Math.min(1, v)), ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, mix = (a, b, t) => a + (b - a) * t;
@@ -111,4 +66,143 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
     }
   }
+}
+
+// ΗΧΟΔΙΑΚΟΣΜΗΣΗ headphones — procedural 3D model (three.js r160), measured from the original logo.
+// Units: headband outer radius = 10. y up, front = +z. Band circle centre = origin.
+function buildHeadphones(THREE) {
+  const root = new THREE.Group(); root.name = 'headphones';
+  const D2R = Math.PI / 180, DS = THREE.DoubleSide;
+
+  const M = {
+    chromeLav: new THREE.MeshPhysicalMaterial({ name: 'chromeLavender', color: 0xe6deff, metalness: 0.45, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.05, side: DS }),
+    chromeBlue: new THREE.MeshPhysicalMaterial({ name: 'chromeBlue', color: 0xd4d6ff, metalness: 1, roughness: 0.12 }),
+    chromeWhite: new THREE.MeshPhysicalMaterial({ name: 'chromeWhite', color: 0xf4f2ff, metalness: 1, roughness: 0.08 }),
+    pad: new THREE.MeshPhysicalMaterial({ name: 'bandPad', color: 0x06042a, metalness: 0.3, roughness: 0.45, clearcoat: 0.4, clearcoatRoughness: 0.35, side: DS }),
+    royal: new THREE.MeshPhysicalMaterial({ name: 'royalBlue', color: 0x1f3cf0, metalness: 0.55, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1, side: DS }),
+    cushion: new THREE.MeshPhysicalMaterial({ name: 'cushion', color: 0x0b0930, metalness: 0.3, roughness: 0.55 }),
+    groove: new THREE.MeshStandardMaterial({ name: 'groove', color: 0x05041a, metalness: 0.4, roughness: 0.6 }),
+    funnel: new THREE.MeshPhysicalMaterial({ name: 'innerFunnel', color: 0x0a0838, metalness: 0.8, roughness: 0.3 }),
+    hole: new THREE.MeshStandardMaterial({ name: 'hole', color: 0x020108, roughness: 0.95 }),
+    trim: new THREE.MeshPhysicalMaterial({ name: 'chromeTrim', color: 0xf0eeff, metalness: 1, roughness: 0.06, side: DS }),
+  };
+
+  // perforated cushion texture (light specks on dark, like the original)
+  if (typeof document !== 'undefined') {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 64;
+    const x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, 512, 64);
+    x.fillStyle = '#b9c0ff';
+    for (let i = 0; i < 64; i++) for (let j = 0; j < 5; j++) { x.beginPath(); x.arc(i * 8 + (j % 2) * 4 + 2, 12 + j * 10, 1.5, 0, 7); x.fill(); }
+    x.globalCompositeOperation = 'destination-over';
+    const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.repeat.set(3, 1); t.encoding = THREE.sRGBEncoding;
+    M.cushion.map = t; M.cushion.color.set(0x15124f);
+  }
+
+  const arc = (cx, cy, r, a0, a1, n = 8) => Array.from({ length: n + 1 }, (_, i) => {
+    const a = (a0 + (a1 - a0) * i / n) * D2R; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+  });
+  const lathe = (pts, mat, name, seg = 96) => {
+    const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(([r, s]) => new THREE.Vector2(Math.max(r, 0), s)), seg), mat);
+    m.name = name; return m;
+  };
+  const ring = (R, tube, s, mat, name) => {         // torus around the lathe (y) axis at height s
+    const m = new THREE.Mesh(new THREE.TorusGeometry(R, tube, 12, 96), mat);
+    m.rotation.x = Math.PI / 2; m.position.y = s; m.name = name; return m;
+  };
+
+  // ---------- ear cup: lathe axis y = cup axis, +y toward the head. s=0 is the drum's front rim ----------
+  function cup(side) {
+    const g = new THREE.Group(); g.name = side < 0 ? 'cup-left' : 'cup-right';
+    // outer cap: short cylinder with a chamfered edge, same chrome as the rest
+    g.add(lathe([[0, -5.55], [1.55, -5.55]], M.chromeBlue, 'cap-face', 64));
+    g.add(lathe([[1.55, -5.55], [2.0, -5.15]], M.chromeBlue, 'cap-chamfer'));
+    g.add(lathe([[2.0, -5.15], [2.0, -4.6]], M.chromeBlue, 'cap-side'));
+    g.add(ring(1.56, 0.03, -5.55, M.trim, 'cap-cyan'));
+    g.add(ring(2.03, 0.04, -4.62, M.trim, 'cap-rim'));
+    g.add(lathe([[1.9, -4.6], [2.75, -4.6], ...arc(2.75, -4.22, 0.38, -90, 0), [3.2, -3.05]], M.chromeBlue, 'back-ring'));
+    g.add(lathe([[3.1, -3.06], [3.42, -3.06], [3.42, -2.78]], M.groove, 'groove', 64));
+    g.add(lathe([[3.3, -2.8], [3.68, -2.8], ...arc(3.68, -2.48, 0.32, -90, 0), [4.0, -0.2], ...arc(3.8, -0.2, 0.2, 0, 90), [3.7, 0]], M.chromeBlue, 'drum'));
+    g.add(ring(3.985, 0.04, -2.42, M.trim, 'drum-pinstripe'));
+    g.add(ring(3.96, 0.05, -0.12, M.trim, 'drum-cyan-edge'));
+    g.add(lathe([[3.93, -0.03], [3.92, 0.2], [3.8, 0.45], [3.6, 0.6]], M.cushion, 'cushion'));
+    g.add(ring(3.55, 0.25, 0.62, M.chromeWhite, 'front-ring'));
+    g.add(lathe([[3.36, 0.6], [3.12, 0.3], [3.0, 0.1], [2.82, -0.12]], M.funnel, 'funnel'));
+    g.add(ring(3.03, 0.035, 0.14, M.trim, 'inner-cyan'));
+    g.add(ring(2.84, 0.03, -0.08, M.trim, 'inner-magenta'));
+    g.add(lathe([[2.82, -0.12], [2.5, -0.7], [1.6, -1.15], [0, -1.3]], M.hole, 'hole', 64));
+    const yaw = 12 * D2R;                                   // inner face turned toward the viewer
+    const dir = new THREE.Vector3(-side * Math.cos(yaw), 0, Math.sin(yaw));
+    g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+    g.position.set(side * 6.76, -0.95, 0.67);
+    return g;
+  }
+  root.add(cup(-1), cup(1));
+
+  // ---------- headband: profiles in (r, z) swept around the z axis ----------
+  function sweep(profile, a0, a1, mat, name, n = 120) {
+    const pos = [], idx = []; let Mn = 0;
+    for (let i = 0; i <= n; i++) {
+      const deg = a0 + (a1 - a0) * i / n, a = deg * D2R, p = profile(deg); Mn = p.length;
+      for (const [r, z] of p) pos.push(Math.cos(a) * r, Math.sin(a) * r, z);
+    }
+    for (let i = 0; i < n; i++) for (let j = 0; j < Mn; j++) {
+      const a = i * Mn + j, b = i * Mn + (j + 1) % Mn, c = a + Mn, d = b + Mn; idx.push(a, c, b, b, c, d);
+    }
+    for (const i of [0, n]) {                               // end caps
+      const base = pos.length / 3, deg = a0 + (a1 - a0) * i / n, a = deg * D2R, p = profile(deg);
+      let cr = 0, cz = 0; for (const [r, z] of p) { cr += r / Mn; cz += z / Mn; }
+      pos.push(Math.cos(a) * cr, Math.sin(a) * cr, cz);
+      for (const [r, z] of p) pos.push(Math.cos(a) * r, Math.sin(a) * r, z);
+      for (let j = 0; j < Mn; j++) idx.push(base, base + 1 + j, base + 1 + (j + 1) % Mn);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, mat); m.name = name; return m;
+  }
+  const rrect = (r0, r1, hw, rad, n = 5) => {                // rounded rectangle, r = radial, z = depth
+    const p = [], rc = (r0 + r1) / 2, hr = (r1 - r0) / 2;
+    for (const [sr, sz, s] of [[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]]) for (let i = 0; i <= n; i++) {
+      const t = (s + 90 * i / n) * D2R;
+      p.push([rc + sr * (hr - rad) + rad * Math.cos(t), sz * (hw - rad) + rad * Math.sin(t)]);
+    }
+    return p;
+  };
+  const A0 = 22, A1 = 158, P0 = 41, P1 = 139;
+  const padTh = (a) => 1.15 + 0.75 * Math.sin(Math.PI * THREE.MathUtils.clamp((a - P0) / (P1 - P0), 0, 1));
+  const innerR = (a) => (a < P0 || a > P1) ? 8.2 : 9.3 - padTh(a);
+  root.add(sweep(() => Array.from({ length: 21 }, (_, i) => { const t = Math.PI * i / 20; return [9.2 + 0.85 * Math.pow(Math.sin(t), 0.5), 1.4 * Math.cos(t)]; }), A0, A1, M.chromeLav, 'band-shell'));
+  root.add(sweep((a) => rrect(9.3 - padTh(a), 9.36, 1.16, 0.4), P0, P1, M.pad, 'band-pad'));
+  root.add(sweep(() => rrect(8.2, 9.36, 1.2, 0.25), A0, P0, M.royal, 'band-end-a'));
+  root.add(sweep(() => rrect(8.2, 9.36, 1.2, 0.25), P1, A1, M.royal, 'band-end-b'));
+  for (const z of [1.19, -1.19]) {                           // cyan trim along the lower edge, front and back
+    const tube = (a) => Array.from({ length: 8 }, (_, i) => { const t = 2 * Math.PI * i / 8; return [innerR(a) + 0.12 + 0.05 * Math.cos(t), z + 0.05 * Math.sin(t)]; });
+    root.add(sweep(tube, P0 + 0.5, P1 - 0.5, M.trim, 'band-cyan-pad', 100));
+    root.add(sweep(tube, A0 + 1, P0 - 0.5, M.trim, 'band-cyan-end', 20));
+    root.add(sweep(tube, P1 + 0.5, A1 - 1, M.trim, 'band-cyan-end', 20));
+  }
+
+  // ---------- collars joining band and cups ----------
+  for (const s of [-1, 1]) {                                 // sits centred on top of the drum, inside its width
+    const c = lathe([[0, -0.72], [0.89, -0.72], ...arc(0.89, -0.46, 0.26, -90, 0), [1.15, 0.46], ...arc(0.89, 0.46, 0.26, 0, 90), [0, 0.72]], M.chromeBlue, 'collar', 48);
+    c.position.set(s * 8.3, 3.38, 0.15); c.scale.set(1, 1, 1.3);
+    root.add(c);
+  }
+  return root;
+}
+
+// Studio environment that gives the chrome its white / periwinkle / navy look. Returns an equirectangular canvas.
+function makeEnvCanvas() {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 512);
+  [[0, '#b0a4ff'], [0.25, '#6a60ea'], [0.45, '#5a62f0'], [0.56, '#151278'], [0.74, '#3a46e0'], [1, '#05030f']].forEach(([o, col]) => g.addColorStop(o, col));
+  x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
+  const blob = (u, v, r, col) => { const rg = x.createRadialGradient(u, v, 0, u, v, r); rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = rg; x.fillRect(u - r, v - r, 2 * r, 2 * r); };
+  const box = (x0, y0, w, h, blur, col) => { x.save(); x.filter = `blur(${blur}px)`; x.fillStyle = col; x.fillRect(x0, y0, w, h); x.restore(); };
+  // front of the model is u = 0.75 (x = 768)
+  box(560, 70, 420, 120, 14, '#ffffff');            // big softbox, front-top
+  box(600, 222, 340, 12, 4, '#dfe2ff');             // thin strip just above the horizon
+  box(180, 60, 150, 110, 14, '#cfc4ff');            // softbox behind
+  blob(512, 250, 120, 'rgba(60,220,255,0.95)'); blob(0, 250, 120, 'rgba(60,220,255,0.95)'); blob(1024, 250, 120, 'rgba(60,220,255,0.95)');
+  blob(768, 20, 160, 'rgba(200,120,255,0.9)'); blob(256, 300, 140, 'rgba(160,80,255,0.6)');
+  return c;
 }
