@@ -361,7 +361,7 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 @media(max-width:700px){.h3d-spec{height:36%;top:20%}}
 .h3d-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;padding:12px max(5vw,16px) 28px}
 .h3d-logo{width:min(84vw,600px,62svh);height:auto;display:none;margin-bottom:clamp(4px,1.5svh,18px)}
-.h3d-banner{position:absolute;left:50%;top:0;width:var(--bw,100%);max-width:none;height:auto;transform:translateX(-50%);opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 99%);mask-image:linear-gradient(180deg,#000 58%,transparent 99%)}
+.h3d-banner{position:absolute;left:50%;top:0;width:var(--bw,100%);max-width:none;height:auto;transform:translateX(-50%);opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 99%),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 58%,transparent 99%),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
 .h3d:not(.static) .h3d-in{position:absolute;inset:var(--ly,56%) 0 0 0;justify-content:center;padding-top:0;padding-bottom:16px}
 .h3d:not(.static) .h3d-in::before{content:"";position:absolute;inset:-70px 0 0 0;background:linear-gradient(180deg,rgba(10,12,19,0),rgba(10,12,19,.72) 70px,rgba(10,12,19,.9));opacity:var(--t,0);pointer-events:none}.h3d:not(.static) .h3d-text{position:relative}
 .h3d:not(.static) .h3d-text{text-shadow:0 2px 14px rgba(6,6,24,.9)}.h3d:not(.static) .h3d-text .btn{text-shadow:none}

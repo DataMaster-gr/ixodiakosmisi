@@ -539,7 +539,7 @@ def build():
 
     # HOME, TEST VARIATION 3: a real 3D headset (three.js) turns from side view to the logo's front view on scroll (index-3d.html). index.html is untouched.
     # Rollback = delete this block, js/hero3d.js, js/three.min.js, img/logo-hero.webp and the "3D headset hero" block in css/style.css.
-    h3d = f'''<section class="h3d"><div class="h3d-stage"><div class="spec h3d-spec" aria-hidden="true"><canvas></canvas></div><canvas class="h3d-cv" aria-hidden="true"></canvas><img class="h3d-banner" src="img/hero-banner.jpg" width="1400" height="933" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events">
+    h3d = f'''<section class="h3d"><div class="h3d-stage"><div class="spec h3d-spec" aria-hidden="true"><canvas></canvas></div><canvas class="h3d-cv" aria-hidden="true"></canvas><img class="h3d-banner" src="img/hero-banner-hd-1536.webp" srcset="img/hero-banner-hd-1536.webp 1536w, img/hero-banner-hd-3072.webp 3072w" sizes="(max-width:700px) 150vw, (max-width:1575px) 1260px, 80vw" width="1536" height="1024" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events">
 <div class="h3d-in"><img class="h3d-logo" src="img/logo-hero.webp" width="1400" height="650" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events">
 <div class="h3d-text"><h1>{h1}</h1><p class="lead">{lead}</p>
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div></div>
