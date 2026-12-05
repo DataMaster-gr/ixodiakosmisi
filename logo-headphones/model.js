@@ -63,7 +63,7 @@ export function buildHeadphones(THREE) {
     const yaw = 12 * D2R;                                   // inner face turned toward the viewer
     const dir = new THREE.Vector3(-side * Math.cos(yaw), 0, Math.sin(yaw));
     g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
-    g.position.set(side * 6.26, -0.95, 0.67);
+    g.position.set(side * 6.76, -0.95, 0.67);
     return g;
   }
   root.add(cup(-1), cup(1));
@@ -112,12 +112,10 @@ export function buildHeadphones(THREE) {
   }
 
   // ---------- collars joining band and cups ----------
-  for (const s of [-1, 1]) {
-    const c = lathe([[0, -0.72], [0.98, -0.72], ...arc(0.98, -0.44, 0.28, -90, 0), [1.26, 0.44], ...arc(0.98, 0.44, 0.28, 0, 90), [0, 0.72]], M.chromeBlue, 'collar', 48);
-    c.position.set(s * 8.46, 3.38, 0); c.scale.set(1, 1, 1.25);
-    const line = new THREE.Mesh(new THREE.TorusGeometry(1.27, 0.04, 8, 48), M.trim);
-    line.rotation.x = Math.PI / 2; line.scale.set(1, 1.25, 1); line.position.set(s * 8.46, 2.82, 0); line.name = 'collar-cyan';
-    root.add(c, line);
+  for (const s of [-1, 1]) {                                 // sits centred on top of the drum, inside its width
+    const c = lathe([[0, -0.72], [0.89, -0.72], ...arc(0.89, -0.46, 0.26, -90, 0), [1.15, 0.46], ...arc(0.89, 0.46, 0.26, 0, 90), [0, 0.72]], M.chromeBlue, 'collar', 48);
+    c.position.set(s * 8.3, 3.38, 0.15); c.scale.set(1, 1, 1.3);
+    root.add(c);
   }
   return root;
 }
