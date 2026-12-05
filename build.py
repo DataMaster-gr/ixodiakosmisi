@@ -541,6 +541,12 @@ def build():
     # Rollback = delete this block, js/hero3d.js, js/three.min.js, img/logo-hero.webp and the "3D headset hero" block in css/style.css.
     h3d = f'''<section class="h3d"><div class="h3d-stage"><div class="spec h3d-spec" aria-hidden="true"><canvas></canvas></div><canvas class="h3d-cv" aria-hidden="true"></canvas>
 <div class="h3d-in"><img class="h3d-logo" src="img/logo-hero.webp" width="1400" height="650" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events">
+<div class="h3d-lock"><div class="h3d-mark"><svg class="h3d-wave" viewBox="0 0 1000 330" aria-hidden="true"><defs><filter id="h3dglow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="5"/></filter><radialGradient id="h3dspark"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#9fe4ff" stop-opacity=".9"/><stop offset="1" stop-color="#2b6bff" stop-opacity="0"/></radialGradient><path id="h3dwl" pathLength="1" d="M8 231H66L78 216L90 246L100 231H118L131 152L146 302L158 206L168 231H188L198 192L210 262L220 231H266"/><path id="h3dwc" pathLength="1" d="M396 231H418L427 223L435 238L443 215L451 245L460 201L470 257L480 189L490 263L500 205L510 251L520 215L530 241L539 224L548 236L557 229L566 231H604"/></defs>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round"><g class="side"><use href="#h3dwl" stroke="#2f6bff" stroke-width="7" filter="url(#h3dglow)"/><use href="#h3dwl" stroke="#39b8ff" stroke-width="3.2"/><use href="#h3dwl" stroke="#e9fbff" stroke-width="1.3"/></g>
+<g class="side" transform="matrix(-1 0 0 1 1000 0)"><use href="#h3dwl" stroke="#2f6bff" stroke-width="7" filter="url(#h3dglow)"/><use href="#h3dwl" stroke="#39b8ff" stroke-width="3.2"/><use href="#h3dwl" stroke="#e9fbff" stroke-width="1.3"/></g>
+<g class="mid"><use href="#h3dwc" stroke="#3f7dff" stroke-width="4" filter="url(#h3dglow)" opacity=".8"/><use href="#h3dwc" stroke="#dfe9ff" stroke-width="1.5"/></g></g>
+<g class="spark"><ellipse cx="262" cy="231" rx="46" ry="30" fill="url(#h3dspark)"/><ellipse cx="738" cy="231" rx="46" ry="30" fill="url(#h3dspark)"/></g></svg></div>
+<p class="h3d-name">ΗΧΟΔΙΑΚΟΣΜΗΣΗ</p><p class="h3d-ev"><i></i><span>EVENTS</span><i></i></p></div>
 <div class="h3d-text"><h1>{h1}</h1><p class="lead">{lead}</p>
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div></div>
 <div class="h3d-hint" aria-hidden="true"><span>Scroll</span><i></i></div></div></section>'''
