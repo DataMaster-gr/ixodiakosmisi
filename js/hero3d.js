@@ -3,7 +3,7 @@
 {
   const sec = document.querySelector('.h3d');
   if (sec) {
-    const stage = sec.querySelector('.h3d-stage'), cv = sec.querySelector('.h3d-cv'), spec = sec.querySelector('.h3d-spec'), lock = sec.querySelector('.h3d-lock'), mark = sec.querySelector('.h3d-mark'),
+    const stage = sec.querySelector('.h3d-stage'), cv = sec.querySelector('.h3d-cv'), spec = sec.querySelector('.h3d-spec'), ban = sec.querySelector('.h3d-banner'),
       txt = sec.querySelector('.h3d-text'), hint = sec.querySelector('.h3d-hint');
     const hd = document.querySelector('header'); const navh = () => { if (hd) sec.style.setProperty('--navh', hd.offsetHeight + 'px'); }; navh(); addEventListener('resize', navh);
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,8 +11,8 @@
     if (window.THREE && !still) { try { renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true }); } catch (e) { renderer = null; } }
     if (!renderer) sec.classList.add('static');
     else {
-      // where the headphones land inside .h3d-mark (fractions of that box) and the model's width in units
-      const LOGO = { cx: 0.5, cy: 0.5, w: 0.47 }, MODEL_W = 3.55, FOV = 28, DIST = 10;
+      // the customer's banner (img/hero-banner.jpg): its size, where its headphones sit (fractions of the image), where the lettering ends; and the model's width in units
+      const BAN = { w: 1400, h: 933, cx: 0.507, cy: 0.270, hw: 0.317, ty: 0.6 }, MODEL_W = 3.55, FOV = 28, DIST = 10;
       const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(FOV, 1, 0.1, 50); cam.position.z = DIST;
       // studio lighting painted on a canvas (no image files); gives the chrome its white / periwinkle / navy look
       const et = new THREE.CanvasTexture(makeEnvCanvas()); et.mapping = THREE.EquirectangularReflectionMapping; et.encoding = THREE.sRGBEncoding;
@@ -28,12 +28,16 @@
       let W = 0, H = 0, ppu = 1, fin = { x: 0, y: 0, s: 1 }, start = { x: 0, y: 0, s: 1 }, p = -1;
       const clamp = v => Math.max(0, Math.min(1, v)), ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, mix = (a, b, t) => a + (b - a) * t;
       const measure = () => {
-        const r = stage.getBoundingClientRect(), lr = mark.getBoundingClientRect();
+        const r = stage.getBoundingClientRect();
         W = r.width; H = r.height; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W, H, false);
         cam.aspect = W / H; cam.updateProjectionMatrix();
         ppu = H / (2 * DIST * Math.tan(FOV * Math.PI / 360));
-        const hx = lr.left - r.left + lr.width * LOGO.cx, hy = lr.top - r.top + lr.height * LOGO.cy;
-        fin = { x: (hx - W / 2) / ppu, y: -(hy - H / 2) / ppu, s: (lr.width * LOGO.w / MODEL_W) / ppu };
+        // banner: full width on wide screens, zoomed on the logo (sides cropped) on narrow ones; always pinned to the top
+        const bs = Math.max(W / BAN.w, Math.min(H / BAN.h, 1.5 * W / BAN.w)), bw = BAN.w * bs, bh = BAN.h * bs;
+        const ly = Math.min(bh * BAN.ty, H - 190);
+        sec.style.setProperty('--bw', bw.toFixed(1) + 'px'); sec.style.setProperty('--ly', ly.toFixed(1) + 'px'); sec.classList.toggle('tight', H - ly < 360);
+        const hx = W / 2 + bw * (BAN.cx - 0.5), hy = bh * BAN.cy;
+        fin = { x: (hx - W / 2) / ppu, y: -(hy - H / 2) / ppu, s: (bw * BAN.hw / MODEL_W) / ppu };
         const big = Math.min(W * 0.78, H * 0.62 * 1.67) / MODEL_W / ppu;
         const tall = H > W * 1.15;
         start = { x: 0, y: 0.03 * H / ppu, s: Math.max(fin.s, Math.min(big, fin.s * 1.9)) };
@@ -48,10 +52,12 @@
         rig.scale.setScalar(mix(start.s, fin.s, move));
         const out = ease(clamp(p / 0.6));
         if (spec) spec.style.opacity = 0.9 * (1 - clamp((p - 0.4) / 0.35));
-        // the headset stays; the waves draw themselves out of the cups and the lettering fades in around it
-        lock.style.opacity = clamp((p - 0.78) / 0.1); lock.style.setProperty('--w', ease(clamp((p - 0.76) / 0.18)).toFixed(3));
+        // the model lands on the banner's headphones, then dissolves into the customer's own artwork
+        const fade = clamp((p - 0.8) / 0.12);
+        ban.style.opacity = fade; ban.style.filter = fade < 1 ? 'blur(' + ((1 - fade) * 8).toFixed(1) + 'px) brightness(' + (1 + (1 - fade) * 0.5).toFixed(2) + ')' : '';
+        cv.style.opacity = 1 - clamp((p - 0.87) / 0.1);
         const t = clamp((p - 0.86) / 0.12);
-        txt.style.opacity = t; txt.style.transform = 'translateY(' + (1 - t) * 18 + 'px)';
+        txt.style.opacity = t; sec.style.setProperty('--t', t.toFixed(3)); txt.style.transform = 'translateY(' + (1 - t) * 18 + 'px)';
         txt.style.pointerEvents = t > 0.6 ? 'auto' : 'none';
         hint.style.opacity = 1 - clamp(p / 0.08);
         renderer.render(scene, cam);
@@ -60,7 +66,7 @@
       const relayout = () => { measure(); p = -1; frame(); };
       addEventListener('scroll', req, { passive: true });
       new ResizeObserver(relayout).observe(stage);
-      relayout();
+      if (ban.complete) relayout(); else ban.addEventListener('load', relayout);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
     }
   }
