@@ -187,6 +187,9 @@ p{margin:0 0 1em}
 .pk ul{list-style:none;padding:0;margin:10px 0 30px;display:grid}
 .pk li{font-size:16px;color:#d9d5ce;padding:11px 0;border-bottom:1px solid var(--line)}
 .pk .btn{margin-top:auto}
+/* packages page: all 5 cards on one row on desktop, 3+2 / 2 / 1 below */
+@media(min-width:1180px){.pk.pk5{grid-template-columns:repeat(5,minmax(0,1fr))}.pk.pk5 article{padding:32px 22px 26px}.pk.pk5 h3{font-size:clamp(22px,1.75vw,27px)}.pk.pk5 li{font-size:15px;padding:10px 0}.pk.pk5 .btn{padding-inline:14px;justify-content:center;text-align:center}}
+@media(min-width:900px) and (max-width:1179px){.pk.pk5{grid-template-columns:repeat(6,minmax(0,1fr))}.pk.pk5 article{grid-column:span 2}.pk.pk5 article:nth-child(4),.pk.pk5 article:nth-child(5){grid-column:span 3}}
 
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
