@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ακουστικά 3D</title>
+<style>
+/* VOICE: a product turntable for the client's own headphones, quiet and clean.
+   IDEA: a showroom pedestal under stage light.
+   PICTURE: the live 3D headphones fill the screen.
+   COLOUR and TYPE: near-black stage (or light studio), brand blues come from the model itself; Manrope.
+   LAYOUT: full-bleed canvas, title top-left, controls in one row at the bottom. */
+:root{color-scheme:dark;--bg:#0c0c11;--ink:#eceaf5;--mute:#9a98ad;--line:#2a2a36}
+body.light{--bg:#eeedf2;--ink:#14131c;--mute:#5d5b6e;--line:#cfcdd8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0}#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+header{position:fixed;top:0;left:0;right:0;padding:20px max(4vw,16px);pointer-events:none}
+h1{margin:0;font-size:clamp(20px,3vw,30px);line-height:1.1;font-weight:700}
+header p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px}
+button{font:600 14px Manrope,system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:2px solid #7a6cff;outline-offset:2px}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id="load">Φόρτωση 3D μοντέλου…</div>
+<div id="stage"></div>
+<header><h1>ΗΧΟΔΙΑΚΟΣΜΗΣΗ · ακουστικά 3D</h1><p>Σύρε για περιστροφή, ροδέλα ή τσίμπημα για zoom.</p></header>
+<div class="bar">
+<button id="spin" aria-pressed="true">Αυτόματη περιστροφή</button>
+<button id="front">Μπροστινή όψη</button>
+<button id="three">Όψη 3/4</button>
+<button id="bg" aria-pressed="false">Ανοιχτό φόντο</button>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+// ΗΧΟΔΙΑΚΟΣΜΗΣΗ headphones — procedural 3D model (three.js r160), measured from the original logo.
+// Units: headband outer radius = 10. y up, front = +z. Band circle centre = origin.
+function buildHeadphones(THREE) {
+  const root = new THREE.Group(); root.name = 'headphones';
+  const D2R = Math.PI / 180, DS = THREE.DoubleSide;
+
+  const M = {
+    chromeLav: new THREE.MeshPhysicalMaterial({ name: 'chromeLavender', color: 0xe6deff, metalness: 0.45, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.05, side: DS }),
+    chromeBlue: new THREE.MeshPhysicalMaterial({ name: 'chromeBlue', color: 0xd4d6ff, metalness: 1, roughness: 0.12 }),
+    chromeWhite: new THREE.MeshPhysicalMaterial({ name: 'chromeWhite', color: 0xf4f2ff, metalness: 1, roughness: 0.08 }),
+    pad: new THREE.MeshPhysicalMaterial({ name: 'bandPad', color: 0x06042a, metalness: 0.3, roughness: 0.45, clearcoat: 0.4, clearcoatRoughness: 0.35, side: DS }),
+    royal: new THREE.MeshPhysicalMaterial({ name: 'royalBlue', color: 0x1f3cf0, metalness: 0.55, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1, side: DS }),
+    cushion: new THREE.MeshPhysicalMaterial({ name: 'cushion', color: 0x0b0930, metalness: 0.3, roughness: 0.55 }),
+    groove: new THREE.MeshStandardMaterial({ name: 'groove', color: 0x05041a, metalness: 0.4, roughness: 0.6 }),
+    funnel: new THREE.MeshPhysicalMaterial({ name: 'innerFunnel', color: 0x0a0838, metalness: 0.8, roughness: 0.3 }),
+    hole: new THREE.MeshStandardMaterial({ name: 'hole', color: 0x020108, roughness: 0.95 }),
+    cyan: new THREE.MeshStandardMaterial({ name: 'cyanLine', color: 0x35d6ff, emissive: 0x25c4ff, emissiveIntensity: 1.8, roughness: 0.4, side: DS }),
+    white: new THREE.MeshStandardMaterial({ name: 'whiteLine', color: 0xffffff, emissive: 0xdfe4ff, emissiveIntensity: 1.2, roughness: 0.3 }),
+    magenta: new THREE.MeshStandardMaterial({ name: 'magentaLine', color: 0xc04cff, emissive: 0xa02cff, emissiveIntensity: 1.5, roughness: 0.4 }),
+    dome: new THREE.MeshPhysicalMaterial({ name: 'dome', color: 0x9fdcff, emissive: 0x2f7dff, emissiveIntensity: 0.7, metalness: 0.4, roughness: 0.12, clearcoat: 1 }),
+  };
+
+  // perforated cushion texture (light specks on dark, like the original)
+  if (typeof document !== 'undefined') {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 64;
+    const x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, 512, 64);
+    x.fillStyle = '#b9c0ff';
+    for (let i = 0; i < 64; i++) for (let j = 0; j < 5; j++) { x.beginPath(); x.arc(i * 8 + (j % 2) * 4 + 2, 12 + j * 10, 1.5, 0, 7); x.fill(); }
+    x.globalCompositeOperation = 'destination-over';
+    const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.repeat.set(3, 1); t.colorSpace = THREE.SRGBColorSpace;
+    M.cushion.map = t; M.cushion.color.set(0x15124f);
+  }
+
+  const arc = (cx, cy, r, a0, a1, n = 8) => Array.from({ length: n + 1 }, (_, i) => {
+    const a = (a0 + (a1 - a0) * i / n) * D2R; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+  });
+  const lathe = (pts, mat, name, seg = 96) => {
+    const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(([r, s]) => new THREE.Vector2(Math.max(r, 0), s)), seg), mat);
+    m.name = name; return m;
+  };
+  const ring = (R, tube, s, mat, name) => {         // torus around the lathe (y) axis at height s
+    const m = new THREE.Mesh(new THREE.TorusGeometry(R, tube, 12, 96), mat);
+    m.rotation.x = Math.PI / 2; m.position.y = s; m.name = name; return m;
+  };
+
+  // ---------- ear cup: lathe axis y = cup axis, +y toward the head. s=0 is the drum's front rim ----------
+  function cup(side) {
+    const g = new THREE.Group(); g.name = side < 0 ? 'cup-left' : 'cup-right';
+    g.add(lathe(Array.from({ length: 17 }, (_, i) => { const t = (Math.PI / 2) * i / 16; return [2.0 * Math.sin(t), -4.6 - 1.6 * Math.cos(t)]; }), M.dome, 'cap'));
+    g.add(ring(2.06, 0.08, -4.6, M.magenta, 'cap-rim'));
+    g.add(lathe([[1.9, -4.6], [2.75, -4.6], ...arc(2.75, -4.22, 0.38, -90, 0), [3.2, -3.05]], M.chromeBlue, 'back-ring'));
+    g.add(lathe([[3.1, -3.06], [3.42, -3.06], [3.42, -2.78]], M.groove, 'groove', 64));
+    g.add(lathe([[3.3, -2.8], [3.68, -2.8], ...arc(3.68, -2.48, 0.32, -90, 0), [4.0, -0.2], ...arc(3.8, -0.2, 0.2, 0, 90), [3.7, 0]], M.chromeBlue, 'drum'));
+    g.add(ring(3.985, 0.04, -2.42, M.white, 'drum-pinstripe'));
+    g.add(ring(3.96, 0.05, -0.12, M.cyan, 'drum-cyan-edge'));
+    g.add(lathe([[3.93, -0.03], [3.92, 0.2], [3.8, 0.45], [3.6, 0.6]], M.cushion, 'cushion'));
+    g.add(ring(3.55, 0.25, 0.62, M.chromeWhite, 'front-ring'));
+    g.add(lathe([[3.36, 0.6], [3.12, 0.3], [3.0, 0.1], [2.82, -0.12]], M.funnel, 'funnel'));
+    g.add(ring(3.03, 0.035, 0.14, M.cyan, 'inner-cyan'));
+    g.add(ring(2.84, 0.03, -0.08, M.magenta, 'inner-magenta'));
+    g.add(lathe([[2.82, -0.12], [2.5, -0.7], [1.6, -1.15], [0, -1.3]], M.hole, 'hole', 64));
+    const yaw = 12 * D2R;                                   // inner face turned toward the viewer
+    const dir = new THREE.Vector3(-side * Math.cos(yaw), 0, Math.sin(yaw));
+    g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+    g.position.set(side * 6.26, -0.95, 0.67);
+    return g;
+  }
+  root.add(cup(-1), cup(1));
+
+  // ---------- headband: profiles in (r, z) swept around the z axis ----------
+  function sweep(profile, a0, a1, mat, name, n = 120) {
+    const pos = [], idx = []; let Mn = 0;
+    for (let i = 0; i <= n; i++) {
+      const deg = a0 + (a1 - a0) * i / n, a = deg * D2R, p = profile(deg); Mn = p.length;
+      for (const [r, z] of p) pos.push(Math.cos(a) * r, Math.sin(a) * r, z);
+    }
+    for (let i = 0; i < n; i++) for (let j = 0; j < Mn; j++) {
+      const a = i * Mn + j, b = i * Mn + (j + 1) % Mn, c = a + Mn, d = b + Mn; idx.push(a, c, b, b, c, d);
+    }
+    for (const i of [0, n]) {                               // end caps
+      const base = pos.length / 3, deg = a0 + (a1 - a0) * i / n, a = deg * D2R, p = profile(deg);
+      let cr = 0, cz = 0; for (const [r, z] of p) { cr += r / Mn; cz += z / Mn; }
+      pos.push(Math.cos(a) * cr, Math.sin(a) * cr, cz);
+      for (const [r, z] of p) pos.push(Math.cos(a) * r, Math.sin(a) * r, z);
+      for (let j = 0; j < Mn; j++) idx.push(base, base + 1 + j, base + 1 + (j + 1) % Mn);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, mat); m.name = name; return m;
+  }
+  const rrect = (r0, r1, hw, rad, n = 5) => {                // rounded rectangle, r = radial, z = depth
+    const p = [], rc = (r0 + r1) / 2, hr = (r1 - r0) / 2;
+    for (const [sr, sz, s] of [[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]]) for (let i = 0; i <= n; i++) {
+      const t = (s + 90 * i / n) * D2R;
+      p.push([rc + sr * (hr - rad) + rad * Math.cos(t), sz * (hw - rad) + rad * Math.sin(t)]);
+    }
+    return p;
+  };
+  const A0 = 22, A1 = 158, P0 = 41, P1 = 139;
+  const padTh = (a) => 1.15 + 0.75 * Math.sin(Math.PI * THREE.MathUtils.clamp((a - P0) / (P1 - P0), 0, 1));
+  const innerR = (a) => (a < P0 || a > P1) ? 8.2 : 9.3 - padTh(a);
+  root.add(sweep(() => Array.from({ length: 21 }, (_, i) => { const t = Math.PI * i / 20; return [9.2 + 0.85 * Math.pow(Math.sin(t), 0.5), 1.4 * Math.cos(t)]; }), A0, A1, M.chromeLav, 'band-shell'));
+  root.add(sweep((a) => rrect(9.3 - padTh(a), 9.36, 1.16, 0.4), P0, P1, M.pad, 'band-pad'));
+  root.add(sweep(() => rrect(8.2, 9.36, 1.2, 0.25), A0, P0, M.royal, 'band-end-a'));
+  root.add(sweep(() => rrect(8.2, 9.36, 1.2, 0.25), P1, A1, M.royal, 'band-end-b'));
+  for (const z of [1.19, -1.19]) {                           // cyan trim along the lower edge, front and back
+    const tube = (a) => Array.from({ length: 8 }, (_, i) => { const t = 2 * Math.PI * i / 8; return [innerR(a) + 0.12 + 0.05 * Math.cos(t), z + 0.05 * Math.sin(t)]; });
+    root.add(sweep(tube, P0 + 0.5, P1 - 0.5, M.cyan, 'band-cyan-pad', 100));
+    root.add(sweep(tube, A0 + 1, P0 - 0.5, M.cyan, 'band-cyan-end', 20));
+    root.add(sweep(tube, P1 + 0.5, A1 - 1, M.cyan, 'band-cyan-end', 20));
+  }
+
+  // ---------- collars joining band and cups ----------
+  for (const s of [-1, 1]) {
+    const c = lathe([[0, -0.72], [0.98, -0.72], ...arc(0.98, -0.44, 0.28, -90, 0), [1.26, 0.44], ...arc(0.98, 0.44, 0.28, 0, 90), [0, 0.72]], M.chromeBlue, 'collar', 48);
+    c.position.set(s * 8.46, 3.38, 0); c.scale.set(1, 1, 1.25);
+    const line = new THREE.Mesh(new THREE.TorusGeometry(1.27, 0.04, 8, 48), M.cyan);
+    line.rotation.x = Math.PI / 2; line.scale.set(1, 1.25, 1); line.position.set(s * 8.46, 2.82, 0); line.name = 'collar-cyan';
+    root.add(c, line);
+  }
+  return root;
+}
+
+// Studio environment that gives the chrome its white / periwinkle / navy look. Returns an equirectangular canvas.
+function makeEnvCanvas() {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 512);
+  [[0, '#b0a4ff'], [0.25, '#6a60ea'], [0.45, '#5a62f0'], [0.56, '#151278'], [0.74, '#3a46e0'], [1, '#05030f']].forEach(([o, col]) => g.addColorStop(o, col));
+  x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
+  const blob = (u, v, r, col) => { const rg = x.createRadialGradient(u, v, 0, u, v, r); rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = rg; x.fillRect(u - r, v - r, 2 * r, 2 * r); };
+  const box = (x0, y0, w, h, blur, col) => { x.save(); x.filter = `blur(${blur}px)`; x.fillStyle = col; x.fillRect(x0, y0, w, h); x.restore(); };
+  // front of the model is u = 0.75 (x = 768)
+  box(560, 70, 420, 120, 14, '#ffffff');            // big softbox, front-top
+  box(600, 222, 340, 12, 4, '#dfe2ff');             // thin strip just above the horizon
+  box(180, 60, 150, 110, 14, '#cfc4ff');            // softbox behind
+  blob(512, 250, 120, 'rgba(60,220,255,0.95)'); blob(0, 250, 120, 'rgba(60,220,255,0.95)'); blob(1024, 250, 120, 'rgba(60,220,255,0.95)');
+  blob(768, 20, 160, 'rgba(200,120,255,0.9)'); blob(256, 300, 140, 'rgba(160,80,255,0.6)');
+  return c;
+}
+
+{
+const host=document.getElementById('stage');
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2)); r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.2;
+r.shadowMap.enabled=true; host.appendChild(r.domElement);
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(r); const et=new THREE.CanvasTexture(makeEnvCanvas()); et.mapping=THREE.EquirectangularReflectionMapping; et.colorSpace=THREE.SRGBColorSpace; scene.environment=pm.fromEquirectangular(et).texture;
+const key=new THREE.DirectionalLight(0xffffff,2.2); key.position.set(-4,12,14); key.castShadow=true; key.shadow.mapSize.set(1024,1024);
+Object.assign(key.shadow.camera,{left:-18,right:18,top:18,bottom:-18}); scene.add(key);
+const L1=new THREE.DirectionalLight(0xb9a8ff,0.9); L1.position.set(8,6,-10); scene.add(L1);
+const hp=buildHeadphones(THREE); hp.traverse(o=>{if(o.isMesh){o.castShadow=true}}); scene.add(hp);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(22,64),new THREE.ShadowMaterial({opacity:.35}));
+floor.rotation.x=-Math.PI/2; floor.position.y=-5.4; floor.receiveShadow=true; scene.add(floor);
+const cam=new THREE.PerspectiveCamera(30,1,0.1,300);
+const ctl=new OrbitControls(cam,r.domElement); ctl.enableDamping=true; ctl.target.set(0,2,0); ctl.minDistance=24; ctl.maxDistance=130;
+ctl.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches; ctl.autoRotateSpeed=1.4;
+const view=(az,el)=>{const d=cam.position.distanceTo(ctl.target)||58;cam.position.set(Math.sin(az)*Math.cos(el)*d,ctl.target.y+Math.sin(el)*d,Math.cos(az)*Math.cos(el)*d)};
+cam.position.set(0,2,50); view(0,0.04);
+const size=()=>{const w=host.clientWidth,h=host.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?44:30;cam.updateProjectionMatrix()};
+const ro=new ResizeObserver(size); ro.observe(host); size();
+const spin=document.getElementById('spin'); spin.setAttribute('aria-pressed',String(ctl.autoRotate));
+spin.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;spin.setAttribute('aria-pressed',String(ctl.autoRotate))};
+document.getElementById('front').onclick=()=>{ctl.autoRotate=false;spin.setAttribute('aria-pressed','false');view(0,0.06)};
+document.getElementById('three').onclick=()=>{ctl.autoRotate=false;spin.setAttribute('aria-pressed','false');view(0.6,0.22)};
+const bg=document.getElementById('bg');
+bg.onclick=()=>{const on=document.body.classList.toggle('light');bg.setAttribute('aria-pressed',String(on))};
+document.getElementById('load').remove();
+r.setAnimationLoop(()=>{ctl.update();r.render(scene,cam)});
+}
+</script></body></html>
