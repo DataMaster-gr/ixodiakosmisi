@@ -33,14 +33,15 @@
         cam.aspect = W / H; cam.updateProjectionMatrix();
         ppu = H / (2 * DIST * Math.tan(FOV * Math.PI / 360));
         // banner: full width on wide screens, zoomed on the logo (sides cropped) on narrow ones; always pinned to the top
-        const bs = Math.max(W / BAN.w, Math.min(H / BAN.h, 1.5 * W / BAN.w)), bw = BAN.w * bs, bh = BAN.h * bs;
+        // on large screens it is held back a little (about 80% of the width), so the headphones do not end up huge
+        const bs = Math.min(Math.max(W / BAN.w, Math.min(H / BAN.h, 1.5 * W / BAN.w)), Math.max(0.9, 0.8 * W / BAN.w)), bw = BAN.w * bs, bh = BAN.h * bs;
         const ly = Math.min(bh * BAN.ty, H - 190);
         sec.style.setProperty('--bw', bw.toFixed(1) + 'px'); sec.style.setProperty('--ly', ly.toFixed(1) + 'px'); sec.classList.toggle('tight', H - ly < 360);
         const hx = W / 2 + bw * (BAN.cx - 0.5), hy = bh * BAN.cy;
         fin = { x: (hx - W / 2) / ppu, y: -(hy - H / 2) / ppu, s: (bw * BAN.hw / MODEL_W) / ppu };
-        const big = Math.min(W * 0.78, H * 0.62 * 1.67) / MODEL_W / ppu;
-        const tall = H > W * 1.15;
-        start = { x: 0, y: 0.03 * H / ppu, s: Math.max(fin.s, Math.min(big, fin.s * 1.9)) };
+        // start size: not in the viewer's face on big screens; phones keep what they had
+        const finW = bw * BAN.hw, startW = Math.min(W * 0.78, H * 0.62 * 1.67, Math.max(finW * 1.15, 430));
+        start = { x: 0, y: 0.03 * H / ppu, s: startW / MODEL_W / ppu };
       };
       const frame = () => {
         const r = sec.getBoundingClientRect(), top = parseFloat(getComputedStyle(stage).top) || 0;
@@ -114,6 +115,9 @@ function buildHeadphones(THREE) {
     const m = new THREE.Mesh(new THREE.TorusGeometry(R, tube, 12, 96), mat);
     m.rotation.x = Math.PI / 2; m.position.y = s; m.name = name; return m;
   };
+
+  // three r128 reads hex colours as linear values; convert so the tones match the approved (colour-managed) renders
+  for (const k in M) M[k].color.convertSRGBToLinear();
 
   // ---------- ear cup: lathe axis y = cup axis, +y toward the head. s=0 is the drum's front rim ----------
   function cup(side) {
