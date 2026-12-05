@@ -676,7 +676,7 @@ def build():
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Κράτηση online</h1><p class="lead">Συμπληρώστε τα στοιχεία της εκδήλωσής σας και θα επικοινωνήσουμε μαζί σας για να επιβεβαιώσουμε τη διαθεσιμότητα και να κλείσουμε την ημερομηνία.</p></div></div></section>
 {PULSE}<section class="band" style="padding-top:24px"><div class="wrap"><ol class="steps s3">{"".join(f"<li><b>{b}</b><span>{t}</span></li>" for b,t in bsteps)}</ol></div></section>
 <section class="band alt"><div class="wrap bk">
-<form class="f" id="booking-form" novalidate data-wa="{WA}" data-mail="{EMAIL}">
+<form class="f" id="booking-form" novalidate data-endpoint="">
 <h2 class="full">Στοιχεία επικοινωνίας</h2>
 <label>Ονοματεπώνυμο *<input name="client_name" required autocomplete="name"></label>
 <label>Τηλέφωνο επικοινωνίας *<input name="phone" type="tel" required autocomplete="tel" inputmode="tel"></label>
@@ -700,7 +700,7 @@ def build():
 <label class="full">Μουσικές προτιμήσεις<textarea name="music" rows="3" placeholder="Είδη, καλλιτέχνες ή τραγούδια που θέλετε (ή δεν θέλετε) να ακουστούν"></textarea><small>Μπορείτε να μας στείλετε λίστα τραγουδιών και αργότερα, έως και 5 ημέρες πριν την εκδήλωση.</small></label>
 <label class="full">Σημειώσεις / επιπλέον πληροφορίες<textarea name="notes" rows="4"></textarea></label>
 <label class="full consent"><input type="checkbox" required><span>Συμφωνώ με την επεξεργασία των στοιχείων μου για την εξυπηρέτηση του αιτήματος κράτησης, σύμφωνα με την <a href="politiki-aporritou.html">πολιτική απορρήτου</a>.</span></label>
-<div class="full bk-send"><button class="btn btn-p" type="submit" data-via="mail">{ic("mail","")}Αποστολή με email</button><button class="btn btn-g" type="submit" data-via="wa">{ic("wa","")}Αποστολή στο WhatsApp</button></div>
+<div class="full bk-send"><button class="btn btn-p" type="submit">Αποστολή</button></div>
 <p class="full mute" style="margin:0">Η αποστολή της φόρμας είναι αίτημα κράτησης, όχι οριστική κράτηση. Το κόστος, η προκαταβολή και ο τρόπος πληρωμής συμφωνούνται μαζί σας και αναγράφονται στη γραπτή επιβεβαίωση που θα λάβετε.</p>
 </form></div></section>'''
     page("kratisi.html","Κράτηση Online για DJ, Ήχο & Διακόσμηση Εκδήλωσης | Ηχοδιακόσμηση",

@@ -34,7 +34,8 @@
         .catch(() => done('Κάτι δεν πήγε καλά. Καλέστε μας στο 6945 303 729 ή στείλτε email στο ixodiakosmisi@yahoo.com.'));
     });
   }
-  // online booking form (kratisi.html): with no server endpoint yet, the request is sent from the visitor's own email app or WhatsApp
+  // online booking form (kratisi.html): one «Αποστολή» button. Delivery to the business is the server's job:
+  // set data-endpoint on #booking-form (POST, FormData + a ready plain-text 'summary' field). The visitor never picks a channel.
   const bk = document.getElementById('booking-form');
   if (bk) {
     const q = n => bk.elements[n];
@@ -51,16 +52,14 @@
         ['Καλεσμένοι', v('guests')], ['Ηλικίες', v('ages')], ['Στήσιμο από', v('setup_time')], ['Ώρα έναρξης', v('start_time')], ['Ώρα λήξης', v('end_time')], ['Πακέτο', v('package')], ['Υπηρεσίες', sv.join(', ')], ['Μουσικές προτιμήσεις', v('music')], ['Σημειώσεις', v('notes')]];
       const text = 'ΑΙΤΗΜΑ ΚΡΑΤΗΣΗΣ\n\n' + rows.filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n');
       const done = msg => { let ok = bk.querySelector('.ok'); if (!ok) { ok = document.createElement('p'); ok.className = 'ok'; bk.appendChild(ok); } ok.textContent = msg; };
-      const via = (e.submitter && e.submitter.dataset.via) || 'mail', endpoint = bk.dataset.endpoint;
-      if (via === 'wa') { window.open(bk.dataset.wa + '?text=' + encodeURIComponent(text), '_blank', 'noopener'); done('Άνοιξε το WhatsApp με έτοιμο το μήνυμα. Πατήστε «Αποστολή» εκεί για να το λάβουμε.'); return; }
-      if (endpoint) {
-        fetch(endpoint, { method: 'POST', body: new FormData(bk), headers: { Accept: 'application/json' } })
-          .then(r => { if (!r.ok) throw 0; bk.reset(); other.hidden = true; done('Ευχαριστούμε! Λάβαμε το αίτημα κράτησης και θα σας καλέσουμε σύντομα για επιβεβαίωση.'); })
-          .catch(() => done('Κάτι δεν πήγε καλά. Καλέστε μας στο 6945 303 729 ή στείλτε το αίτημα στο WhatsApp.'));
-        return;
-      }
-      location.href = 'mailto:' + bk.dataset.mail + '?subject=' + encodeURIComponent('Αίτημα κράτησης: ' + v('event_type') + ' ' + dt) + '&body=' + encodeURIComponent(text);
-      done('Άνοιξε το email σας με έτοιμο το μήνυμα. Πατήστε «Αποστολή» εκεί για να το λάβουμε. Αν δεν άνοιξε, στείλτε το στο WhatsApp ή καλέστε στο 6945 303 729.');
+      const endpoint = bk.dataset.endpoint, btn = bk.querySelector('button[type=submit]');
+      if (!endpoint) { done('Η online αποστολή ενεργοποιείται σύντομα. Μέχρι τότε καλέστε μας στο 6945 303 729 για να κλείσουμε την ημερομηνία σας.'); return; }
+      const fd = new FormData(bk); fd.append('summary', text);
+      btn.disabled = true; btn.textContent = 'Αποστολή…';
+      fetch(endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+        .then(r => { if (!r.ok) throw 0; bk.reset(); other.hidden = true; done('Ευχαριστούμε! Λάβαμε το αίτημα κράτησης και θα σας καλέσουμε σύντομα για επιβεβαίωση.'); })
+        .catch(() => done('Κάτι δεν πήγε καλά με την αποστολή. Δοκιμάστε ξανά ή καλέστε μας στο 6945 303 729.'))
+        .finally(() => { btn.disabled = false; btn.textContent = 'Αποστολή'; });
     });
   }
   // hero carousel
