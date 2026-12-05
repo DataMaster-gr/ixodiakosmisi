@@ -3,6 +3,14 @@
   const b = document.querySelector('.burger'), n = document.getElementById('nav');
   if (b && n) b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
 
+  // dropdown menus open on hover/focus (CSS); keep aria-expanded in step for screen readers
+  document.querySelectorAll('.dd').forEach(d => {
+    const btn = d.querySelector('button'); if (!btn) return;
+    const set = o => btn.setAttribute('aria-expanded', o);
+    d.addEventListener('mouseenter', () => set(true)); d.addEventListener('mouseleave', () => set(d.contains(document.activeElement)));
+    d.addEventListener('focusin', () => set(true)); d.addEventListener('focusout', e => { if (!d.contains(e.relatedTarget)) set(false); });
+  });
+
   // seasonal banner: shows the block matching the current month (Dec-Jan Christmas, Mar-Apr Easter, May-Sep summer)
   const m = new Date().getMonth() + 1;
   const key = (m === 12 || m === 1) ? 'xmas' : (m >= 3 && m <= 4) ? 'easter' : (m >= 5 && m <= 9) ? 'summer' : 'default';

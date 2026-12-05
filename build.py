@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Static site generator for ΗΧΟΔΙΑΚΟΣΜΗΣΗ events. Run: python3 build.py <outdir>"""
-import json, sys, os, html
+import json, sys, os, html, re
 from datetime import date
 
 OUT = sys.argv[1]
@@ -222,7 +222,7 @@ SERVICES = [
   feats=[("Finger food και μπουφές","Για δεξιώσεις, πάρτι και εταιρικές εκδηλώσεις."),("Cocktail menus","Ελαφριά πιάτα που συνοδεύουν το ποτό."),("Καθιστά γεύματα","Ολοκληρωμένο μενού με service στο τραπέζι."),("Έμπιστοι συνεργάτες","Αξιόπιστες εταιρείες catering, με φρέσκες πρώτες ύλες και προσεγμένη παρουσίαση.")],
   faq=[]),
  dict(slug="provoli-projector-othones", icon="screen", name="Προτζέκτορας & οθόνες προβολής", short="Προβολείς υψηλής φωτεινότητας και οθόνες προβολής για βίντεο, παρουσιάσεις και αγώνες.",
-  title="Ενοικίαση Προτζέκτορα & Οθόνης Προβολής για Εκδηλώσεις | Ηχοδιακόσμηση",
+  title="Ενοικίαση Προτζέκτορα & Οθόνης για Εκδηλώσεις | Ηχοδιακόσμηση",
   desc="Προτζέκτορας και οθόνη προβολής για γάμο, βάπτιση, εταιρική παρουσίαση ή προβολή αγώνα, σε εσωτερικό ή εξωτερικό χώρο, με καθαρή εικόνα και συγχρονισμένο ήχο.",
   h1="Προτζέκτορας και οθόνες προβολής για εκδηλώσεις",
   lead="Οι πιο όμορφες στιγμές σας σε μεγάλη οθόνη, με καθαρή εικόνα και ήχο που ακούγεται σωστά σε όλο τον χώρο.",
@@ -302,8 +302,8 @@ def nav(cur):
 <a class="brand" href="{HOME}" aria-label="{NAME} αρχική"><img src="img/logo-mark.webp" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="484" height="312"></a>
 <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Μενού">{ic("menu","")}</button>
 <nav class="nav" id="nav" aria-label="Κύριο μενού">{a(HOME,"Αρχική","index")}
-<div class="dd"><button type="button" aria-haspopup="true">Υπηρεσίες ▾</button><div class="dd-menu"><a href="ypiresies.html"{" aria-current=page" if cur=="ypiresies" else ""}>Όλες οι υπηρεσίες</a>{sv}</div></div>
-<div class="dd"><button type="button" aria-haspopup="true">Εκδηλώσεις ▾</button><div class="dd-menu">{ev}</div></div>
+<div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dd-svc">Υπηρεσίες <span aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-svc"><a href="ypiresies.html"{" aria-current=page" if cur=="ypiresies" else ""}>Όλες οι υπηρεσίες</a>{sv}</div></div>
+<div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dd-ev">Εκδηλώσεις <span aria-hidden="true">▾</span></button><div class="dd-menu" id="dd-ev">{ev}</div></div>
 {a("paketa.html","Πακέτα","paketa")}{a("portfolio.html","Δουλειές μας","portfolio")}{a("asfaleia.html","Ασφάλεια","asfaleia")}{a("kratisi.html","Κράτηση online","kratisi")}{a("epikoinonia.html","Επικοινωνία","epikoinonia")}</nav>
 <a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a>
 </div></header>'''
@@ -313,9 +313,9 @@ def footer():
     return f'''<footer class="foot band"><div class="wrap">
 <div><div class="brand flogo"><img src="img/logo-mark.webp" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="484" height="312" loading="lazy"></div><p>{TAGLINE}</p>
 <div class="soc"><a href="{IG}" rel="noopener" aria-label="Instagram" title="Instagram">{ic("ig","")}</a><a href="{TT}" rel="noopener" aria-label="TikTok" title="TikTok">{ic("tt","")}</a><a href="{FB}" rel="noopener" aria-label="Facebook" title="Facebook">{ic("fb","")}</a></div></div>
-<div><h4>Υπηρεσίες</h4><ul>{sv}<li><a href="ypiresies.html">Όλες οι υπηρεσίες</a></li></ul></div>
-<div><h4>Η εταιρεία</h4><ul><li><a href="kratisi.html">Κράτηση online</a></li><li><a href="paketa.html">Πακέτα</a></li><li><a href="portfolio.html">Δουλειές μας</a></li><li><a href="asfaleia.html">Ασφάλεια</a></li><li><a href="epoxiaka.html">Εποχιακά</a></li><li><a href="gender-reveal.html">Gender reveal</a></li></ul></div>
-<div><h4>Επικοινωνία</h4><div class="soc con"><a href="tel:{PHONE}" aria-label="Τηλέφωνο {PHONE_FMT}" title="Τηλέφωνο {PHONE_FMT}" data-k="phone">{ic("phone","")}</a><a href="mailto:{EMAIL}" aria-label="Email {EMAIL}" title="Email {EMAIL}" data-k="mail">{ic("mail","")}</a><a href="{VIBER}" rel="noopener" aria-label="Viber" title="Viber" data-k="viber">{ic("viber","")}</a><a href="{WA}" rel="noopener" aria-label="WhatsApp" title="WhatsApp" data-k="wa">{ic("wa","")}</a><a href="{MSG}" rel="noopener" aria-label="Messenger" title="Messenger" data-k="msg">{ic("msg","")}</a></div></div>
+<div><h2 class="fh">Υπηρεσίες</h2><ul>{sv}<li><a href="ypiresies.html">Όλες οι υπηρεσίες</a></li></ul></div>
+<div><h2 class="fh">Η εταιρεία</h2><ul><li><a href="kratisi.html">Κράτηση online</a></li><li><a href="paketa.html">Πακέτα</a></li><li><a href="portfolio.html">Δουλειές μας</a></li><li><a href="asfaleia.html">Ασφάλεια</a></li><li><a href="epoxiaka.html">Εποχιακά</a></li><li><a href="gender-reveal.html">Gender reveal</a></li></ul></div>
+<div><h2 class="fh">Επικοινωνία</h2><div class="soc con"><a href="tel:{PHONE}" aria-label="Τηλέφωνο {PHONE_FMT}" title="Τηλέφωνο {PHONE_FMT}" data-k="phone">{ic("phone","")}</a><a href="mailto:{EMAIL}" aria-label="Email {EMAIL}" title="Email {EMAIL}" data-k="mail">{ic("mail","")}</a><a href="{VIBER}" rel="noopener" aria-label="Viber" title="Viber" data-k="viber">{ic("viber","")}</a><a href="{WA}" rel="noopener" aria-label="WhatsApp" title="WhatsApp" data-k="wa">{ic("wa","")}</a><a href="{MSG}" rel="noopener" aria-label="Messenger" title="Messenger" data-k="msg">{ic("msg","")}</a></div></div>
 </div><div class="legal"><span>© <span id="y">{date.today().year}</span> {NAME}</span><a href="politiki-aporritou.html">Πολιτική απορρήτου</a><a href="#" data-cookie-settings>Ρυθμίσεις cookies</a></div></footer>
 <nav class="callbar" aria-label="Γρήγορη επικοινωνία"><a href="tel:{PHONE}">{ic("phone","")}Κλήση</a><a href="{VIBER}">{ic("viber","")}Viber</a><a href="{WA}">{ic("wa","")}WhatsApp</a></nav>'''
 
@@ -324,7 +324,9 @@ def cta(h="Κλείσε ημερομηνία τώρα", p="Εσύ φέρνεις
 <div class="ctas" style="margin:0"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">{ic("clock","")}Κράτηση online</a></div></div></section>'''
 
 AREA_LD = [{"@type":"City","name":"Αθήνα"},{"@type":"City","name":"Πειραιάς"},{"@type":"AdministrativeArea","name":"Αττική"},{"@type":"Country","name":"Ελλάδα"}]
-BUSINESS = {"@context":"https://schema.org","@type":"EntertainmentBusiness","@id":BASE+"/#business","name":NAME,"alternateName":"Ηχοδιακόσμηση Events","url":BASE+"/","telephone":PHONE_INT,"email":EMAIL,"image":BASE+"/img/og.jpg","logo":BASE+"/img/logo-square.png","description":"DJ, ηχητική κάλυψη, φωτορυθμικά, διακόσμηση, πυροτεχνήματα εδάφους, ανιματέρ και καραόκε για γάμους, βαπτίσεις, πάρτι και εταιρικές εκδηλώσεις.","areaServed":AREA_LD+[{"@type":"Country","name":"Ελλάδα"}],"sameAs":[IG,TT,FB],"slogan":TAGLINE}
+BUSINESS = {"@context":"https://schema.org","@type":"EntertainmentBusiness","@id":BASE+"/#business","name":NAME,"alternateName":"Ηχοδιακόσμηση Events","url":BASE+"/","telephone":PHONE_INT,"email":EMAIL,"image":BASE+"/img/og.jpg","logo":BASE+"/img/logo-square.png","description":"DJ, ηχητική κάλυψη, φωτορυθμικά, διακόσμηση, πυροτεχνήματα εδάφους, ανιματέρ και καραόκε για γάμους, βαπτίσεις, πάρτι και εταιρικές εκδηλώσεις.","areaServed":AREA_LD,"sameAs":[IG,TT,FB],"slogan":TAGLINE}
+
+WEBSITE = {"@context":"https://schema.org","@type":"WebSite","@id":BASE+"/#website","name":NAME,"alternateName":["Ηχοδιακόσμηση Events","Ηχοδιακόσμηση"],"url":BASE+"/","inLanguage":"el","publisher":{"@id":BASE+"/#business"}}
 
 def crumbs_ld(items):
     return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":BASE+"/"+(u if u!="index.html" else "")} for i,(n,u) in enumerate(items)]}
@@ -340,10 +342,16 @@ def ver(path):
     try: return path + "?v=" + hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), path), "rb").read()).hexdigest()[:8]
     except OSError: return path
 
+OG_ALT = {"og.jpg": "ΗΧΟΔΙΑΚΟΣΜΗΣΗ events: DJ, ήχος, φωτισμός και διακόσμηση εκδηλώσεων"}
+def dims_og(og):
+    wh = img_size("img/" + og)
+    return f'<meta property="og:image:width" content="{wh[0]}"><meta property="og:image:height" content="{wh[1]}">' if wh else ""
+
 def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots=None, og="og.jpg", sitemap=True):
     cf = canon_fn or fn
     ld = list(ld)
     if BUSINESS not in ld: ld.insert(0, BUSINESS)
+    if cf == "index.html" and WEBSITE not in ld: ld.insert(1, WEBSITE)
     canon = BASE + "/" + ("" if cf == "index.html" else cf)
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     doc = f'''<!doctype html>
@@ -357,8 +365,8 @@ def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots
 <link rel="canonical" href="{canon}">{'<meta name="robots" content="noindex">' if NOINDEX_ALL else (f'<meta name="robots" content="{robots}">' if robots else "")}
 <meta name="theme-color" content="#0a0c13">
 <meta property="og:type" content="website"><meta property="og:locale" content="el_GR"><meta property="og:site_name" content="{NAME}">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/img/{og}">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/img/{og}">{dims_og(og)}<meta property="og:image:alt" content="{esc(OG_ALT.get(og, NAME))}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
@@ -403,8 +411,8 @@ SEASONS = [
 def season_banner():
     out = ""
     for k,icn,name,head,txt,_ in SEASONS:
-        out += f'<a class="season" data-season="{k}" hidden href="epoxiaka.html#{k}" style="text-decoration:none;color:inherit">{ic(icn,"")}<div><span class="tag">{name}</span><h3>{head}</h3><p>{txt}</p></div><span class="btn btn-g">Δείτε περισσότερα</span></a>'
-    out += f'<a class="season" data-season="default" href="epikoinonia.html" style="text-decoration:none;color:inherit">{ic("star","")}<div><span class="tag">Κλείστε νωρίς</span><h3>Οι ημερομηνίες για γάμους και βαπτίσεις κλείνουν από τώρα</h3><p>Ρωτήστε μας για τη διαθεσιμότητα της δικής σας ημερομηνίας.</p></div><span class="btn btn-g">Ρωτήστε διαθεσιμότητα</span></a>'
+        out += f'<a class="season" data-season="{k}" hidden href="epoxiaka.html#{k}" style="text-decoration:none;color:inherit">{ic(icn,"")}<div><span class="tag">{name}</span><h2>{head}</h2><p>{txt}</p></div><span class="btn btn-g">Δείτε περισσότερα</span></a>'
+    out += f'<a class="season" data-season="default" href="epikoinonia.html" style="text-decoration:none;color:inherit">{ic("star","")}<div><span class="tag">Κλείστε νωρίς</span><h2>Οι ημερομηνίες για γάμους και βαπτίσεις κλείνουν από τώρα</h2><p>Ρωτήστε μας για τη διαθεσιμότητα της δικής σας ημερομηνίας.</p></div><span class="btn btn-g">Ρωτήστε διαθεσιμότητα</span></a>'
     return out
 
 # ---------------- pages ----------------
@@ -422,9 +430,42 @@ HERO_ALT = {
 }
 
 
+# The logo banner (img/hero-banner.jpg) still stands in as hero photo on some pages; its alt must describe
+# the banner, not the service. When a page gets its own photo, add a line for it in HERO_ALT above.
+BANNER_ALT = "Λογότυπο ΗΧΟΔΙΑΚΟΣΜΗΣΗ events με ακουστικά, κονσόλα DJ, μικρόφωνο και κόσμο που χορεύει κάτω από μοβ φώτα"
+def _img_md5(path):
+    try: return hashlib.md5(open(os.path.join(OUT, path), "rb").read()).hexdigest()
+    except OSError: return None
+def img_size(path):
+    """(width, height) of a JPEG/PNG/WebP in OUT, read from the file header; None if unknown."""
+    import struct
+    try: d = open(os.path.join(OUT, path), "rb").read()
+    except OSError: return None
+    if d[:8] == b"\x89PNG\r\n\x1a\n": return struct.unpack(">II", d[16:24])
+    if d[:4] == b"RIFF" and d[8:12] == b"WEBP":
+        if d[12:16] == b"VP8X": return (int.from_bytes(d[24:27], "little") + 1, int.from_bytes(d[27:30], "little") + 1)
+        if d[12:16] == b"VP8 ": return (struct.unpack("<H", d[26:28])[0] & 0x3fff, struct.unpack("<H", d[28:30])[0] & 0x3fff)
+        if d[12:16] == b"VP8L": b = int.from_bytes(d[21:25], "little"); return ((b & 0x3fff) + 1, ((b >> 14) & 0x3fff) + 1)
+    if d[:2] == b"\xff\xd8":
+        i = 2
+        while i < len(d) - 9:
+            if d[i] != 0xFF: i += 1; continue
+            m = d[i+1]
+            if m in (0xC0,0xC1,0xC2,0xC3,0xC5,0xC6,0xC7,0xC9,0xCA,0xCB,0xCD,0xCE,0xCF):
+                h, w = struct.unpack(">HH", d[i+5:i+9]); return (w, h)
+            if m in (0xD8, 0x01) or 0xD0 <= m <= 0xD7: i += 2; continue
+            i += 2 + struct.unpack(">H", d[i+2:i+4])[0]
+    return None
+def dims(path):
+    wh = img_size(path)
+    return f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
+
 def svc_hero(slug, cr, h1, lead, quote_href="kratisi.html", alt=None):
     # one photo per service page: img/<slug>.jpg (replace the file to change the photo)
-    return f'''<section class="hero sub"><div class="slides"><figure class="slide on"><img src="img/{slug}.jpg" alt="{esc(alt or HERO_ALT.get(slug) or h1)}" fetchpriority="high"></figure></div><div class="shade"></div>
+    src = f"img/{slug}.jpg"
+    is_banner = _img_md5(src) is not None and _img_md5(src) == _img_md5("img/hero-banner.jpg")
+    a = BANNER_ALT if is_banner else (alt or HERO_ALT.get(slug) or h1)
+    return f'''<section class="hero sub"><div class="slides"><figure class="slide on"><img src="{src}"{dims(src)} alt="{esc(a)}" fetchpriority="high"></figure></div><div class="shade"></div>
 <div class="in">{crumbs_html(cr)}<h1>{h1}</h1><p class="lead">{lead}</p>
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="{quote_href}">Κράτηση online</a></div></div></section>'''
 
@@ -437,10 +478,10 @@ def build():
            ("Φίλους, όχι απλώς πελάτες","Κάθε event το αντιμετωπίζουμε σαν να ήταν δικό μας, με πάθος, δημιουργικότητα και επαγγελματισμό.","star")]
     body = f'''<section class="hero" aria-roledescription="carousel" aria-label="Στιγμές από τις εκδηλώσεις μας">
 <div class="slides" id="slides">
-<figure class="slide on" aria-roledescription="slide" aria-label="1 από 4"><picture class="main"><source media="(max-width:900px)" srcset="img/hero-banner-m.jpg"><img src="img/hero-banner.jpg" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events: DJ, φωτισμός, διακόσμηση και κόσμος που χορεύει" fetchpriority="high"></picture></figure>
-<figure class="slide" aria-roledescription="slide" aria-label="2 από 4"><picture><source media="(max-width:900px)" srcset="img/hero-dj-m.jpg"><img src="img/hero-dj.jpg" alt="DJ κονσόλα Pioneer με φωτισμένα pads σε εκδήλωση" style="object-position:center 60%" loading="lazy"></picture></figure>
-<figure class="slide" aria-roledescription="slide" aria-label="3 από 4"><picture><source media="(max-width:900px)" srcset="img/hero-garden-m.jpg"><img src="img/hero-garden.jpg" alt="Θεματική διακόσμηση παιδικού πάρτι σε κήπο με γιρλάντες και πολύχρωμα στοιχεία" style="object-position:center 55%" loading="lazy"></picture></figure>
-<figure class="slide" aria-roledescription="slide" aria-label="4 από 4"><picture><source media="(max-width:900px)" srcset="img/hero-sweets-m.jpg"><img src="img/hero-sweets.jpg" alt="Τραπέζι με γλυκά και τούρτα, στολισμένο με πολύχρωμες γιρλάντες και χάρτινες μπάλες" style="object-position:center 45%" loading="lazy"></picture></figure>
+<figure class="slide on" aria-roledescription="slide" aria-label="1 από 4"><picture class="main"><source media="(max-width:900px)" srcset="img/hero-banner-m.jpg"><img src="img/hero-banner.jpg"{dims("img/hero-banner.jpg")} alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events: DJ, φωτισμός, διακόσμηση και κόσμος που χορεύει" fetchpriority="high"></picture></figure>
+<figure class="slide" aria-roledescription="slide" aria-label="2 από 4"><picture><source media="(max-width:900px)" srcset="img/hero-dj-m.jpg"><img src="img/hero-dj.jpg"{dims("img/hero-dj.jpg")} alt="DJ κονσόλα Pioneer με φωτισμένα pads σε εκδήλωση" style="object-position:center 60%" loading="lazy"></picture></figure>
+<figure class="slide" aria-roledescription="slide" aria-label="3 από 4"><picture><source media="(max-width:900px)" srcset="img/hero-garden-m.jpg"><img src="img/hero-garden.jpg"{dims("img/hero-garden.jpg")} alt="Θεματική διακόσμηση παιδικού πάρτι σε κήπο με γιρλάντες και πολύχρωμα στοιχεία" style="object-position:center 55%" loading="lazy"></picture></figure>
+<figure class="slide" aria-roledescription="slide" aria-label="4 από 4"><picture><source media="(max-width:900px)" srcset="img/hero-sweets-m.jpg"><img src="img/hero-sweets.jpg"{dims("img/hero-sweets.jpg")} alt="Τραπέζι με γλυκά και τούρτα, στολισμένο με πολύχρωμες γιρλάντες και χάρτινες μπάλες" style="object-position:center 45%" loading="lazy"></picture></figure>
 </div><div class="shade"></div>
 <div class="car"><button type="button" data-car="prev" aria-label="Προηγούμενο">←</button><button type="button" class="dot" data-go="0" aria-current="true" aria-label="Εικόνα 1"></button><button type="button" class="dot" data-go="1" aria-label="Εικόνα 2"></button><button type="button" class="dot" data-go="2" aria-label="Εικόνα 3"></button><button type="button" class="dot" data-go="3" aria-label="Εικόνα 4"></button><button type="button" data-car="next" aria-label="Επόμενο">→</button></div>
 <div class="in"><h1>DJ, ήχος, φως και διακόσμηση εκδηλώσεων στην Αθήνα</h1>
@@ -448,7 +489,7 @@ def build():
 <div class="row"><div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div>
 </div></div></section>
 {PULSE}
-<section class="band" style="border-top:0;padding-block:clamp(32px,4vw,56px) clamp(40px,5vw,72px)"><div class="wrap"><ul class="facts"><li><b>10</b>χρόνια εμπειρία σε εκδηλώσεις</li><li><b>30΄</b>έτοιμοι πριν τη συμφωνημένη έναρξη</li><li><b>1</b>ομάδα για ήχο, φως και διακόσμηση</li></ul></div></section>
+<section class="band" style="border-top:0;padding-block:clamp(32px,4vw,56px) clamp(40px,5vw,72px)"><div class="wrap"><h2 class="vh">Η Ηχοδιακόσμηση με μια ματιά</h2><ul class="facts"><li><b>10</b>χρόνια εμπειρία σε εκδηλώσεις</li><li><b>30΄</b>έτοιμοι πριν τη συμφωνημένη έναρξη</li><li><b>1</b>ομάδα για ήχο, φως και διακόσμηση</li></ul></div></section>
 <section class="band" style="padding-block:0 clamp(48px,6vw,88px);border-top:0"><div class="wrap">{season_banner()}</div></section>
 <section class="band"><div class="wrap two" style="align-items:start"><h2>Δίνουμε ρυθμό, φως και αισθητική στις πιο ξεχωριστές στιγμές σας</h2><div>
 <p class="lead" style="color:var(--ink)">Συνδυάζουμε επαγγελματικό ήχο, ατμοσφαιρικό φωτισμό και προσεγμένη διακόσμηση, δημιουργώντας το ιδανικό σκηνικό για κάθε σας εκδήλωση — από γάμους και βαπτίσεις μέχρι εταιρικά events και πάρτι.</p>
@@ -469,7 +510,7 @@ def build():
 <div class="grid">{"".join(f'<div class="card">{ic(i)}<h3>{h}</h3><p>{p}</p></div>' for h,p,i in why)}</div>
 <div class="two" style="margin-top:56px"><p class="quote">Μπορεί το φαγητό να μην το φας… αλλά από χώρο, κανείς δεν θα φύγει όρθιος!</p>
 <p class="lead" style="margin:0">Σεβόμαστε απόλυτα την αξία κάθε εκδήλωσης. Φροντίζουμε για την τέλεια εκτέλεση και την πλήρη ικανοποίηση όλων, ώστε κάθε γιορτή να είναι αξέχαστη και γεμάτη χαμόγελα.</p></div></div></section>
-<section class="band" id="o-dj"><div class="wrap two"><figure class="portrait"><img src="img/dj-portrait.jpg" width="1195" height="896" loading="lazy" alt="Ο DJ της Ηχοδιακόσμηση στην κονσόλα με το laptop, σε εκδήλωση σε κήπο"></figure><div><h2>Ο άνθρωπος πίσω από τη μουσική</h2>
+<section class="band" id="o-dj"><div class="wrap two"><figure class="portrait"><img src="img/dj-portrait.jpg" width="1195" height="896" loading="lazy" alt="Ο DJ της Ηχοδιακόσμησης στην κονσόλα με το laptop, σε εκδήλωση σε κήπο"></figure><div><h2>Ο άνθρωπος πίσω από τη μουσική</h2>
 <p class="lead" style="color:var(--ink)">Η αγάπη μου για τη μουσική και τον κόσμο είναι η κινητήριος δύναμη πίσω από κάθε εκδήλωση που αναλαμβάνω.</p>
 <p class="mute">Για μένα, ο ρόλος του DJ δεν περιορίζεται απλώς στο να παίζει τραγούδια, αλλά στο να «διαβάζει» τη διάθεση της παρέας, να χτίζει την κατάλληλη ατμόσφαιρα και να ενώνει όλες τις ηλικίες στην πίστα. Με επαγγελματισμό, θετική ενέργεια και προσωπική επαφή από την πρώτη μας συνάντηση, φροντίζω η δική σας βραδιά να κυλήσει ακριβώς όπως την έχετε ονειρευτεί.</p>
 <p class="mute">Και όταν η βραδιά σας ζητά ένα διαφορετικό μουσικό ύφος, έχω δίπλα μου μια ομάδα από DJs που εμπιστεύομαι, ώστε να διαλέξουμε μαζί αυτόν που ταιριάζει στη δική σας παρέα.</p></div></div></section>
@@ -597,7 +638,7 @@ def build():
     # PACKAGES
     cr = [("Αρχική",HOME),("Πακέτα","paketa.html")]
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Πακέτα για κάθε εκδήλωση</h1><p class="lead">Έτοιμοι συνδυασμοί υπηρεσιών για να ξεκινήσετε εύκολα. Κάθε πακέτο προσαρμόζεται στον χώρο, στη διάρκεια και στους καλεσμένους σας.</p></div><div class="ico">{ic("gift","")}</div></div></section>
-{PULSE}<section class="band" style="padding-top:24px"><div class="wrap">{draft("Προτεινόμενα πακέτα για έγκριση από τον πελάτη. Χωρίς τιμές, όπως αποφασίστηκε.")}<div class="pk">{"".join(pk_card(p) for p in PACKAGES)}</div><p class="mute" style="margin-top:24px">Δείτε αναλυτικά τι προτείνουμε για <a href="vaftisi.html">βάφτιση</a>, <a href="paidiko-parti.html">παιδικό πάρτι</a>, <a href="gamos.html">γάμο</a>, <a href="etairikes-ekdiloseis.html">εταιρικές εκδηλώσεις</a> και <a href="gender-reveal.html">gender reveal</a>.</p></div></section>
+{PULSE}<section class="band" style="padding-top:24px"><div class="wrap">{draft("Προτεινόμενα πακέτα για έγκριση από τον πελάτη. Χωρίς τιμές, όπως αποφασίστηκε.")}<h2 class="vh">Τα πακέτα μας</h2><div class="pk">{"".join(pk_card(p) for p in PACKAGES)}</div><p class="mute" style="margin-top:24px">Δείτε αναλυτικά τι προτείνουμε για <a href="vaftisi.html">βάφτιση</a>, <a href="paidiko-parti.html">παιδικό πάρτι</a>, <a href="gamos.html">γάμο</a>, <a href="etairikes-ekdiloseis.html">εταιρικές εκδηλώσεις</a> και <a href="gender-reveal.html">gender reveal</a>.</p></div></section>
 <section class="band alt"><div class="wrap two"><div><h2>Γιατί δεν βλέπετε τιμές</h2><p class="lead">Το κόστος ενός DJ ή ενός πακέτου εκδήλωσης εξαρτάται από πολλά. Δύο εκδηλώσεις δεν είναι ποτέ ίδιες. Η διάρκεια, ο χώρος, ο αριθμός των καλεσμένων και οι επιλογές σας αλλάζουν το τι χρειάζεται.</p><p>Αντί για μια γενική τιμή που δεν σας αντιπροσωπεύει, σας δίνουμε προσωπική προσφορά μετά από μια σύντομη κουβέντα, χωρίς καμία δέσμευση.</p><h3>Τι επηρεάζει το κόστος</h3><ul><li>Η διάρκεια της εκδήλωσης</li><li>Ο αριθμός των καλεσμένων και το μέγεθος του χώρου</li><li>Εσωτερικός ή εξωτερικός χώρος και η περιοχή</li><li>Οι επιπλέον υπηρεσίες: διακόσμηση, φωτισμός, ανιματέρ, photobooth</li></ul></div>
 <div><h2 style="font-size:28px">Προσθέστε σε κάθε πακέτο</h2><ul class="chips">{"".join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES)}</ul></div></div></section>
 {cta("Βρήκατε το πακέτο σας;","Πείτε μας ημερομηνία, χώρο και αριθμό καλεσμένων και θα σας στείλουμε προσφορά.")}'''
@@ -631,11 +672,11 @@ def build():
              ("party","parti-mov",800,1000,False,"Πάρτι με μοβ ατμοσφαιρικό φωτισμό και κόσμο που χορεύει","Φωτισμός πάρτι"),
              ("wedding","sintrivania",800,1000,False,"Σιντριβάνια ψυχρής φλόγας στην πίστα κάτω από λευκή τέντα","Σιντριβάνια ψυχρής φλόγας"),
              ("party","parti-vila",800,1000,False,"Πάρτι δίπλα σε πισίνα με χρωματιστό φωτισμό και μπαλόνια","Πάρτι σε βίλα με πισίνα"),
-             ("party","stage",0,0,False,"Σκηνή με νέον φωτισμό","Σκηνικό ήχου και φωτισμού")]
+             ("party","stage",378,508,False,"Λογότυπο ΗΧΟΔΙΑΚΟΣΜΗΣΗ events με ακουστικά σε σκηνή με μπλε προβολείς","Σκηνικό ήχου και φωτισμού")]
     gal = "".join(f'<figure{" class=wide" if wd else ""} data-cat="{c}"><img src="img/{"" if n == "stage" else "portfolio/"}{n}.jpg"{f" width={w} height={h}" if w else ""} alt="{esc(alt)}" loading="lazy"><figcaption>{t}</figcaption></figure>' for c, n, w, h, wd, alt, t in shots)
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Οι δουλειές μας</h1><p class="lead">Γάμοι, βαπτίσεις, πάρτι και εταιρικά events που ζωντανέψαμε με ήχο, φως και διακόσμηση. Περισσότερα καθημερινά στο <a href="{IG}">Instagram</a> και στο <a href="{TT}">TikTok</a>.</p></div><div class="ico">{ic("camera","")}</div></div></section>
 {PULSE}<section class="band" style="padding-top:24px"><div class="wrap">{draft("Χρειαζόμαστε 15 έως 30 φωτογραφίες από πραγματικές εκδηλώσεις του πελάτη (με άδεια των εικονιζόμενων). Τα πλαίσια είναι θέσεις φωτογραφιών.")}
-<div class="filters" role="group" aria-label="Φίλτρο"><button data-filter="all" aria-pressed="true">Όλα</button><button data-filter="wedding" aria-pressed="false">Γάμοι</button><button data-filter="party" aria-pressed="false">Πάρτι</button></div>
+<h2 class="vh">Φωτογραφίες από εκδηλώσεις μας</h2><div class="filters" role="group" aria-label="Φίλτρο κατηγορίας φωτογραφιών"><button data-filter="all" aria-pressed="true">Όλα</button><button data-filter="wedding" aria-pressed="false">Γάμοι</button><button data-filter="party" aria-pressed="false">Πάρτι</button></div>
 <div class="gal">{gal}</div></div></section>
 {cta("Η επόμενη αξέχαστη εκδήλωση μπορεί να είναι η δική σας")}'''
     page("portfolio.html","Δουλειές μας: Βαφτίσεις, Γάμοι & Πάρτι | Ηχοδιακόσμηση",
@@ -660,7 +701,7 @@ def build():
     ways = [(MSG,"msg","Messenger","Στείλτε μήνυμα"),(f"mailto:{EMAIL}","mail","Email",EMAIL),(IG,"ig","Instagram","@ixodiakosmisi_events"),(TT,"tt","TikTok","@ixodiakosmisi_events"),(FB,"fb","Facebook","ΗΧΟΔΙΑΚΟΣΜΗΣΗ events")]
     svcs = "".join(f'<label><input type="checkbox" name="services" value="{s["name"]}">{s["name"]}</label>' for s in SERVICES[:5]) + '<label><input type="checkbox" name="services" value="Άλλο">Άλλο</label>'
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Επικοινωνία και κρατήσεις</h1><p class="lead">Θα είμαστε πάντα κοντά σας. Καλέστε μας ή στείλτε μήνυμα όπου σας βολεύει. Για να κλείσετε ημερομηνία, συμπληρώστε την κράτηση online.</p></div><div class="ico">{ic("phone","")}</div></div></section>
-{PULSE}<section class="band" style="padding-top:24px"><div class="wrap"><div class="ways"><div class="way multi">{ic("phone","")}<span><b>Τηλέφωνο, Viber και WhatsApp</b><a class="num" href="tel:{PHONE}">{PHONE_FMT}</a></span><span class="opts"><a href="tel:{PHONE}">{ic("phone","")}Κλήση</a><a href="{VIBER}">{ic("viber","")}Viber</a><a href="{WA}">{ic("wa","")}WhatsApp</a></span></div>{"".join(f'<a class="way" href="{h}">{ic(i,"")}<span><b>{t}</b><small>{s}</small></span></a>' for h,i,t,s in ways)}</div></div></section>
+{PULSE}<section class="band" style="padding-top:24px"><div class="wrap"><h2 class="vh">Τρόποι επικοινωνίας</h2><div class="ways"><div class="way multi">{ic("phone","")}<span><b>Τηλέφωνο, Viber και WhatsApp</b><a class="num" href="tel:{PHONE}">{PHONE_FMT}</a></span><span class="opts"><a href="tel:{PHONE}">{ic("phone","")}Κλήση</a><a href="{VIBER}">{ic("viber","")}Viber</a><a href="{WA}">{ic("wa","")}WhatsApp</a></span></div>{"".join(f'<a class="way" href="{h}">{ic(i,"")}<span><b>{t}</b><small>{s}</small></span></a>' for h,i,t,s in ways)}</div></div></section>
 <section class="band alt cta"><div class="wrap"><div><h2>Κράτηση online</h2><p class="lead">Θέλετε να κλείσετε ημερομηνία; Συμπληρώστε τα στοιχεία της εκδήλωσής σας και θα σας καλέσουμε για επιβεβαίωση.</p><p class="mute">{AREA_LINE}</p></div>
 <div class="ctas" style="margin:0"><a class="btn btn-p" href="kratisi.html">{ic("clock","")}Κράτηση online</a></div></div></section>'''
     page("epikoinonia.html","Επικοινωνία & Προσφορά για Εκδήλωση | Ηχοδιακόσμηση",
@@ -674,7 +715,7 @@ def build():
     bpk = '<option value="">Δεν έχω αποφασίσει ακόμη</option>' + "".join(f'<option>{p[0]}</option>' for p in PACKAGES) + '<option>Προσαρμοσμένο, θα το συζητήσουμε</option>'
     bsteps = [("Συμπληρώνετε τη φόρμα","Μας δίνετε τα στοιχεία της εκδήλωσης: ημερομηνία, χώρο, ώρες και υπηρεσίες."),("Σας καλούμε","Ελέγχουμε τη διαθεσιμότητα της ημερομηνίας και συμφωνούμε μαζί τις λεπτομέρειες και το κόστος."),("Επιβεβαίωση κράτησης","Σας στέλνουμε γραπτή επιβεβαίωση. Η κράτηση γίνεται οριστική με την καταβολή της συμφωνημένης προκαταβολής.")]
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Κράτηση online</h1><p class="lead">Συμπληρώστε τα στοιχεία της εκδήλωσής σας και θα επικοινωνήσουμε μαζί σας για να επιβεβαιώσουμε τη διαθεσιμότητα και να κλείσουμε την ημερομηνία.</p></div></div></section>
-{PULSE}<section class="band" style="padding-top:24px"><div class="wrap"><ol class="steps s3">{"".join(f"<li><b>{b}</b><span>{t}</span></li>" for b,t in bsteps)}</ol></div></section>
+{PULSE}<section class="band" style="padding-top:24px"><div class="wrap"><h2 class="vh">Πώς γίνεται η κράτηση</h2><ol class="steps s3">{"".join(f"<li><b>{b}</b><span>{t}</span></li>" for b,t in bsteps)}</ol></div></section>
 <section class="band alt"><div class="wrap bk">
 <form class="f" id="booking-form" novalidate data-wa="{WA}" data-mail="{EMAIL}">
 <h2 class="full">Στοιχεία επικοινωνίας</h2>
@@ -727,6 +768,35 @@ def build():
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f'  <url><loc>{BASE}/{"" if p=="index.html" else p}</loc><lastmod>{date.today()}</lastmod></url>\n' for p in PAGES) + '</urlset>\n')
     with open(os.path.join(OUT,"robots.txt"),"w") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+    build_llms_txt()
+
+def build_llms_txt():
+    """llms.txt (llmstxt.org): a short Markdown map of the site for AI assistants and LLM-based search.
+    Generated from the same data as the pages, so it stays in step with them."""
+    u = lambda fn: BASE + "/" + ("" if fn == "index.html" else fn)
+    L = [f"# {NAME}", "",
+         f"> Επαγγελματίες DJ, ηχητική κάλυψη, φωτισμός, διακόσμηση, πυροτεχνήματα εδάφους, ανιματέρ και καραόκε για γάμους, βαπτίσεις, παιδικά πάρτι, γενέθλια, gender reveal και εταιρικές εκδηλώσεις, με έδρα την Αθήνα και 10 χρόνια εμπειρία.", "",
+         AREA_LINE, "",
+         f"- Τηλέφωνο, Viber, WhatsApp: {PHONE_INT}",
+         f"- Email: {EMAIL}",
+         f"- Instagram: {IG}", f"- TikTok: {TT}", f"- Facebook: {FB}",
+         "- Οι τιμές δίνονται με προσωπική προσφορά, ανάλογα με την ημερομηνία, τον χώρο, τις ώρες και τις υπηρεσίες. Δεν αναρτώνται τιμές στο site.",
+         "- Ο εξοπλισμός στήνεται και ελέγχεται τουλάχιστον 30 λεπτά πριν την έναρξη, με τακτοποιημένα καλώδια.", "",
+         "## Υπηρεσίες", "",
+         f"- [Όλες οι υπηρεσίες]({u('ypiresies.html')}): συνοπτική παρουσίαση όλων των υπηρεσιών"]
+    L += [f"- [{x['name']}]({u(x['slug'] + '.html')}): {html.unescape(re.sub('<[^>]+>', '', x['short']))}" for x in SERVICES]
+    L += [f"- [Gender reveal]({u('gender-reveal.html')}): {html.unescape(re.sub('<[^>]+>', '', GR['desc']))}", "", "## Εκδηλώσεις", ""]
+    L += [f"- [{e['name']}]({u(e['slug'] + '.html')}): {html.unescape(re.sub('<[^>]+>', '', e['desc']))}" for e in EVENT_PAGES]
+    L += ["", "## Πληροφορίες και κράτηση", "",
+          f"- [Πακέτα]({u('paketa.html')}): έτοιμοι συνδυασμοί υπηρεσιών ανά είδος εκδήλωσης, χωρίς τιμές",
+          f"- [Ασφάλεια εγκατάστασης]({u('asfaleia.html')}): πώς στήνεται με ασφάλεια ο ήχος και ο φωτισμός",
+          f"- [Εποχιακά]({u('epoxiaka.html')}): Χριστούγεννα, Πάσχα και καλοκαίρι",
+          f"- [Δουλειές μας]({u('portfolio.html')}): φωτογραφίες από εκδηλώσεις",
+          f"- [Κράτηση online]({u('kratisi.html')}): φόρμα για ημερομηνία, χώρο και υπηρεσίες",
+          f"- [Επικοινωνία]({u('epikoinonia.html')}): τηλέφωνο, Viber, WhatsApp, Messenger, email", "",
+          "## Optional", "",
+          f"- [Πολιτική απορρήτου]({u('politiki-aporritou.html')})", ""]
+    with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f: f.write("\n".join(L))
 
 # ---------------- event pages (SEO landing pages per event type) ----------------
 EVENT_PAGES = [
@@ -885,7 +955,8 @@ def build_coming_soon():
 <link rel="canonical" href="{BASE}/">{'<meta name="robots" content="noindex">' if NOINDEX_ALL else ""}
 <meta name="theme-color" content="#0a0c13">
 <meta property="og:type" content="website"><meta property="og:locale" content="el_GR"><meta property="og:site_name" content="{NAME}">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}/"><meta property="og:image" content="{BASE}/img/og.jpg">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}/"><meta property="og:image" content="{BASE}/img/og.jpg">{dims_og("og.jpg")}<meta property="og:image:alt" content="{esc(OG_ALT["og.jpg"])}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
@@ -937,8 +1008,8 @@ small{{display:block;margin-top:34px;font-size:13px;color:var(--mute);opacity:.7
 
 def build_404():
     body = f'''<section class="phero"><div class="wrap"><div><h1>Η σελίδα δεν βρέθηκε</h1><p class="lead">Ίσως άλλαξε διεύθυνση. Δείτε τις <a href="ypiresies.html">υπηρεσίες</a> μας, τα <a href="paketa.html">πακέτα</a> ή καλέστε μας στο <a href="tel:{PHONE}">{PHONE_FMT}</a>.</p></div><div class="ico">{ic("note","")}</div></div></section>
-<section class="band"><div class="wrap">{svc_cards(SERVICES[:4])}</div></section>'''
-    page("404.html", "Η σελίδα δεν βρέθηκε | Ηχοδιακόσμηση", "Η σελίδα που ζητήσατε δεν υπάρχει.", body, [], robots="noindex", sitemap=False)
+<section class="band"><div class="wrap"><h2>Δημοφιλείς υπηρεσίες</h2>{svc_cards(SERVICES[:4])}</div></section>'''
+    page("404.html", "Η σελίδα δεν βρέθηκε | Ηχοδιακόσμηση", "Η σελίδα που ζητήσατε δεν υπάρχει ή άλλαξε διεύθυνση. Δείτε τις υπηρεσίες μας για DJ, ήχο, φωτισμό και διακόσμηση εκδηλώσεων.", body, [], robots="noindex", sitemap=False)
 
 
 def pk_card(p):
