@@ -3,7 +3,7 @@
 {
   const sec = document.querySelector('.h3d');
   if (sec) {
-    const stage = sec.querySelector('.h3d-stage'), cv = sec.querySelector('.h3d-cv'), spec = sec.querySelector('.h3d-spec'), logo = sec.querySelector('.h3d-logo'),
+    const stage = sec.querySelector('.h3d-stage'), cv = sec.querySelector('.h3d-cv'), spec = sec.querySelector('.h3d-spec'), lock = sec.querySelector('.h3d-lock'), mark = sec.querySelector('.h3d-mark'),
       txt = sec.querySelector('.h3d-text'), hint = sec.querySelector('.h3d-hint');
     const hd = document.querySelector('header'); const navh = () => { if (hd) sec.style.setProperty('--navh', hd.offsetHeight + 'px'); }; navh(); addEventListener('resize', navh);
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,8 +11,8 @@
     if (window.THREE && !still) { try { renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true }); } catch (e) { renderer = null; } }
     if (!renderer) sec.classList.add('static');
     else {
-      // where the headphones sit inside logo-hero.webp (fractions of the image) and the model's width in units
-      const LOGO = { cx: 0.5, cy: 0.442, w: 0.507 }, MODEL_W = 3.55, FOV = 28, DIST = 10;
+      // where the headphones land inside .h3d-mark (fractions of that box) and the model's width in units
+      const LOGO = { cx: 0.5, cy: 0.5, w: 0.47 }, MODEL_W = 3.55, FOV = 28, DIST = 10;
       const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(FOV, 1, 0.1, 50); cam.position.z = DIST;
       // studio lighting painted on a canvas (no image files); gives the chrome its white / periwinkle / navy look
       const et = new THREE.CanvasTexture(makeEnvCanvas()); et.mapping = THREE.EquirectangularReflectionMapping; et.encoding = THREE.sRGBEncoding;
@@ -28,7 +28,7 @@
       let W = 0, H = 0, ppu = 1, fin = { x: 0, y: 0, s: 1 }, start = { x: 0, y: 0, s: 1 }, p = -1;
       const clamp = v => Math.max(0, Math.min(1, v)), ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, mix = (a, b, t) => a + (b - a) * t;
       const measure = () => {
-        const r = stage.getBoundingClientRect(), lr = logo.getBoundingClientRect();
+        const r = stage.getBoundingClientRect(), lr = mark.getBoundingClientRect();
         W = r.width; H = r.height; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W, H, false);
         cam.aspect = W / H; cam.updateProjectionMatrix();
         ppu = H / (2 * DIST * Math.tan(FOV * Math.PI / 360));
@@ -42,16 +42,14 @@
         const r = sec.getBoundingClientRect(), top = parseFloat(getComputedStyle(stage).top) || 0;
         const travel = r.height - stage.offsetHeight, np = clamp(clamp((top - r.top) / Math.max(1, travel)) / 0.9);
         if (np === p) return; p = np;
-        const cal0 = location.hash === '#cal';
         const turn = ease(clamp(p / 0.78)), move = ease(clamp((p - 0.3) / 0.5));
         g0.rotation.y = (1 - turn) * -1.78; g0.rotation.x = (1 - turn) * 0.2; g0.rotation.z = (1 - turn) * -0.06;
         rig.position.set(mix(start.x, fin.x, move), mix(start.y, fin.y, move), 0);
         rig.scale.setScalar(mix(start.s, fin.s, move));
         const out = ease(clamp(p / 0.6));
-        if (spec) spec.style.opacity = cal0 ? 0 : 0.9 * (1 - clamp((p - 0.4) / 0.35));
-        const fade = clamp((p - 0.8) / 0.1), cal = location.hash === '#cal';
-        cv.style.opacity = cal ? 0.6 : 1 - clamp((p - 0.84) / 0.1);
-        logo.style.opacity = cal ? 0.6 : fade; logo.style.filter = fade < 1 && !cal ? 'blur(' + ((1 - fade) * 7).toFixed(1) + 'px) brightness(' + (1 + (1 - fade) * 0.9).toFixed(2) + ')' : '';
+        if (spec) spec.style.opacity = 0.9 * (1 - clamp((p - 0.4) / 0.35));
+        // the headset stays; the waves draw themselves out of the cups and the lettering fades in around it
+        lock.style.opacity = clamp((p - 0.78) / 0.1); lock.style.setProperty('--w', ease(clamp((p - 0.76) / 0.18)).toFixed(3));
         const t = clamp((p - 0.86) / 0.12);
         txt.style.opacity = t; txt.style.transform = 'translateY(' + (1 - t) * 18 + 'px)';
         txt.style.pointerEvents = t > 0.6 ? 'auto' : 'none';
@@ -62,7 +60,7 @@
       const relayout = () => { measure(); p = -1; frame(); };
       addEventListener('scroll', req, { passive: true });
       new ResizeObserver(relayout).observe(stage);
-      if (logo.complete) relayout(); else logo.addEventListener('load', relayout);
+      relayout();
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
     }
   }
@@ -76,7 +74,8 @@ function buildHeadphones(THREE) {
 
   const M = {
     chromeLav: new THREE.MeshPhysicalMaterial({ name: 'chromeLavender', color: 0xe6deff, metalness: 0.45, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.05, side: DS }),
-    chromeBlue: new THREE.MeshPhysicalMaterial({ name: 'chromeBlue', color: 0xd4d6ff, metalness: 1, roughness: 0.12 }),
+    chromeBlue: new THREE.MeshPhysicalMaterial({ name: 'chromeBlue', color: 0xc6caff, metalness: 1, roughness: 0.07, envMapIntensity: 1.12 }),
+    collar: new THREE.MeshPhysicalMaterial({ name: 'collar', color: 0x8f98ee, metalness: 1, roughness: 0.1 }),
     chromeWhite: new THREE.MeshPhysicalMaterial({ name: 'chromeWhite', color: 0xf4f2ff, metalness: 1, roughness: 0.08 }),
     pad: new THREE.MeshPhysicalMaterial({ name: 'bandPad', color: 0x06042a, metalness: 0.3, roughness: 0.45, clearcoat: 0.4, clearcoatRoughness: 0.35, side: DS }),
     royal: new THREE.MeshPhysicalMaterial({ name: 'royalBlue', color: 0x1f3cf0, metalness: 0.55, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1, side: DS }),
@@ -183,7 +182,7 @@ function buildHeadphones(THREE) {
 
   // ---------- collars joining band and cups ----------
   for (const s of [-1, 1]) {                                 // sits centred on top of the drum, inside its width
-    const c = lathe([[0, -0.72], [0.89, -0.72], ...arc(0.89, -0.46, 0.26, -90, 0), [1.15, 0.46], ...arc(0.89, 0.46, 0.26, 0, 90), [0, 0.72]], M.chromeBlue, 'collar', 48);
+    const c = lathe([[0, -0.72], [0.89, -0.72], ...arc(0.89, -0.46, 0.26, -90, 0), [1.15, 0.46], ...arc(0.89, 0.46, 0.26, 0, 90), [0, 0.72]], M.collar, 'collar', 48);
     c.position.set(s * 8.3, 3.38, 0.15); c.scale.set(1, 1, 1.3);
     root.add(c);
   }
