@@ -17,7 +17,6 @@ export function buildHeadphones(THREE) {
     cyan: new THREE.MeshStandardMaterial({ name: 'cyanLine', color: 0x35d6ff, emissive: 0x25c4ff, emissiveIntensity: 1.8, roughness: 0.4, side: DS }),
     white: new THREE.MeshStandardMaterial({ name: 'whiteLine', color: 0xffffff, emissive: 0xdfe4ff, emissiveIntensity: 1.2, roughness: 0.3 }),
     magenta: new THREE.MeshStandardMaterial({ name: 'magentaLine', color: 0xc04cff, emissive: 0xa02cff, emissiveIntensity: 1.5, roughness: 0.4 }),
-    dome: new THREE.MeshPhysicalMaterial({ name: 'dome', color: 0x9fdcff, emissive: 0x2f7dff, emissiveIntensity: 0.7, metalness: 0.4, roughness: 0.12, clearcoat: 1 }),
   };
 
   // perforated cushion texture (light specks on dark, like the original)
@@ -46,8 +45,12 @@ export function buildHeadphones(THREE) {
   // ---------- ear cup: lathe axis y = cup axis, +y toward the head. s=0 is the drum's front rim ----------
   function cup(side) {
     const g = new THREE.Group(); g.name = side < 0 ? 'cup-left' : 'cup-right';
-    g.add(lathe(Array.from({ length: 17 }, (_, i) => { const t = (Math.PI / 2) * i / 16; return [2.0 * Math.sin(t), -4.6 - 1.6 * Math.cos(t)]; }), M.dome, 'cap'));
-    g.add(ring(2.06, 0.08, -4.6, M.magenta, 'cap-rim'));
+    // outer cap: short cylinder with a chamfered edge, same chrome as the rest
+    g.add(lathe([[0, -5.55], [1.55, -5.55]], M.chromeBlue, 'cap-face', 64));
+    g.add(lathe([[1.55, -5.55], [2.0, -5.15]], M.chromeBlue, 'cap-chamfer'));
+    g.add(lathe([[2.0, -5.15], [2.0, -4.6]], M.chromeBlue, 'cap-side'));
+    g.add(ring(1.56, 0.03, -5.55, M.cyan, 'cap-cyan'));
+    g.add(ring(2.03, 0.04, -4.62, M.magenta, 'cap-rim'));
     g.add(lathe([[1.9, -4.6], [2.75, -4.6], ...arc(2.75, -4.22, 0.38, -90, 0), [3.2, -3.05]], M.chromeBlue, 'back-ring'));
     g.add(lathe([[3.1, -3.06], [3.42, -3.06], [3.42, -2.78]], M.groove, 'groove', 64));
     g.add(lathe([[3.3, -2.8], [3.68, -2.8], ...arc(3.68, -2.48, 0.32, -90, 0), [4.0, -0.2], ...arc(3.8, -0.2, 0.2, 0, 90), [3.7, 0]], M.chromeBlue, 'drum'));
