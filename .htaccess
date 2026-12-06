@@ -11,3 +11,31 @@ ErrorDocument 404 /404.html
 
 # No directory listings
 Options -Indexes
+
+# Performance: compress text files
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/ld+json image/svg+xml application/xml
+</IfModule>
+
+# Performance: browser caching.
+# CSS/JS are linked with ?v=<hash>, so they change URL on every edit and can be cached for a year.
+# Images and fonts: 30 days (a replaced image with the same name shows up within that time; rename it to force it).
+# HTML: always re-checked, so new builds appear immediately.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(woff2)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(jpe?g|png|webp|avif|gif|svg|ico|glb)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    <FilesMatch "\.(html|xml|txt)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+<IfModule mod_mime.c>
+    AddType font/woff2 .woff2
+    AddType image/webp .webp
+</IfModule>
