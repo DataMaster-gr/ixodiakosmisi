@@ -417,6 +417,8 @@ svg.brand{fill:currentColor!important;stroke:none!important}
    buttons (.btn .btn-p), so they work with or without a button class set in Data Master. */
 dm-contact{display:block;min-height:320px}
 dm-contact .dmc-fields{column-gap:20px}
+@media(min-width:641px){dm-contact .dmc-field.dmc-half{flex:1 1 calc(50% - 10px)}}
+@media(max-width:640px){dm-contact .dmc-field.dmc-half{flex:1 1 100%}}
 dm-contact .dmc-field{margin:0 0 22px}
 dm-contact .dmc-field>label,dm-contact .dmc-legend{display:block;font-size:14px;color:var(--mute);margin:0 0 8px}
 dm-contact .dmc-optional{font-size:12px;opacity:.8}
