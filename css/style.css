@@ -412,3 +412,19 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 .portrait{margin:0}
 .portrait img{display:block;width:100%;height:auto;border:1px solid var(--line,rgba(255,255,255,.12))}
 @media(max-width:900px){.portrait{max-width:none}}
+/* kratisi2.html: Data Master form widget <dm-contact>. It renders in an open Shadow DOM with white fields, so it sits on an
+   ivory card; color-scheme:light stops the site's dark scheme from turning its native checkboxes and selects dark. Hooks the widget offers: --dm-primary, --dm-radius, --dm-font on the element, and ::part(container) for the outer box. */
+.dmk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:start}
+.dmk-intro{position:sticky;top:110px}
+.dmk-intro h2{font-size:clamp(24px,2.4vw,32px);margin:0 0 18px}
+.dmk-sec{list-style:none;counter-reset:d;padding:0;margin:0 0 26px}
+.dmk-sec li{counter-increment:d;display:flex;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.dmk-sec li:last-child{border-bottom:1px solid var(--line)}
+.dmk-sec li::before{content:counter(d);font:300 22px/1 "Noto Serif Display",serif;color:var(--gold);min-width:18px}
+.dmk-intro .mute{font-size:15px}
+.dmk-intro a{color:var(--ink)}
+.dmk-note{border-left:1px solid var(--gold);padding-left:14px}
+dm-contact{color-scheme:light;--dm-primary:#0a0c13;--dm-radius:2px;--dm-font:"Inter Tight",system-ui,sans-serif;color:#15171c;min-height:320px}
+dm-contact::part(container){max-width:none;margin:0;padding:clamp(20px,3vw,36px);background:#f3f2ee;border:1px solid rgba(201,179,138,.55);border-radius:2px}
+@media(max-width:900px){.dmk{grid-template-columns:1fr;gap:32px}.dmk-intro{position:static}}
+@media(max-width:640px){dm-contact::part(container){padding:18px 16px}.dmk{margin-inline:-4px}}

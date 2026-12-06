@@ -716,6 +716,23 @@ def build():
          "Κλείστε online την ημερομηνία της εκδήλωσής σας. Συμπληρώστε χώρο, ώρες, πακέτο και υπηρεσίες και θα σας καλέσουμε για επιβεβαίωση. Αθήνα και όλη η Αττική.",
          body, [BUSINESS, crumbs_ld(cr)], "kratisi")
 
+    # BOOKING, TEST VARIATION (kratisi2.html): same page, but the form is Kostas's Data Master widget (<dm-contact>), whose
+    # fields are edited in the Data Master form builder. Out of nav and sitemap, noindex, canonical to kratisi.html. kratisi.html is untouched.
+    # The site key only works on ixodiakosmisi.gr and www.ixodiakosmisi.gr, so on GitHub Pages the widget shows its "unavailable" state.
+    bsec = ["Στοιχεία επικοινωνίας","Στοιχεία εκδήλωσης","Πακέτο και υπηρεσίες","Μουσική και σημειώσεις"]
+    body2 = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Κράτηση online</h1><p class="lead">Συμπληρώστε τα στοιχεία της εκδήλωσής σας και θα επικοινωνήσουμε μαζί σας για να επιβεβαιώσουμε τη διαθεσιμότητα και να κλείσουμε την ημερομηνία.</p></div></div></section>
+{PULSE}<section class="band" style="padding-top:24px"><div class="wrap"><ol class="steps s3">{"".join(f"<li><b>{b}</b><span>{t}</span></li>" for b,t in bsteps)}</ol></div></section>
+<section class="band alt"><div class="wrap dmk">
+<div class="dmk-intro"><h2>Τι θα σας ζητήσουμε</h2><ol class="dmk-sec">{"".join(f"<li>{x}</li>" for x in bsec)}</ol>
+<p class="mute">Δείτε τι περιλαμβάνει κάθε πακέτο στη σελίδα <a href="paketa.html">Πακέτα</a>.</p>
+<p class="mute dmk-note">Η αποστολή της φόρμας είναι αίτημα κράτησης, όχι οριστική κράτηση. Το κόστος, η προκαταβολή και ο τρόπος πληρωμής συμφωνούνται μαζί σας και αναγράφονται στη γραπτή επιβεβαίωση που θα λάβετε.</p></div>
+<dm-contact site="pk_live_ihvvjxcnoi10ekmx5txphe5s" form="kratisi" phone="{PHONE_FMT}"></dm-contact>
+</div></section>'''
+    page("kratisi2.html","Δοκιμή: Κράτηση Online (Data Master) | Ηχοδιακόσμηση",
+         "Δοκιμαστική σελίδα κράτησης με τη φόρμα Data Master.",
+         body2, [BUSINESS, crumbs_ld(cr)], "kratisi", canon_fn="kratisi.html", robots="noindex", sitemap=False,
+         extra='<script src="https://booking.datamaster.gr/widget/v1/widget.js" defer></script>')
+
     # PRIVACY
     cr = [("Αρχική",HOME),("Πολιτική απορρήτου","politiki-aporritou.html")]
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Πολιτική απορρήτου</h1></div></div></section>
