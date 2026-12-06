@@ -299,7 +299,7 @@ def nav(cur):
     def a(h, t, k): return f'<a href="{h}"{" aria-current=page" if cur==k else ""}>{t}</a>'
     ev = "".join(a(e["slug"]+".html", e["nav"], e["slug"]) for e in EVENT_PAGES) + a("gender-reveal.html", "Gender reveal", "gender-reveal")
     return f'''<header class="top"><div class="wrap">
-<a class="brand" href="{HOME}" aria-label="{NAME} αρχική"><img src="img/logo-mark.webp" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="484" height="312"></a>
+<a class="brand" href="{HOME}" aria-label="{NAME} αρχική"><img src="img/logo-mark.webp" srcset="img/logo-mark-240.webp 240w, img/logo-mark-360.webp 360w, img/logo-mark.webp 484w" sizes="115px" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="484" height="312"></a>
 <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Μενού">{ic("menu","")}</button>
 <nav class="nav" id="nav" aria-label="Κύριο μενού">{a(HOME,"Αρχική","index")}
 <div class="dd"><button type="button" aria-haspopup="true">Υπηρεσίες ▾</button><div class="dd-menu"><a href="ypiresies.html"{" aria-current=page" if cur=="ypiresies" else ""}>Όλες οι υπηρεσίες</a>{sv}</div></div>
@@ -311,7 +311,7 @@ def nav(cur):
 def footer():
     sv = "".join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES[:6])
     return f'''<footer class="foot band"><div class="wrap">
-<div><div class="brand flogo"><img src="img/logo-mark.webp" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="484" height="312" loading="lazy"></div><p>{TAGLINE}</p>
+<div><div class="brand flogo"><img src="img/logo-mark.webp" srcset="img/logo-mark-240.webp 240w, img/logo-mark-360.webp 360w, img/logo-mark.webp 484w" sizes="202px" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="484" height="312" loading="lazy"></div><p>{TAGLINE}</p>
 <div class="soc"><a href="{IG}" rel="noopener" aria-label="Instagram" title="Instagram">{ic("ig","")}</a><a href="{TT}" rel="noopener" aria-label="TikTok" title="TikTok">{ic("tt","")}</a><a href="{FB}" rel="noopener" aria-label="Facebook" title="Facebook">{ic("fb","")}</a></div></div>
 <div><h4>Υπηρεσίες</h4><ul>{sv}<li><a href="ypiresies.html">Όλες οι υπηρεσίες</a></li></ul></div>
 <div><h4>Η εταιρεία</h4><ul><li><a href="kratisi.html">Κράτηση online</a></li><li><a href="paketa.html">Πακέτα</a></li><li><a href="portfolio.html">Δουλειές μας</a></li><li><a href="asfaleia.html">Ασφάλεια</a></li><li><a href="epoxiaka.html">Εποχιακά</a></li><li><a href="gender-reveal.html">Gender reveal</a></li></ul></div>
@@ -340,7 +340,18 @@ def ver(path):
     try: return path + "?v=" + hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), path), "rb").read()).hexdigest()[:8]
     except OSError: return path
 
-def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots=None, og="og.jpg", sitemap=True):
+# @font-face rules of css/style.css, for pages that don't load style.css (the "coming soon" page)
+FONT_FACES = "".join(l + "\n" for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "css/style.css"), encoding="utf-8").read().splitlines() if l.startswith("@font-face")).replace("url(../", "url(")
+
+# Fonts are self-hosted (fonts/, @font-face at the top of css/style.css). Preload the two Greek files every page shows above the fold,
+# so text renders in the final font straight away instead of swapping (which also shifted the cookie banner).
+FONT_PRELOAD = ('<link rel="preload" href="fonts/inter-tight-greek.woff2" as="font" type="font/woff2" crossorigin>'
+                '<link rel="preload" href="fonts/noto-serif-display-greek.woff2" as="font" type="font/woff2" crossorigin>\n')
+# Home page only: start downloading the first carousel image (the LCP element) together with the HTML.
+HERO_PRELOAD = ('<link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-banner-m-760.webp 760w, img/hero-banner-m.webp 900w" imagesizes="100vw" media="(max-width:900px)" fetchpriority="high">'
+                '<link rel="preload" as="image" type="image/webp" href="img/hero-banner.webp" media="(min-width:901px)" fetchpriority="high">\n')
+
+def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots=None, og="og.jpg", sitemap=True, head=""):
     cf = canon_fn or fn
     ld = list(ld)
     if BUSINESS not in ld: ld.insert(0, BUSINESS)
@@ -360,9 +371,7 @@ def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/img/{og}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{ver("css/style.css")}">
+{head}{FONT_PRELOAD}<link rel="stylesheet" href="{ver("css/style.css")}">
 {lds}
 </head>
 <body>
@@ -437,10 +446,10 @@ def build():
            ("Φίλους, όχι απλώς πελάτες","Κάθε event το αντιμετωπίζουμε σαν να ήταν δικό μας, με πάθος, δημιουργικότητα και επαγγελματισμό.","star")]
     body = f'''<section class="hero" aria-roledescription="carousel" aria-label="Στιγμές από τις εκδηλώσεις μας">
 <div class="slides" id="slides">
-<figure class="slide on" aria-roledescription="slide" aria-label="1 από 4"><picture class="main"><source media="(max-width:900px)" srcset="img/hero-banner-m.jpg"><img src="img/hero-banner.jpg" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events: DJ, φωτισμός, διακόσμηση και κόσμος που χορεύει" fetchpriority="high"></picture></figure>
-<figure class="slide" aria-roledescription="slide" aria-label="2 από 4"><picture><source media="(max-width:900px)" srcset="img/hero-dj-m.jpg"><img src="img/hero-dj.jpg" alt="DJ κονσόλα Pioneer με φωτισμένα pads σε εκδήλωση" style="object-position:center 60%" loading="lazy"></picture></figure>
-<figure class="slide" aria-roledescription="slide" aria-label="3 από 4"><picture><source media="(max-width:900px)" srcset="img/hero-garden-m.jpg"><img src="img/hero-garden.jpg" alt="Θεματική διακόσμηση παιδικού πάρτι σε κήπο με γιρλάντες και πολύχρωμα στοιχεία" style="object-position:center 55%" loading="lazy"></picture></figure>
-<figure class="slide" aria-roledescription="slide" aria-label="4 από 4"><picture><source media="(max-width:900px)" srcset="img/hero-sweets-m.jpg"><img src="img/hero-sweets.jpg" alt="Τραπέζι με γλυκά και τούρτα, στολισμένο με πολύχρωμες γιρλάντες και χάρτινες μπάλες" style="object-position:center 45%" loading="lazy"></picture></figure>
+<figure class="slide on" aria-roledescription="slide" aria-label="1 από 4"><picture class="main"><source media="(max-width:900px)" type="image/webp" srcset="img/hero-banner-m-760.webp 760w, img/hero-banner-m.webp 900w" sizes="100vw"><source media="(max-width:900px)" srcset="img/hero-banner-m.jpg"><source type="image/webp" srcset="img/hero-banner.webp"><img src="img/hero-banner.jpg" width="1400" height="933" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events: DJ, φωτισμός, διακόσμηση και κόσμος που χορεύει" fetchpriority="high"></picture></figure>
+<figure class="slide" aria-roledescription="slide" aria-label="2 από 4"><picture><source media="(max-width:900px)" type="image/webp" data-srcset="img/hero-dj-m.webp"><source media="(max-width:900px)" data-srcset="img/hero-dj-m.jpg"><source type="image/webp" data-srcset="img/hero-dj.webp"><img data-src="img/hero-dj.jpg" alt="DJ κονσόλα Pioneer με φωτισμένα pads σε εκδήλωση" style="object-position:center 60%" loading="lazy"></picture></figure>
+<figure class="slide" aria-roledescription="slide" aria-label="3 από 4"><picture><source media="(max-width:900px)" data-srcset="img/hero-garden-m.jpg"><img data-src="img/hero-garden.jpg" alt="Θεματική διακόσμηση παιδικού πάρτι σε κήπο με γιρλάντες και πολύχρωμα στοιχεία" style="object-position:center 55%" loading="lazy"></picture></figure>
+<figure class="slide" aria-roledescription="slide" aria-label="4 από 4"><picture><source media="(max-width:900px)" data-srcset="img/hero-sweets-m.jpg"><img data-src="img/hero-sweets.jpg" alt="Τραπέζι με γλυκά και τούρτα, στολισμένο με πολύχρωμες γιρλάντες και χάρτινες μπάλες" style="object-position:center 45%" loading="lazy"></picture></figure>
 </div><div class="shade"></div>
 <div class="car"><button type="button" data-car="prev" aria-label="Προηγούμενο">←</button><button type="button" class="dot" data-go="0" aria-current="true" aria-label="Εικόνα 1"></button><button type="button" class="dot" data-go="1" aria-label="Εικόνα 2"></button><button type="button" class="dot" data-go="2" aria-label="Εικόνα 3"></button><button type="button" class="dot" data-go="3" aria-label="Εικόνα 4"></button><button type="button" data-car="next" aria-label="Επόμενο">→</button></div>
 <div class="in"><h1>DJ, ήχος, φως και διακόσμηση εκδηλώσεων στην Αθήνα</h1>
@@ -484,7 +493,7 @@ def build():
 {cta()}'''
     page(HOME, "DJ, Ήχος & Διακόσμηση Εκδηλώσεων στην Αθήνα | Ηχοδιακόσμηση",
          "DJ, ηχητικά, φωτορυθμικά και διακόσμηση για βαφτίσεις, γάμους, παιδικά και εταιρικά πάρτι σε Αθήνα και Αττική. 10 χρόνια εμπειρία. Ζητήστε προσφορά.",
-         body, [BUSINESS, faq_ld(HOME_FAQ)], "index", robots="noindex" if COMING_SOON else None, sitemap=not COMING_SOON)
+         body, [BUSINESS, faq_ld(HOME_FAQ)], "index", robots="noindex" if COMING_SOON else None, sitemap=not COMING_SOON, head=HERO_PRELOAD)
 
     # HOME, TEST VARIATION: scroll-driven logo intro built on the hero banner (img/hero-banner.jpg). index.html is untouched.
     # img/hero-motion/ holds the banner without its logo (plate.jpg) and the logo parts cut from the same picture, in the same frame.
@@ -887,9 +896,8 @@ def build_coming_soon():
 <meta property="og:type" content="website"><meta property="og:locale" content="el_GR"><meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}/"><meta property="og:image" content="{BASE}/img/og.jpg">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Noto+Serif+Display:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <style>
+{FONT_FACES}
 :root{{color-scheme:dark;--bg:#0a0c13;--line2:rgba(222,230,255,.22);--ink:#f3f2ee;--mute:#a4a9bb;--gold:#93b8ff}}
 *{{box-sizing:border-box;margin:0}}
 html,body{{height:100%}}

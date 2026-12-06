@@ -65,9 +65,13 @@
   // hero carousel
   const sl = document.querySelectorAll('#slides .slide');
   if (sl.length) {
+    // slides 2+ carry data-src/data-srcset so they don't compete with the first image; load them after the page has loaded
+    let woke = false;
+    const wake = () => { if (woke) return; woke = true; document.querySelectorAll('#slides [data-srcset]').forEach(e => { e.srcset = e.dataset.srcset; e.removeAttribute('data-srcset'); }); document.querySelectorAll('#slides img[data-src]').forEach(e => { e.src = e.dataset.src; e.removeAttribute('data-src'); }); };
+    if (document.readyState === 'complete') setTimeout(wake, 300); else addEventListener('load', () => setTimeout(wake, 300), { once: true });
     let i = 0, t = null;
     const dots = document.querySelectorAll('.car .dot');
-    const go = n => { i = (n + sl.length) % sl.length; sl.forEach((s, k) => s.classList.toggle('on', k === i)); dots.forEach((d, k) => d.setAttribute('aria-current', k === i)); };
+    const go = n => { wake(); i = (n + sl.length) % sl.length; sl.forEach((s, k) => s.classList.toggle('on', k === i)); dots.forEach((d, k) => d.setAttribute('aria-current', k === i)); };
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const play = () => { if (!still) { clearInterval(t); t = setInterval(() => go(i + 1), 6000); } };
     dots.forEach(d => d.addEventListener('click', () => { go(+d.dataset.go); play(); }));
