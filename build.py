@@ -520,6 +520,22 @@ def build():
     page("index-logo.html", "Δοκιμή: κίνηση λογότυπου | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με κίνηση του λογότυπου.",
          lgm + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/logomotion.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
 
+    # HOME, TEST VARIATION: minimal logo intro on the client's plain logo picture (index-logo2.html), plays on its own on load.
+    # img/hero-motion2/: final.jpg = the client's picture (1106x710), plate.jpg = the same background without the logo (rebuilt),
+    # the other files = logo parts cut from the picture, in the same frame. Rollback = delete this block, js/logomotion2.js,
+    # img/hero-motion2/ and the "Minimal logo intro" block in css/style.css.
+    LY2 = (("hp", 30.922, 21.549, 36.076, 399, 229), ("wi", 40.687, 35.493, 15.552, 172, 84), ("ev", 43.309, 47.887, 11.302, 125, 36), ("wl", 1.085, 26.62, 30.108, 333, 191), ("wr", 66.727, 25.634, 31.646, 350, 199), ("sp", 4.882, 20.563, 93.219, 1031, 257), ("tx", 13.11, 60.845, 73.779, 816, 71))
+    layers2 = "".join(f'<img class="lgm-l lg2-{k}" src="img/hero-motion2/{k}.webp" width="{w}" height="{h}" alt="" style="left:{x}%;top:{y}%;width:{wd}%">' for k, x, y, wd, w, h in LY2)
+    lg2 = f'''<section class="lgm lg2"><div class="lgm-stage"><div class="lgm-frame">
+<img class="lgm-plate" src="img/hero-motion2/plate.jpg" width="1106" height="710" alt="">
+<img class="lgm-final" src="img/hero-motion2/final.jpg" width="1106" height="710" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" fetchpriority="high">
+<div class="lgm-glow"></div>{layers2}</div>
+<div class="lgm-scrim"></div>
+<div class="lgm-copy"><h1>{h1}</h1><p class="lead">{lead}</p>
+<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div></div></section>'''
+    page("index-logo2.html", "Δοκιμή: λιτό λογότυπο | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με λιτή κίνηση του λογότυπου.",
+         lg2 + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/logomotion2.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
+
     # HOME, TEST VARIATION 2: the headphones assemble from their parts while the view zooms out (index-parts.html). index.html is untouched.
     # img/parts/ = the logo headphones at 4x resolution (hp4-source.webp, super-resolved from the original artwork), cut by make-parts.py into
     # band / shell / ear cushion per side, with the hidden open face of each shell painted in. drv.svg = drawn speaker driver (left cup; mirrored for the right).
