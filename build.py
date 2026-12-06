@@ -719,12 +719,12 @@ def build():
     # BOOKING, TEST VARIATION (kratisi2.html): same page, but the form is Kostas's Data Master widget (<dm-contact>), whose
     # fields are edited in the Data Master form builder. Out of nav and sitemap, noindex, canonical to kratisi.html. kratisi.html is untouched.
     # The site key only works on ixodiakosmisi.gr and www.ixodiakosmisi.gr, so on GitHub Pages the widget shows its "unavailable" state.
-    # The site's appearance in Data Master is "Σχεδιασμός του ιστότοπου": the widget renders its fields in the page (no Shadow DOM)
-    # with dmc-* classes and the button class "btn btn-p"; css/style.css styles them like the site's own forms.
+    # appearance="native" ("Σχεδιασμός του ιστότοπου"): the widget renders its fields in the page (no Shadow DOM) with dmc-* classes,
+    # and css/style.css styles them like the site's own forms. Set on the tag because the Data Master site setting does not save yet.
     body2 = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Κράτηση online</h1><p class="lead">Συμπληρώστε τα στοιχεία της εκδήλωσής σας και θα επικοινωνήσουμε μαζί σας για να επιβεβαιώσουμε τη διαθεσιμότητα και να κλείσουμε την ημερομηνία.</p></div></div></section>
 {PULSE}<section class="band" style="padding-top:24px"><div class="wrap"><ol class="steps s3">{"".join(f"<li><b>{b}</b><span>{t}</span></li>" for b,t in bsteps)}</ol></div></section>
 <section class="band alt"><div class="wrap bk">
-<dm-contact site="pk_live_ihvvjxcnoi10ekmx5txphe5s" form="kratisi" phone="{PHONE_FMT}"></dm-contact>
+<dm-contact site="pk_live_ihvvjxcnoi10ekmx5txphe5s" form="kratisi" appearance="native" phone="{PHONE_FMT}"></dm-contact>
 </div></section>'''
     page("kratisi2.html","Δοκιμή: Κράτηση Online (Data Master) | Ηχοδιακόσμηση",
          "Δοκιμαστική σελίδα κράτησης με τη φόρμα Data Master.",

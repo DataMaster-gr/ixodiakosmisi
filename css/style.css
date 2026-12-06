@@ -412,9 +412,9 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 .portrait{margin:0}
 .portrait img{display:block;width:100%;height:auto;border:1px solid var(--line,rgba(255,255,255,.12))}
 @media(max-width:900px){.portrait{max-width:none}}
-/* kratisi2.html: Data Master form widget <dm-contact>. The site's appearance in Data Master is "Σχεδιασμός του ιστότοπου" (native):
-   the widget renders its fields in the page, without Shadow DOM, with dmc-* classes and the site's button class "btn btn-p".
-   These rules give them the look of the site's own forms (.f). */
+/* kratisi2.html: Data Master form widget <dm-contact appearance="native"> ("Σχεδιασμός του ιστότοπου"): the widget renders its
+   fields in the page, without Shadow DOM, with dmc-* classes. These rules give them the look of the site's own forms (.f) and
+   buttons (.btn .btn-p), so they work with or without a button class set in Data Master. */
 dm-contact{display:block;min-height:320px}
 dm-contact .dmc-fields{column-gap:20px}
 dm-contact .dmc-field{margin:0 0 22px}
@@ -439,6 +439,9 @@ dm-contact .dmc-check input{width:18px;height:18px;accent-color:#c9b38a;flex:non
 dm-contact .dmc-field>.dmc-check{align-items:flex-start;font-size:14px}
 dm-contact .dmc-field>.dmc-check input{margin-top:2px}
 dm-contact .dmc-check a,dm-contact .dmc-notice a{color:var(--ink)}
+dm-contact .dmc-button,dm-contact .dmc-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:500 15px "Inter Tight",sans-serif;letter-spacing:.02em;padding:15px 26px;border:1px solid transparent;border-radius:2px;cursor:pointer;white-space:nowrap;background:var(--ink);color:#0c0c0d;transition:background .2s,color .2s}
+dm-contact .dmc-button:hover,dm-contact .dmc-link:hover{background:#cfe0ff;color:#0a0c13}
+dm-contact .dmc-button[disabled]{opacity:.6;cursor:default}
 dm-contact .dmc-button.dmc-wide{margin-top:6px}
 dm-contact .dmc-done h2{font-size:clamp(22px,2.2vw,28px);margin:0 0 12px}
 dm-contact .dmc-status{color:var(--mute)}
