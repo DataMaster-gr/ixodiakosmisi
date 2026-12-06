@@ -55,6 +55,7 @@ p{margin:0 0 1em}
 
 /* hero carousel */
 .hero{position:relative;min-height:clamp(520px,66svh,640px);display:grid;align-items:center;overflow:hidden;isolation:isolate;background:linear-gradient(90deg,var(--bg) 0%,#0e0d2a 40%,#0d0520 100%)}
+.hero{touch-action:pan-y pinch-zoom}
 .slides{position:absolute;inset:0;z-index:-2}
 .slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s ease}
 .slide.on{opacity:1}

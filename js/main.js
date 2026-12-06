@@ -74,6 +74,12 @@
     document.querySelectorAll('[data-car]').forEach(b => b.addEventListener('click', () => { go(i + (b.dataset.car === 'next' ? 1 : -1)); play(); }));
     const h = document.querySelector('.hero');
     h.addEventListener('mouseenter', () => clearInterval(t)); h.addEventListener('mouseleave', play);
+    // touch swipe: left = next, right = previous; vertical drags keep scrolling the page
+    let x0 = 0, y0 = 0, axis = '';
+    h.addEventListener('touchstart', e => { if (e.touches.length !== 1) { axis = 'n'; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; axis = ''; clearInterval(t); }, { passive: true });
+    h.addEventListener('touchmove', e => { if (axis) return; const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0; if (Math.abs(dx) > 10 || Math.abs(dy) > 10) axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; }, { passive: true });
+    h.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (axis === 'x' && Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); play(); }, { passive: true });
+    h.addEventListener('touchcancel', play, { passive: true });
     play();
   }
   // spectrum divider (variation B): coloured bar clusters + flowing waves. Palette is easy to change below.
