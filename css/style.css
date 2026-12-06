@@ -420,7 +420,7 @@ dm-contact .dmc-fields{column-gap:20px}
 @media(min-width:641px){dm-contact .dmc-field.dmc-half{flex:1 1 calc(50% - 10px)}}
 @media(max-width:640px){dm-contact .dmc-field.dmc-half{flex:1 1 100%}}
 dm-contact .dmc-field{margin:0 0 22px}
-dm-contact .dmc-field>label,dm-contact .dmc-legend{display:block;font-size:14px;color:var(--mute);margin:0 0 8px}
+dm-contact .dmc-field>label:not(.dmc-check),dm-contact .dmc-legend{display:block;font-size:14px;color:var(--mute);margin:0 0 8px}
 dm-contact .dmc-optional{font-size:12px;opacity:.8}
 dm-contact .dmc-input:not([type=checkbox]){font:16px "Inter Tight",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line2);border-radius:0;padding:10px 0;width:100%}
 dm-contact select.dmc-input option{background:#161617}
