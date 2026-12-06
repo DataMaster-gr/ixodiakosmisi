@@ -11,7 +11,7 @@ COMING_SOON = True
 HOME = "index2.html" if COMING_SOON else "index.html"
 NAME = "ΗΧΟΔΙΑΚΟΣΜΗΣΗ events"
 PHONE = "6945303729"; PHONE_FMT = "6945 303 729"; PHONE_INT = "+306945303729"
-EMAIL = "ixodiakosmisi@yahoo.com"
+EMAIL = "events@ixodiakosmisi.gr"
 IG = "https://www.instagram.com/ixodiakosmisi_events"
 TT = "https://www.tiktok.com/@ixodiakosmisi_events"
 FB = "https://www.facebook.com/profile.php?id=61579564143759"

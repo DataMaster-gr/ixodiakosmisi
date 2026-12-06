@@ -31,7 +31,7 @@
       if (!endpoint) { done('Προεπισκόπηση: η φόρμα θα συνδεθεί με το email της επιχείρησης στην τελική έκδοση. Μέχρι τότε καλέστε στο 6945 303 729.'); return; }
       fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(r => { if (!r.ok) throw 0; form.reset(); done('Ευχαριστούμε! Λάβαμε το μήνυμά σας και θα σας καλέσουμε σύντομα.'); })
-        .catch(() => done('Κάτι δεν πήγε καλά. Καλέστε μας στο 6945 303 729 ή στείλτε email στο ixodiakosmisi@yahoo.com.'));
+        .catch(() => done('Κάτι δεν πήγε καλά. Καλέστε μας στο 6945 303 729 ή στείλτε email στο events@ixodiakosmisi.gr.'));
     });
   }
   // online booking form (kratisi.html): one «Αποστολή» button. Delivery to the business is the server's job:
