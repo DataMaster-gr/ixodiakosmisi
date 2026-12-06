@@ -324,6 +324,7 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 /* Scroll-driven logo intro on the hero banner (test page index-logo.html). Rollback: delete this block, js/logomotion.js, img/hero-motion/ and the TEST block in build.py */
 .lgm{position:relative;background:#07061a}
 .lgm.js{height:320svh}
+.lgm.js.auto{height:auto}.lgm.js.auto .lgm-hint{display:none}
 .lgm-stage{position:relative;overflow:hidden;isolation:isolate}
 .lgm.js .lgm-stage{position:sticky;top:var(--navh,80px);height:calc(100svh - var(--navh,80px))}
 .lgm-frame{position:relative;aspect-ratio:1400/933;width:100%;max-width:1400px;margin:0 auto}
@@ -350,7 +351,7 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 .hero.low{border-top:1px solid var(--line)}
 .hero.low h2{max-width:13ch;font-size:clamp(40px,4.2vw,60px)}
 @media(max-width:900px){.hero.low h2{font-size:clamp(30px,8vw,40px)}}
-@media(max-width:700px){.lgm.js{height:280svh}.lgm.js .lgm-copy{padding-bottom:84px}.lgm.js .lgm-hint{bottom:84px}.lgm-copy .lead{font-size:15px;margin-bottom:16px}.lgm-copy h1{font-size:clamp(24px,6.6vw,32px)}.lgm-copy .ctas{flex-direction:row;flex-wrap:nowrap;gap:8px}.lgm-copy .ctas .btn{width:auto;flex:1 1 0;padding-inline:10px;white-space:nowrap}.lgm-sparks i{width:7px;height:7px;margin:-3.5px}}
+@media(max-width:700px){.lgm.js{height:280svh}.lgm.js.auto{height:auto}.lgm.js .lgm-copy{padding-bottom:84px}.lgm.js .lgm-hint{bottom:84px}.lgm-copy .lead{font-size:15px;margin-bottom:16px}.lgm-copy h1{font-size:clamp(24px,6.6vw,32px)}.lgm-copy .ctas{flex-direction:row;flex-wrap:nowrap;gap:8px}.lgm-copy .ctas .btn{width:auto;flex:1 1 0;padding-inline:10px;white-space:nowrap}.lgm-sparks i{width:7px;height:7px;margin:-3.5px}}
 @media(max-height:560px){.lgm-copy .lead{display:none}}
 
 /* Online booking page (kratisi.html) */

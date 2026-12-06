@@ -495,7 +495,7 @@ def build():
          "DJ, ηχητικά, φωτορυθμικά και διακόσμηση για βαφτίσεις, γάμους, παιδικά και εταιρικά πάρτι σε Αθήνα και Αττική. 10 χρόνια εμπειρία. Ζητήστε προσφορά.",
          body, [BUSINESS, faq_ld(HOME_FAQ)], "index", robots="noindex" if COMING_SOON else None, sitemap=not COMING_SOON, head=HERO_PRELOAD)
 
-    # HOME, TEST VARIATION: scroll-driven logo intro built on the hero banner (img/hero-banner.jpg). index.html is untouched.
+    # HOME, TEST VARIATION: logo intro (autoplays on load; ?scroll = scroll-driven) built on the hero banner (img/hero-banner.jpg). index.html is untouched.
     # img/hero-motion/ holds the banner without its logo (plate.jpg) and the logo parts cut from the same picture, in the same frame.
     # Rollback = delete this block, js/logomotion.js, img/hero-motion/ and the "Scroll-driven logo intro" block in css/style.css.
     a = body.index('<section class="hero"'); b = body.index('</section>', a) + len('</section>')
@@ -517,7 +517,7 @@ def build():
 <div class="lgm-copy"><h1>{h1}</h1><p class="lead">{lead}</p>
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div>
 <div class="lgm-hint" aria-hidden="true"><span>Scroll</span><i></i></div></div></section>'''
-    page("index-logo.html", "Δοκιμή: κίνηση λογότυπου | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με κίνηση του λογότυπου στο scroll.",
+    page("index-logo.html", "Δοκιμή: κίνηση λογότυπου | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με κίνηση του λογότυπου.",
          lgm + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/logomotion.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
 
     # HOME, TEST VARIATION 2: the headphones assemble from their parts while the view zooms out (index-parts.html). index.html is untouched.

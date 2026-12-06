@@ -1,4 +1,5 @@
-// Scroll-driven logo intro on the hero banner (test page). The banner is shown first without its logo (plate.jpg);
+// Logo intro on the hero banner (test page). It plays on its own once the pictures are ready (about 6 s);
+// add ?scroll to the address to get the older scroll-driven version, where the scroll position drives it. The banner is shown first without its logo (plate.jpg);
 // the logo parts, cut from the same picture, play on top of it: the headphones drop in from above, the centre wave pulses,
 // the side waves and sparks flicker on, the name arrives, and everything settles into the real banner image.
 {
@@ -8,7 +9,8 @@
     const hp = L('hp'), wc = L('wc'), wl = L('wl'), wr = L('wr'), name = L('tx'), fin = L('final'), glow = L('glow'), scrim = L('scrim'), txt = L('copy'), hint = L('hint');
     const sparks = [...sec.querySelectorAll('.lgm-sparks i')];
     const hd = document.querySelector('header'); const navh = () => { if (hd) sec.style.setProperty('--navh', hd.offsetHeight + 'px'); }; navh(); addEventListener('resize', navh);
-    sec.classList.add('js');
+    const auto = !/[?&]scroll\b/.test(location.search);
+    sec.classList.add('js'); if (auto) sec.classList.add('auto');
     // the picture covers the stage, but never grows so much that the name is cut off at the sides; on a tall phone it sits at the top
     let lift = 0;
     const fit = () => {
@@ -52,9 +54,17 @@
       const c = seg(p, 0.9, 0.99); txt.style.opacity = c; scrim.style.opacity = c; txt.style.transform = 'translateY(' + ((1 - c) * 18).toFixed(1) + 'px)'; txt.style.pointerEvents = c > 0.6 ? 'auto' : 'none'; frame.style.transform = 'translateY(' + (-lift * inOut(seg(p, 0.86, 0.97))).toFixed(1) + 'px)';
       hint.style.opacity = 1 - seg(p, 0, 0.06);
     };
-    const read = () => { const r = sec.getBoundingClientRect(), top = parseFloat(getComputedStyle(stage).top) || 0; p = clamp(clamp((top - r.top) / Math.max(1, r.height - stage.offsetHeight)) / 0.9); };
-    const loop = now => { read(); draw(now); if (vis) raf = requestAnimationFrame(loop); };
+    // autoplay: the clock drives p from 0 to 1 once the plate and the logo parts are loaded (or after 2.5 s at the latest);
+    // the clock only runs while the banner is on screen, so it is not used up off screen or in a background tab
+    const DUR = 6000; let t0 = -1, last = 0, started = !auto;
+    const read = auto ? now => { if (!started) return; if (t0 < 0) t0 = now; else if (now - last > 200) t0 += now - last - 16; last = now; p = clamp((now - t0) / DUR); }
+      : () => { const r = sec.getBoundingClientRect(), top = parseFloat(getComputedStyle(stage).top) || 0; p = clamp(clamp((top - r.top) / Math.max(1, r.height - stage.offsetHeight)) / 0.9); };
+    const loop = now => { read(now); draw(now); if (vis) raf = requestAnimationFrame(loop); };
     new IntersectionObserver(es => { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(loop); }).observe(sec);
-    read(); draw(0);
+    read(performance.now()); draw(0);
+    if (auto) {
+      const imgs = [...sec.querySelectorAll('.lgm-plate,.lgm-l')].map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve());
+      Promise.race([Promise.all(imgs), new Promise(r => setTimeout(r, 2500))]).then(() => { started = true; });
+    }
   }
 }
