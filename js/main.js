@@ -155,8 +155,8 @@
     new ResizeObserver(() => { size(); draw(performance.now() / 1000, .5); }).observe(cv);
     if (!still) new IntersectionObserver(es => { vis = es[0].isIntersecting; cancelAnimationFrame(raf); last = 0; if (vis) raf = requestAnimationFrame(loop); }).observe(cv);
   });
-  // heartbeat divider (variation D): an electric heart-pulse signal. A fixed cardiogram runs across the whole width, barely
-  // visible; a short bright neon section of it shoots from left to right, then the line goes dark for a moment and it repeats.
+  // heartbeat divider (variation D): an electric heart-pulse signal. A fixed (invisible) cardiogram runs across the whole
+  // width; only a short bright neon section of it shows. It shoots from left to right, then the line goes dark for a moment and it repeats.
   const BEAT = [[0, 0], [.03, -.1], [.06, 1], [.1, -.66], [.145, .3], [.17, .04], [.2, .24], [.235, -.05], [.26, 0], [1, 0]];
   document.querySelectorAll('.ecg canvas').forEach(cv => {
     const ctx = cv.getContext('2d'), buf = document.createElement('canvas'), b = buf.getContext('2d');
@@ -174,7 +174,6 @@
     const draw = t => {
       ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
       if (still) { neon(ctx); return; }
-      line(ctx, 1.5, 'rgba(90,165,255,.12)');   // the faint trace that stays behind
       // one pass: the head crosses the width at a steady speed (the section is about 1/3 s long), then a dark pause
       const speed = win / .36, cross = (W + win) / speed, P = cross + 1.15, ph = ((t % P) + P) % P, head = ph * speed;
       if (head - win > W) return;
