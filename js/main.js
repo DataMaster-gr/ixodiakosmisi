@@ -166,11 +166,13 @@
     const size = () => {
       const r = cv.getBoundingClientRect(); d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
       cv.width = W * d; cv.height = H * d;
-      const sp = W < 600 ? 190 : 340, mid = H / 2, A = H * .42, n = Math.ceil(W / sp) + 1, x0 = (W % sp) / 2 - sp * .3; pts = [[0, mid]];
-      for (let i = -1; i < n; i++) { const k = [1, .9, .96, .86][(i + 4) % 4]; BEAT.forEach(([u, v]) => { const x = x0 + (i + u) * sp; if (x > 0 && x < W) pts.push([x, mid - v * A * k]); }); }
+      // only whole heartbeats, centred, with a flat lead-in and lead-out (no beat cut in half at either edge)
+      const sp = W < 600 ? 190 : 340, mid = H / 2, A = H * .42, cw = .26 * sp, n = Math.max(1, Math.floor((W - cw - sp * .3) / sp) + 1), x0 = (W - (n - 1) * sp - cw) / 2;
+      pts = [[0, mid]];
+      for (let i = 0; i < n; i++) { const k = [1, .9, .96, .86][i % 4]; BEAT.forEach(([u, v]) => { if (u <= .26) pts.push([x0 + i * sp + u * sp, mid - v * A * k]); }); }
       pts.push([W, mid]);
       acc = [0]; for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-      total = acc[acc.length - 1]; L = total / (W / sp) * 1.05;   // the lit section: about one heartbeat of path
+      total = acc[acc.length - 1]; L = (acc[acc.length - 1] - W) / n + sp * 1.05;   // the lit section: about one heartbeat of path
     };
     const at = s => { let i = 1; while (i < acc.length - 1 && acc[i] < s) i++; const f = (s - acc[i - 1]) / ((acc[i] - acc[i - 1]) || 1); return [i, pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f]; };
     const sub = (s0, s1) => { const [i0, ax, ay] = at(s0), [i1, bx, by] = at(s1), o = [[ax, ay]]; for (let i = i0; i < i1; i++) o.push(pts[i]); o.push([bx, by]); return o; };
@@ -181,17 +183,17 @@
       if (still) { ctx.lineCap = 'round'; LAYERS.forEach(([w, c]) => poly(pts, w, c, 1)); return; }
       const speed = L / .5, P = (total + L) / speed + 1.0, ph = ((t % P) + P) % P, head = ph * speed;
       if (head - L > total) return;
-      const s1 = Math.min(head, total), s0 = Math.max(0, head - L), fade = Math.min(L * .3, s1 - s0), K = 8;
+      const s1 = Math.min(head, total), tail = head - L, fade = L * .3, K = 16, s0 = Math.max(0, tail);
       if (s1 - s0 < 1) return;
       ctx.globalCompositeOperation = 'lighter';
       LAYERS.forEach(([w, c]) => {
         // the tail fades out over its last 30%, drawn in short pieces of rising brightness; the rest is one stroke
         ctx.lineCap = 'butt';
-        for (let k = 0; k < K; k++) { const a = s0 + fade * k / K, z = s0 + fade * (k + 1) / K; if (head - L + fade * (k + 1) / K > 0) poly(sub(a, z), w, c, (k + 1) / (K + 1)); }
-        ctx.lineCap = 'round'; poly(sub(s0 + fade, s1), w, c, 1);
+        for (let k = 0; k < K; k++) { const a = Math.max(0, tail + fade * k / K), z = Math.min(s1, tail + fade * (k + 1) / K); if (z - a > .5) poly(sub(a, z), w, c, (k + 1) / (K + 1)); }
+        const bs = Math.max(0, tail + fade); ctx.lineCap = 'round'; if (s1 - bs > .5) poly(sub(bs, s1), w, c, 1);
       });
       // a bright point at the pen
-      if (head < total) { const [, hx, hy] = at(head), g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 14); g.addColorStop(0, 'rgba(240,248,255,.95)'); g.addColorStop(.3, 'rgba(120,185,255,.45)'); g.addColorStop(1, 'rgba(60,140,255,0)'); ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(hx - 14, hy - 14, 28, 28); }
+      if (head < total) { const [, hx, hy] = at(head), pa = Math.min(1, head / 40, (total - head) / 40), g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 14); g.addColorStop(0, 'rgba(240,248,255,.95)'); g.addColorStop(.3, 'rgba(120,185,255,.45)'); g.addColorStop(1, 'rgba(60,140,255,0)'); ctx.globalAlpha = Math.max(0, pa); ctx.fillStyle = g; ctx.fillRect(hx - 14, hy - 14, 28, 28); }
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     };
     // the clock restarts each time the divider comes into view, so the first pass always starts at the left edge
