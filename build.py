@@ -521,14 +521,14 @@ def build():
          lgm + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/logomotion.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
 
     # HOME, TEST VARIATION: minimal logo intro on the client's plain logo picture (index-logo2.html), plays on its own on load.
-    # img/hero-motion2/: final.jpg = the client's picture (1106x710), plate.jpg = the same background without the logo (rebuilt),
+    # img/hero-motion2/: final.jpg = the client's picture (1106x710) at 2x (2212x1420: Real-ESRGAN x4plus super-resolution, scaled down to 2x), plate.jpg = the same background without the logo (rebuilt),
     # the other files = logo parts cut from the picture, in the same frame. Rollback = delete this block, js/logomotion2.js,
     # img/hero-motion2/ and the "Minimal logo intro" block in css/style.css.
-    LY2 = (("hp", 30.922, 21.549, 36.076, 399, 229), ("wi", 40.687, 35.493, 15.552, 172, 84), ("ev", 43.309, 47.887, 11.302, 125, 36), ("wl", 1.085, 26.62, 30.108, 333, 191), ("wr", 66.727, 25.634, 31.646, 350, 199), ("sp", 4.882, 20.563, 93.219, 1031, 257), ("tx", 13.11, 60.845, 73.779, 816, 71))
+    LY2 = (("hp", 30.967, 21.549, 36.031, 797, 458), ("wi", 40.687, 35.423, 15.597, 345, 170), ("ev", 43.309, 47.042, 11.302, 250, 85), ("wl", 0.0, 26.62, 31.465, 696, 383), ("wr", 64.964, 26.62, 34.539, 764, 385), ("sp", 1.492, 20.493, 96.609, 2137, 517), ("tx", 13.11, 60.775, 73.825, 1633, 145))
     layers2 = "".join(f'<img class="lgm-l lg2-{k}" src="img/hero-motion2/{k}.webp" width="{w}" height="{h}" alt="" style="left:{x}%;top:{y}%;width:{wd}%">' for k, x, y, wd, w, h in LY2)
     lg2 = f'''<section class="lgm lg2"><div class="lgm-stage"><div class="lgm-frame">
-<img class="lgm-plate" src="img/hero-motion2/plate.jpg" width="1106" height="710" alt="">
-<img class="lgm-final" src="img/hero-motion2/final.jpg" width="1106" height="710" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" fetchpriority="high">
+<img class="lgm-plate" src="img/hero-motion2/plate.jpg" width="2212" height="1420" alt="">
+<img class="lgm-final" src="img/hero-motion2/final.jpg" width="2212" height="1420" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" fetchpriority="high">
 <div class="lgm-glow"></div>{layers2}</div>
 <div class="lgm-scrim"></div>
 <div class="lgm-copy"><h1>{h1}</h1><p class="lead">{lead}</p>

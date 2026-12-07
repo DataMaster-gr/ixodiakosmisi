@@ -11,7 +11,7 @@
     const hd = document.querySelector('header'); const navh = () => { if (hd) sec.style.setProperty('--navh', hd.offsetHeight + 'px'); }; navh(); addEventListener('resize', navh);
     sec.classList.add('js', 'auto');
     const AR = 1106 / 710;
-    // the picture sits in the middle of the stage, at most 92% of its height and 1250px wide (it is a 1106px picture),
+    // the picture sits in the middle of the stage, at most 92% of its height and 1250px wide (the picture is 2212px wide),
     // never so wide that the name (74% of its width) is cut off at the sides; its edges fade into the stage colour
     let lift = 0;
     const fit = () => {
