@@ -194,10 +194,12 @@
       if (head < total) { const [, hx, hy] = at(head), g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 14); g.addColorStop(0, 'rgba(240,248,255,.95)'); g.addColorStop(.3, 'rgba(120,185,255,.45)'); g.addColorStop(1, 'rgba(60,140,255,0)'); ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(hx - 14, hy - 14, 28, 28); }
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     };
-    const loop = ms => { draw(ms / 1000); if (vis && !still) raf = requestAnimationFrame(loop); };
-    size(); draw(.5);
-    new ResizeObserver(() => { size(); draw(performance.now() / 1000); }).observe(cv);
-    if (!still) new IntersectionObserver(es => { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(loop); }).observe(cv);
+    // the clock restarts each time the divider comes into view, so the first pass always starts at the left edge
+    let t0 = -1;
+    const loop = ms => { if (t0 < 0) t0 = ms; draw((ms - t0) / 1000); if (vis && !still) raf = requestAnimationFrame(loop); };
+    size(); draw(0);
+    new ResizeObserver(() => { size(); draw(t0 < 0 ? 0 : (performance.now() - t0) / 1000); }).observe(cv);
+    if (!still) new IntersectionObserver(es => { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis) { t0 = -1; raf = requestAnimationFrame(loop); } }).observe(cv);
   });
   const y = document.getElementById('y'); if (y) y.textContent = new Date().getFullYear();
 }
