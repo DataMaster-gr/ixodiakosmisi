@@ -357,7 +357,7 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 .lg2{background:#0e0620}
 .lg2 .lgm-glow{left:22%;top:8%;width:56%;height:62%}
 .lg2 .lgm-scrim{background:linear-gradient(180deg,rgba(14,6,32,0) 0%,rgba(14,6,32,.8) 50%,#0e0620 100%)}
-.lg2.js .lgm-final{opacity:0}.lg2-halo{mix-blend-mode:screen;opacity:0;pointer-events:none}
+.lg2.js .lgm-final{opacity:0}
 .lg2-hp{transform-origin:50% 60%}.lg2-wi{transform-origin:50% 55%}.lg2-wl{transform-origin:100% 50%}.lg2-wr{transform-origin:0 50%}.lg2-tx{transform-origin:50% 100%}
 
 /* Online booking page (kratisi.html) */
