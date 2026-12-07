@@ -1,14 +1,14 @@
 // Minimal logo intro (test page index-logo2.html), on the client's plain logo picture. It plays on its own once the
 // pictures are ready (about 6.5 s): the background comes up, the headphones settle in, the inner wave draws and beats,
 // the side waves shoot out of the ear cups and flicker on with the sparks, EVENTS lights up, the name is written in
-// from left to right, and the stage glow comes up with one soft flash. Headline and buttons come last. The parts stay
+// from left to right, and one soft flash of light. Headline and buttons come last. The parts stay
 // in place at the end: nothing is swapped and nothing moves.
 {
   const sec = document.querySelector('.lg2');
   if (sec && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const stage = sec.querySelector('.lgm-stage'), frame = sec.querySelector('.lgm-frame'), q = s => sec.querySelector(s);
     const plate = q('.lgm-plate'), glow = q('.lgm-glow'), scrim = q('.lgm-scrim'), txt = q('.lgm-copy');
-    const halo = q('.lg2-halo'), hp = q('.lg2-hp'), wi = q('.lg2-wi'), ev = q('.lg2-ev'), wl = q('.lg2-wl'), wr = q('.lg2-wr'), sp = q('.lg2-sp'), name = q('.lg2-tx');
+    const hp = q('.lg2-hp'), wi = q('.lg2-wi'), ev = q('.lg2-ev'), wl = q('.lg2-wl'), wr = q('.lg2-wr'), sp = q('.lg2-sp'), name = q('.lg2-tx');
     const hd = document.querySelector('header'); const navh = () => { if (hd) sec.style.setProperty('--navh', hd.offsetHeight + 'px'); }; navh(); addEventListener('resize', navh);
     sec.classList.add('js', 'auto');
     const AR = 1106 / 710;
@@ -26,7 +26,7 @@
       lift = Math.max(0, Math.min(top + h * 0.74 - (sh - ch - 8), top + h * 0.18));
       // the picture sits where it ends from the very start, so nothing moves when the intro finishes
       frame.style.width = w + 'px'; frame.style.left = ((sw - w) / 2) + 'px'; frame.style.top = (top - lift) + 'px';
-      scrim.style.height = Math.min(sh, ch + 110) + 'px';
+      scrim.style.height = Math.min(sh, ch + 24) + 'px';   // only behind the headline and buttons, never over the name
     };
     fit(); new ResizeObserver(fit).observe(stage);
     const clamp = v => Math.max(0, Math.min(1, v)), seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -60,9 +60,8 @@
       const n = inOut(seg(p, 0.58, 0.8)), edge = (n * 130 - 15).toFixed(1);
       name.style.webkitMaskImage = name.style.maskImage = 'linear-gradient(90deg,#000 ' + edge + '%,transparent ' + (+edge + 15) + '%)';
       name.style.opacity = seg(p, 0.58, 0.62); name.style.transform = 'translateY(' + ((1 - outCubic(seg(p, 0.58, 0.8))) * 10).toFixed(1) + '%)';
-      // 6. one soft flash as the stage glow comes up; the parts stay exactly where they are
+      // 6. one soft flash; the parts stay exactly where they are
       const f = seg(p, 0.78, 0.92); glow.style.opacity = (Math.sin(f * Math.PI) * 0.6).toFixed(3);
-      halo.style.opacity = inOut(seg(p, 0.8, 0.92)).toFixed(3);
       // 7. headline and buttons
       const c = seg(p, 0.88, 0.99); txt.style.opacity = c; scrim.style.opacity = c; txt.style.transform = 'translateY(' + ((1 - c) * 18).toFixed(1) + 'px)'; txt.style.pointerEvents = c > 0.6 ? 'auto' : 'none';
     };
