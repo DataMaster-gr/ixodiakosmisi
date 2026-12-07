@@ -527,6 +527,7 @@ def build():
     # without the dark disc behind the inner wave; waves = bright core + a glow grown from the core only; inner wave and EVENTS =
     # white strokes only; sparks = small dots only), final.jpg = all of it composited (static fallback). Rollback = delete this block, js/logomotion2.js,
     # img/hero-motion2/ and the "Minimal logo intro" block in css/style.css.
+    # Divider on this page: variation D (electric heart pulse, Kostas 2026-12-07) instead of the site-wide PULSE.
     LY2 = (("hp", 31.51, 21.056, 34.72, 768, 460), ("wi", 41.41, 35.493, 13.834, 306, 163), ("ev", 43.4, 48.028, 11.076, 245, 49), ("wl", 4.656, 24.859, 27.486, 608, 433), ("wr", 65.506, 25.0, 30.154, 667, 432), ("sp", 0.859, 19.507, 97.649, 2160, 541), ("tx", 13.11, 60.775, 73.825, 1633, 145))
     layers2 = "".join(f'<img class="lgm-l lg2-{k}" src="{ver(f'img/hero-motion2/{k}.webp')}" width="{w}" height="{h}" alt="" style="left:{x}%;top:{y}%;width:{wd}%">' for k, x, y, wd, w, h in LY2)
     lg2 = f'''<section class="lgm lg2"><div class="lgm-stage"><div class="lgm-frame">
@@ -537,7 +538,7 @@ def build():
 <div class="lgm-copy"><h1>{h1}</h1><p class="lead">{lead}</p>
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div></div></section>'''
     page("index-logo2.html", "Δοκιμή: λιτό λογότυπο | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με λιτή κίνηση του λογότυπου.",
-         lg2 + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/logomotion2.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
+         lg2 + (rest[:cut] + car + rest[cut:]).replace(PULSE, PULSE_ECG), [], "index", extra=f'<script src="{ver("js/logomotion2.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
 
     # HOME, TEST VARIATION 2: the headphones assemble from their parts while the view zooms out (index-parts.html). index.html is untouched.
     # img/parts/ = the logo headphones at 4x resolution (hp4-source.webp, super-resolved from the original artwork), cut by make-parts.py into
