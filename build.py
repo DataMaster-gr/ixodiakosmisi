@@ -526,11 +526,11 @@ def build():
     # without the dark disc behind the inner wave), halo.jpg = the stage glow (screen blend), final.jpg = all of it composited (static fallback). Rollback = delete this block, js/logomotion2.js,
     # img/hero-motion2/ and the "Minimal logo intro" block in css/style.css.
     LY2 = (("hp", 31.51, 21.056, 34.72, 768, 460), ("wi", 40.687, 35.423, 15.597, 345, 170), ("ev", 43.309, 47.042, 11.302, 250, 85), ("wl", 0.0, 26.62, 33.861, 749, 383), ("wr", 64.195, 26.62, 35.307, 781, 385), ("sp", 1.492, 20.493, 96.609, 2137, 517), ("tx", 13.11, 60.775, 73.825, 1633, 145))
-    layers2 = "".join(f'<img class="lgm-l lg2-{k}" src="img/hero-motion2/{k}.webp" width="{w}" height="{h}" alt="" style="left:{x}%;top:{y}%;width:{wd}%">' for k, x, y, wd, w, h in LY2)
+    layers2 = "".join(f'<img class="lgm-l lg2-{k}" src="{ver(f'img/hero-motion2/{k}.webp')}" width="{w}" height="{h}" alt="" style="left:{x}%;top:{y}%;width:{wd}%">' for k, x, y, wd, w, h in LY2)
     lg2 = f'''<section class="lgm lg2"><div class="lgm-stage"><div class="lgm-frame">
-<img class="lgm-plate" src="img/hero-motion2/plate.jpg" width="2212" height="1420" alt="">
-<img class="lgm-final" src="img/hero-motion2/final.jpg" width="2212" height="1420" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" fetchpriority="high">
-<div class="lgm-glow"></div>{layers2}<img class="lgm-l lg2-halo" src="img/hero-motion2/halo.jpg" width="2212" height="1420" alt="" style="left:0;top:0;width:100%"></div>
+<img class="lgm-plate" src="{ver("img/hero-motion2/plate.jpg")}" width="2212" height="1420" alt="">
+<img class="lgm-final" src="{ver("img/hero-motion2/final.jpg")}" width="2212" height="1420" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" fetchpriority="high">
+<div class="lgm-glow"></div>{layers2}<img class="lgm-l lg2-halo" src="{ver("img/hero-motion2/halo.jpg")}" width="2212" height="1420" alt="" style="left:0;top:0;width:100%"></div>
 <div class="lgm-scrim"></div>
 <div class="lgm-copy"><h1>{h1}</h1><p class="lead">{lead}</p>
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div></div></section>'''
