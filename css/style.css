@@ -353,6 +353,11 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 @media(max-width:900px){.hero.low h2{font-size:clamp(30px,8vw,40px)}}
 @media(max-width:700px){.lgm.js{height:280svh}.lgm.js.auto{height:auto}.lgm.js .lgm-copy{padding-bottom:84px}.lgm.js .lgm-hint{bottom:84px}.lgm-copy .lead{font-size:15px;margin-bottom:16px}.lgm-copy h1{font-size:clamp(24px,6.6vw,32px)}.lgm-copy .ctas{flex-direction:row;flex-wrap:nowrap;gap:8px}.lgm-copy .ctas .btn{width:auto;flex:1 1 0;padding-inline:10px;white-space:nowrap}.lgm-sparks i{width:7px;height:7px;margin:-3.5px}}
 @media(max-height:560px){.lgm-copy .lead{display:none}}
+/* Minimal logo intro (index-logo2.html) on the client's plain logo picture; js/logomotion2.js */
+.lg2{background:#0e0620}
+.lg2 .lgm-glow{left:22%;top:8%;width:56%;height:62%}
+.lg2 .lgm-scrim{background:linear-gradient(180deg,rgba(14,6,32,0) 0%,rgba(14,6,32,.8) 50%,#0e0620 100%)}
+.lg2-hp{transform-origin:50% 60%}.lg2-wi{transform-origin:50% 55%}.lg2-wl{transform-origin:100% 50%}.lg2-wr{transform-origin:0 50%}.lg2-tx{transform-origin:50% 100%}
 
 /* Online booking page (kratisi.html) */
 .bk{max-width:900px}
