@@ -760,6 +760,22 @@ def build():
 <h2>Τα δικαιώματά σας</h2><p>Έχετε δικαίωμα πρόσβασης, διόρθωσης και διαγραφής των στοιχείων σας, σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (ΓΚΠΔ). Επικοινωνήστε μαζί μας στο <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div></section>'''
     page("politiki-aporritou.html","Πολιτική Απορρήτου | Ηχοδιακόσμηση","Πώς χρησιμοποιούμε και προστατεύουμε τα στοιχεία που μας δίνετε μέσω του ιστότοπου.", body, [crumbs_ld(cr)], robots="noindex, follow", sitemap=False)
 
+    # TEST PAGE for the client: the three divider variations one under the other, to choose one (noindex, not in the sitemap).
+    # The live choice is PULSE above; this page only shows them side by side. Rollback = delete this block.
+    def var_block(letter, name, desc, html):
+        return (f'<section class="band" style="border-top:0;padding-block:clamp(40px,5vw,72px) 18px"><div class="wrap">'
+                f'<span class="kicker">Επιλογή {letter}</span><h2>{name}</h2><p class="mute" style="max-width:62ch">{desc}</p></div></section>'
+                f'{html}<div style="height:clamp(24px,3vw,40px)"></div>')
+    cmp_body = ('<section class="band" style="border-top:0;padding-block:clamp(56px,7vw,104px) 0"><div class="wrap">'
+                '<h1>Διαχωριστικό ενοτήτων: τρεις επιλογές</h1><p class="lead" style="max-width:64ch">Το κινούμενο «ηχητικό» διαχωριστικό μπαίνει ανάμεσα στις ενότητες του site. '
+                'Δείτε τις τρεις εκδοχές και διαλέξτε αυτή που σας αρέσει. Όλες κινούνται συνέχεια, σαν μουσική που παίζει.</p></div></section>'
+                + var_block("A", "Μπάρες equalizer", "Λεπτές κάθετες μπάρες που ανεβοκατεβαίνουν, σαν τον ισοσταθμιστή μιας κονσόλας. Λιτό και ήσυχο.", PULSE_BARS)
+                + var_block("B", "Φάσμα με χρώματα", "Πολύχρωμες μπάρες με κύματα που κυλάνε από άκρη σε άκρη. Το πιο ζωηρό και «πάρτι».", PULSE_SPEC)
+                + var_block("C", "LED μπλε προς μωβ", "Τμηματικές λυχνίες LED όπως στα VU meter, σε μπλε και μωβ, στα χρώματα του λογότυπου. Αυτή είναι σήμερα στο site.", PULSE_LEDS)
+                + '<section class="band"><div class="wrap"><p class="mute">Πείτε μας απλώς το γράμμα (A, B ή C) και θα μπει σε όλες τις σελίδες.</p></div></section>')
+    page("diaxoristika.html", "Δοκιμή: διαχωριστικά ενοτήτων | Ηχοδιακόσμηση", "Σύγκριση των τριών εκδοχών του κινούμενου διαχωριστικού.",
+         cmp_body, [], robots="noindex", sitemap=False)
+
     build_events()
     build_404()
     if COMING_SOON: build_coming_soon()
