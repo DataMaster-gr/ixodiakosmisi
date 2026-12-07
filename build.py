@@ -79,7 +79,7 @@ def _eq():
 PULSE_BARS = '<div class="eq" aria-hidden="true">' + _eq() + '</div>'   # variation A
 PULSE_LEDS = '<div class="leds" aria-hidden="true"><canvas></canvas></div>'   # variation C
 PULSE_SPEC = '<div class="spec" aria-hidden="true"><canvas></canvas></div>'   # variation B
-PULSE_ECG = '<div class="ecg" aria-hidden="true"><canvas></canvas></div>'   # variation D: the logo's neon cardiogram
+PULSE_ECG = '<div class="ecg" aria-hidden="true"><canvas></canvas></div>'   # variation D: electric heart-pulse signal
 PULSE = PULSE_LEDS   # variation C (chosen)
 
 # ---------------- content ----------------
@@ -773,7 +773,7 @@ def build():
                 + var_block("A", "Μπάρες equalizer", "Λεπτές κάθετες μπάρες που ανεβοκατεβαίνουν, σαν τον ισοσταθμιστή μιας κονσόλας. Λιτό και ήσυχο.", PULSE_BARS)
                 + var_block("B", "Φάσμα με χρώματα", "Πολύχρωμες μπάρες με κύματα που κυλάνε από άκρη σε άκρη. Το πιο ζωηρό και «πάρτι».", PULSE_SPEC)
                 + var_block("C", "LED μπλε προς μωβ", "Τμηματικές λυχνίες LED όπως στα VU meter, σε μπλε και μωβ, στα χρώματα του λογότυπου. Αυτή είναι σήμερα στο site.", PULSE_LEDS)
-                + var_block("D", "Καρδιογράφημα του λογότυπου", "Η νέον γραμμή με τους παλμούς, όπως στο λογότυπο. Οι κορυφές χτυπούν στον ρυθμό, σαν equalizer, και μια φωτεινή σάρωση περνά από άκρη σε άκρη.", PULSE_ECG)
+                + var_block("D", "Ηλεκτρικός παλμός", "Ένας ηλεκτρικός παλμός καρδιάς στα μπλε νέον του λογότυπου: ένα φωτεινό κομμάτι της γραμμής τρέχει από αριστερά προς τα δεξιά, σβήνει για λίγο και ξαναρχίζει. Ανάμεσα στους παλμούς δεν φαίνεται τίποτα.", PULSE_ECG)
                 + '<section class="band"><div class="wrap"><p class="mute">Πείτε μας απλώς το γράμμα (A, B, C ή D) και θα μπει σε όλες τις σελίδες.</p></div></section>')
     page("diaxoristika.html", "Δοκιμή: διαχωριστικά ενοτήτων | Ηχοδιακόσμηση", "Σύγκριση των τεσσάρων εκδοχών του κινούμενου διαχωριστικού.",
          cmp_body, [], robots="noindex", sitemap=False)
