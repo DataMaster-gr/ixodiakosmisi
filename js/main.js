@@ -155,46 +155,37 @@
     new ResizeObserver(() => { size(); draw(performance.now() / 1000, .5); }).observe(cv);
     if (!still) new IntersectionObserver(es => { vis = es[0].isIntersecting; cancelAnimationFrame(raf); last = 0; if (vis) raf = requestAnimationFrame(loop); }).observe(cv);
   });
-  // heartbeat divider (variation D): the neon cardiogram of the logo. Heartbeat groups along a flat line; each group beats
-  // (two quick beats, then rest) like an equalizer, and a bright scan runs from left to right over a dimmer copy of the line.
-  const ECG = [[0, 0], [.1, 0], [.14, .1], [.17, -.08], [.2, 0], [.27, 0], [.31, .38], [.35, -.3], [.39, 1], [.44, -.78], [.49, .58], [.53, -.42], [.57, .3], [.6, -.12], [.63, .06], [.67, 0], [1, 0]];
+  // heartbeat divider (variation D): an electric heart-pulse signal. A fixed cardiogram runs across the whole width, barely
+  // visible; a short bright neon section of it shoots from left to right, then the line goes dark for a moment and it repeats.
+  const BEAT = [[0, 0], [.03, -.1], [.06, 1], [.1, -.66], [.145, .3], [.17, .04], [.2, .24], [.235, -.05], [.26, 0], [1, 0]];
   document.querySelectorAll('.ecg canvas').forEach(cv => {
-    const ctx = cv.getContext('2d'); let W = 0, H = 0, groups = [], vis = true, raf = 0;
+    const ctx = cv.getContext('2d'), buf = document.createElement('canvas'), b = buf.getContext('2d');
+    let W = 0, H = 0, d = 1, pts = [], sp = 340, win = 400, vis = true, raf = 0;
     const size = () => {
-      const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-      const gw = W < 600 ? 190 : 300, n = Math.max(1, Math.round(W / (gw * 1.35)));
-      groups = Array.from({length: n}, (_, i) => ({x: (i + .5) * W / n - gw / 2, w: gw, a: [.78, 1, .86, .94][i % 4], ph: i * .37}));
+      const r = cv.getBoundingClientRect(); d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
+      cv.width = buf.width = W * d; cv.height = buf.height = H * d;
+      sp = W < 600 ? 190 : 340; win = sp * 1.15;
+      const mid = H / 2, A = H * .42, n = Math.ceil(W / sp) + 1, x0 = (W % sp) / 2 - sp * .3; pts = [[0, mid]];
+      for (let i = -1; i < n; i++) { const k = [1, .9, .96, .86][(i + 4) % 4]; BEAT.forEach(([u, v]) => { const x = x0 + (i + u) * sp; if (x > 0 && x < W) pts.push([x, mid - v * A * k]); }); }
+      pts.push([W, mid]);
     };
-    const beat = t => { const x = ((t * 1.25) % 1 + 1) % 1; return Math.exp(-(((x - .06) / .05) ** 2)) + .6 * Math.exp(-(((x - .24) / .05) ** 2)); };
-    const path = t => {
-      const mid = H / 2, A = H * .47, pts = [[0, mid]];
-      groups.forEach(g => { const k = g.a * (.72 + .28 * beat(t - g.ph)); ECG.forEach(([u, v]) => pts.push([g.x + u * g.w, mid - v * A * k])); });
-      pts.push([W, mid]); return pts;
-    };
-    const stroke = (pts, w, col) => { ctx.lineWidth = w; ctx.strokeStyle = col; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
+    const line = (c, w, col) => { c.lineWidth = w; c.strokeStyle = col; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); };
+    const neon = c => { c.lineJoin = 'round'; c.lineCap = 'round'; line(c, 24, 'rgba(50,130,255,.1)'); line(c, 13, 'rgba(60,145,255,.22)'); line(c, 7, 'rgba(80,160,255,.5)'); line(c, 3.6, 'rgba(150,200,255,.9)'); line(c, 2, '#f6faff'); };
     const draw = t => {
-      ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-      const pts = path(t);
-      // the whole line, dim
-      stroke(pts, 10, 'rgba(70,150,255,.1)'); stroke(pts, 3.5, 'rgba(90,165,255,.42)'); stroke(pts, 1.5, 'rgba(228,240,255,.78)');
-      if (still) { stroke(pts, 3.2, 'rgba(90,165,255,.5)'); stroke(pts, 1.6, '#eef6ff'); return; }
-      // the bright scan: a soft window that runs left to right, brighter at its head
-      const head = ((t * .32) % 1.3) * W - W * .15, tail = W * .38;
-      const g = ctx.createLinearGradient(head - tail, 0, head + 12, 0);
-      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.8, 'rgba(0,0,0,.75)'); g.addColorStop(.97, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.save(); ctx.globalCompositeOperation = 'lighter';
-      // draw the bright line into the window, then fade it with the gradient
-      ctx.globalCompositeOperation = 'source-over';
-      buf.width = cv.width; buf.height = cv.height; const b = buf.getContext('2d'), d = cv.width / W; b.setTransform(d, 0, 0, d, 0, 0); b.lineJoin = 'round'; b.lineCap = 'round';
-      const bs = (w, col) => { b.lineWidth = w; b.strokeStyle = col; b.beginPath(); pts.forEach(([x, y], i) => i ? b.lineTo(x, y) : b.moveTo(x, y)); b.stroke(); };
-      bs(14, 'rgba(70,150,255,.16)'); bs(6, 'rgba(80,160,255,.55)'); bs(2.2, '#f2f8ff');
+      ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      if (still) { neon(ctx); return; }
+      line(ctx, 1.5, 'rgba(90,165,255,.12)');   // the faint trace that stays behind
+      // one pass: the head crosses the width at a steady speed (the section is about 1/3 s long), then a dark pause
+      const speed = win / .36, cross = (W + win) / speed, P = cross + 1.15, ph = ((t % P) + P) % P, head = ph * speed;
+      if (head - win > W) return;
+      b.setTransform(d, 0, 0, d, 0, 0); b.globalCompositeOperation = 'source-over'; b.clearRect(0, 0, W, H); neon(b);
+      const g = b.createLinearGradient(head - win, 0, head, 0);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.07, '#000'); g.addColorStop(.985, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
       b.globalCompositeOperation = 'destination-in'; b.fillStyle = g; b.fillRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'lighter'; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(buf, 0, 0); ctx.setTransform(d, 0, 0, d, 0, 0);
-      ctx.restore(); ctx.globalCompositeOperation = 'source-over';
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(buf, 0, 0); ctx.globalCompositeOperation = 'source-over';
     };
-    const buf = document.createElement('canvas');
     const loop = ms => { draw(ms / 1000); if (vis && !still) raf = requestAnimationFrame(loop); };
-    size(); draw(1.4);
+    size(); draw(.5);
     new ResizeObserver(() => { size(); draw(performance.now() / 1000); }).observe(cv);
     if (!still) new IntersectionObserver(es => { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(loop); }).observe(cv);
   });
