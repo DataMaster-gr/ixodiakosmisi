@@ -806,7 +806,7 @@ def build():
            "portfolio/parti-vila": (800,1000,"Πάρτι δίπλα σε πισίνα με χρωματιστό φωτισμό και μπαλόνια")}
     def tile(c, n, wd, t):
         pic = photo(n, "(max-width:640px) 100vw, 66vw" if wd else GAL_SIZES) if n in PHOTOS else f'<img src="{ver(f"img/{n}.jpg")}" width="{OLD[n][0]}" height="{OLD[n][1]}" alt="{esc(OLD[n][2])}" loading="lazy" decoding="async">'
-        return f'<figure{" class=wide" if wd else ""} data-cat="{c}">{pic}<figcaption>{t}</figcaption></figure>'
+        return f'<figure{" class=wide" if wd else ""} data-cat="{c}">{pic}</figure>'
     gal = "".join(tile(*x) for x in shots)
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Οι δουλειές μας</h1><p class="lead">Γάμοι, βαπτίσεις, πάρτι και εταιρικά events που ζωντανέψαμε με ήχο, φως και διακόσμηση. Περισσότερα καθημερινά στο <a href="{IG}">Instagram</a> και στο <a href="{TT}">TikTok</a>.</p></div><div class="ico">{ic("camera","")}</div></div></section>
 {PULSE}<section class="band" style="padding-top:24px"><div class="wrap">{draft("Χρειαζόμαστε 15 έως 30 φωτογραφίες από πραγματικές εκδηλώσεις του πελάτη (με άδεια των εικονιζόμενων). Τα πλαίσια είναι θέσεις φωτογραφιών.")}
