@@ -37,6 +37,7 @@ python3 build.py .
 | diakosmisi.html | img/diakosmisi.jpg |
 | fotismos.html | img/fotismos.jpg |
 | pyrotexnimata.html | img/pyrotexnimata.jpg |
+| enaeria-pyrotexnimata.html | img/enaeria-pyrotexnimata.jpg |
 | photobooth.html | img/photobooth.jpg |
 | fotografos.html | img/fotografos.jpg |
 | bar.html | img/bar.jpg |
