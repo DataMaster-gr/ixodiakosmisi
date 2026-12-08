@@ -444,7 +444,7 @@ HERO_ALT = {
     "ypiresies": "Σιλουέτα ζευγαριού μπροστά σε καταρράκτη πυροτεχνημάτων",
     "fotografos": "Νεόνυμφοι κρατιούνται από το χέρι μπροστά σε λευκό νησιώτικο εκκλησάκι",
     "catering": "Καράφα με κόκκινο κρασί και κρυστάλλινα ποτήρια σε στρωμένο τραπέζι",
-    "live-mousiki": "Ζωντανή μπάντα με πνευστά και κόσμος που χορεύει σε δεξίωση",
+    "live-mousiki": "Βιολί και λαούτο συνοδεύουν τους νεόνυμφους και τους καλεσμένους σε νησιώτικο γάμο",
     "bar": "Πρόποση με ποτήρια που τσουγκρίζουν σε εκδήλωση",
     "mousika-paixnidia-karaoke": "Κόσμος που χορεύει κάτω από κομφετί και μπαλόνια σε πάρτι",
 }
@@ -452,7 +452,7 @@ HERO_ALT = {
 # ---------------- photos (client's own, from the Drive folder of 2026-12-08) ----------------
 # img/photos/<name>.jpg + .webp (max 1000px) + -600.webp; made by an image script outside the repo (see EKKREMOTITES.md).
 PHOTOS = {
-    "protos-xoros-spinthires-blur": "Πρώτος χορός νεόνυμφων ανάμεσα σε συντριβάνια ψυχρής φλόγας, με μοβ φωτισμό στο κτίριο και φωτάκια πάνω από την πίστα",
+    "protos-xoros-spinthires": "Πρώτος χορός νεόνυμφων ανάμεσα σε συντριβάνια ψυχρής φλόγας, με μοβ φωτισμό στο κτίριο και φωτάκια πάνω από την πίστα",
     "protos-xoros-spinthires-2": "Αγκαλιά νεόνυμφων στον πρώτο χορό μέσα σε σπίθες από συντριβάνια ψυχρής φλόγας",
     "protos-xoros-4-sintrivania": "Πρώτος χορός σε ταράτσα ανάμεσα σε τέσσερα συντριβάνια ψυχρής φλόγας",
     "protos-xoros-aithousa-truss": "Συντριβάνια ψυχρής φλόγας στην πίστα αίθουσας, με το σταντ του DJ στο πλάι",
@@ -478,6 +478,22 @@ PHOTOS = {
     "xeria-ekklisaki": "Νεόνυμφοι κρατιούνται από το χέρι μπροστά σε λευκό νησιώτικο εκκλησάκι",
     "trapezi-gamou": "Στρωμένο τραπέζι δεξίωσης με κρυστάλλινα ποτήρια και λευκά λινά",
     "karafa-krasi": "Καράφα με κόκκινο κρασί και κρυστάλλινα ποτήρια",
+    "live-mousikoi-gamos": "Βιολί και λαούτο συνοδεύουν τη νύφη και τους καλεσμένους σε νησιώτικο γάμο",
+    "pompi-nisi": "Οι καλεσμένοι ακολουθούν τους μουσικούς στα στενά ενός νησιού",
+    "nyfi-xoros-nyxta": "Η νύφη χορεύει με τις φίλες της σε βραδινή δεξίωση στον κήπο",
+    "kyklikos-xoros": "Κυκλικός χορός των καλεσμένων στην πίστα του κήπου",
+    "nyfi-pista-led": "Η νύφη χορεύει με τους καλεσμένους στην πίστα με φωτισμό LED",
+    "pista-disco": "Γεμάτη πίστα κάτω από disco ball και κινητά φωτιστικά",
+    "pista-kokkini": "Καλεσμένοι χορεύουν σε πίστα με κόκκινο φωτισμό",
+    "xiros-pagos-aithousa": "Πρώτος χορός σε αίθουσα δεξίωσης μέσα σε καπνό ξηρού πάγου",
+    "anthodesmi-mov": "Η νύφη σηκώνει την ανθοδέσμη στην πίστα με μοβ φωτισμό και disco ball",
+    "nyfi-sikoma-disco": "Οι καλεσμένοι σηκώνουν τη νύφη στον αέρα κάτω από disco ball",
+    "sikoma-gampros": "Οι φίλοι σηκώνουν τον γαμπρό στους ώμους στο γλέντι κάτω από φωτάκια",
+    "nyfi-omixli": "Η νύφη χορεύει μέσα σε μπλε ομίχλη και φωτορυθμικά",
+    "protos-xoros-exo-spinthires": "Πρώτος χορός σε εξωτερικό χώρο με συντριβάνια ψυχρής φλόγας και φωτάκια",
+    "spinthires-aspromavro": "Ασπρόμαυρη φωτογραφία: πρώτος χορός ανάμεσα σε συντριβάνια ψυχρής φλόγας",
+    "pista-roz": "Η νύφη με την ανθοδέσμη ψηλά μέσα σε πίστα με ροζ φωτισμό",
+    "anthodesmi-roz": "Η νύφη ετοιμάζεται να πετάξει την ανθοδέσμη στις φίλες της",
 }
 try:
     from PIL import Image as _PIL
@@ -494,15 +510,16 @@ def photo(n, sizes=GAL_SIZES, alt=None, wide_px=None):
     return (f'<picture><source type="image/webp" srcset="{ver(f"img/photos/{n}-600.webp")} 600w, {ver(f"img/photos/{n}.webp")} {wh[0]}w" sizes="{sizes}">'
             f'<img src="{ver(f"img/photos/{n}.jpg")}"{dim} alt="{esc(alt or PHOTOS[n])}" loading="lazy" decoding="async"></picture>')
 PAGE_PHOTOS = {  # photo strip under the text of a page
-    "dj-ixitiki-kalypsi": ["dj-rane-nyxta", "dj-taratsa-akropoli", "dj-paidiko"],
-    "fotismos": ["protos-xoros-mov", "disco-tavani", "protos-xoros-spinthires-blur", "nyfi-xoros-kapnos"],
-    "pyrotexnimata": ["sintrivania-tenta", "protos-xoros-spinthires-2", "katarraktis-zevgari", "xiros-pagos-sikoma"],
+    "dj-ixitiki-kalypsi": ["pista-disco", "dj-rane-nyxta", "pista-kokkini", "dj-taratsa-akropoli"],
+    "fotismos": ["anthodesmi-mov", "nyfi-pista-led", "nyfi-omixli", "protos-xoros-mov"],
+    "pyrotexnimata": ["protos-xoros-exo-spinthires", "spinthires-aspromavro", "katarraktis-zevgari", "xiros-pagos-aithousa"],
     "enaeria-pyrotexnimata": ["enaeria-zevgari", "enaeria-nyfi", "enaeria-agkalia"],
-    "gamos": ["xiros-pagos-agkalia", "protos-xoros-mov", "xeria-ekklisaki", "trapezi-gamou"],
-    "parti": ["dj-taratsa-akropoli", "dj-rane-taverna", "dj-rane-nyxta"],
+    "gamos": ["kyklikos-xoros", "sikoma-gampros", "nyfi-xoros-nyxta", "anthodesmi-roz"],
+    "parti": ["nyfi-sikoma-disco", "pista-roz", "dj-taratsa-akropoli", "pista-kokkini"],
     "genethlia": ["dj-rane-nyxta", "led-tavani-anthodesmi", "protos-xoros-4-sintrivania"],
     "paidiko-parti": ["dj-paidiko"],
     "vaftisi": ["sintrivania-tenta", "trapezi-gamou", "protos-xoros-aithousa-truss"],
+    "live-mousiki": ["pompi-nisi", "kyklikos-xoros"],
 }
 def photo_strip(slug, h="Από τις εκδηλώσεις μας"):
     ns = PAGE_PHOTOS.get(slug)
@@ -742,7 +759,7 @@ def build():
     # PORTFOLIO
     cr = [("Αρχική",HOME),("Δουλειές μας","portfolio.html")]
     # (category, photo in img/photos/ or "portfolio/<file>" for the older files, wide tile, caption)
-    shots = [("effects","protos-xoros-spinthires-blur",True,"Πρώτος χορός με συντριβάνια ψυχρής φλόγας"),
+    shots = [("effects","protos-xoros-spinthires",True,"Πρώτος χορός με συντριβάνια ψυχρής φλόγας"),
              ("effects","xiros-pagos-sikoma",False,"Χορός στα σύννεφα με ξηρό πάγο"),
              ("effects","enaeria-mple",False,"Εναέρια πυροτεχνήματα στον πρώτο χορό"),
              ("party","dj-taratsa-akropoli",True,"DJ σε ταράτσα με θέα την Ακρόπολη"),
@@ -767,6 +784,22 @@ def build():
              ("wedding","nyfi-xoros-kapnos",False,"Χορός μέσα στον καπνό"),
              ("wedding","enaeria-agkalia",False,"Αγκαλιά κάτω από τα πυροτεχνήματα"),
              ("party","dj-paidiko",False,"Κονσόλα για παιδικό πάρτι"),
+             ("wedding","kyklikos-xoros",True,"Κυκλικός χορός στον κήπο"),
+             ("party","pista-disco",False,"Γεμάτη πίστα κάτω από τη disco ball"),
+             ("effects","protos-xoros-exo-spinthires",False,"Πρώτος χορός με σπίθες στον κήπο"),
+             ("wedding","live-mousikoi-gamos",True,"Βιολί και λαούτο σε νησιώτικο γάμο"),
+             ("party","nyfi-sikoma-disco",False,"Η νύφη στον αέρα"),
+             ("party","anthodesmi-mov",False,"Η ώρα της ανθοδέσμης"),
+             ("party","nyfi-pista-led",True,"Πίστα με φωτισμό LED"),
+             ("effects","xiros-pagos-aithousa",False,"Ξηρός πάγος στον πρώτο χορό"),
+             ("wedding","sikoma-gampros",False,"Ο γαμπρός στους ώμους των φίλων"),
+             ("wedding","pompi-nisi",True,"Με τους μουσικούς στα στενά του νησιού"),
+             ("effects","spinthires-aspromavro",False,"Σπίθες σε ασπρόμαυρο"),
+             ("party","nyfi-omixli",False,"Χορός μέσα στην ομίχλη"),
+             ("party","pista-kokkini",True,"Η πίστα παίρνει φωτιά"),
+             ("wedding","nyfi-xoros-nyxta",False,"Η νύφη με τις φίλες της"),
+             ("party","pista-roz",False,"Ροζ φωτισμός στην πίστα"),
+             ("wedding","anthodesmi-roz",False,"Λίγο πριν την ανθοδέσμη"),
              ("wedding","portfolio/mr-mrs",True,"Φωτεινά γράμματα MR & MRS"),
              ("party","portfolio/parti-vila",False,"Πάρτι σε βίλα με πισίνα")]
     OLD = {"portfolio/mr-mrs": (1280,800,"Φωτεινά γράμματα MR & MRS σε δεξίωση δίπλα στη θάλασσα στο ηλιοβασίλεμα"),
