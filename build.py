@@ -655,6 +655,24 @@ def build():
     page("index-logo2.html", "Δοκιμή: λιτό λογότυπο | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με λιτή κίνηση του λογότυπου.",
          lg2 + (rest[:cut] + car + rest[cut:]).replace(PULSE, PULSE_ECG), [], "index", extra=f'<script src="{ver("js/logomotion2.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
 
+    # HOME, TEST VARIATION: logo intro driven by scroll (index-logo3.html), Kostas 2026-12-08. Parts and placement of index-logo2,
+    # without the picture's static cardiograms (side waves and inner wave): the electric pulse of divider D runs behind the
+    # headphones on a permanent loop instead (canvas.ecg-pulse, drawn by main.js), so the page has no divider D/C under the hero.
+    # Opens on "WELCOME / Καλώς ήλθατε" that crumbles into dust on scroll, with a clear scroll cue. js/logomotion3.js,
+    # "Logo intro on scroll" block in css/style.css. Rollback = delete this block, that file and that CSS block.
+    layers3 = "".join(f'<img class="lgm-l lg2-{k}" src="{ver(f'img/hero-motion2/{k}.webp')}" width="{w}" height="{h}" alt="" style="left:{x}%;top:{y}%;width:{wd}%">' for k, x, y, wd, w, h in LY2 if k not in ("wi", "wl", "wr"))
+    lg3 = f'''<section class="lgm lg2 lg3"><div class="lgm-stage"><div class="lgm-frame">
+<img class="lgm-plate" src="{ver("img/hero-motion2/plate.jpg")}" width="2212" height="1420" alt="">
+<img class="lgm-final" src="{ver("img/hero-motion2/final.jpg")}" width="2212" height="1420" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" fetchpriority="high">
+<div class="lgm-glow"></div><canvas class="lg3-pulse ecg-pulse" data-beats=".1:.72,.19:1,.5:.36,.81:1,.9:.72" data-spf=".2" data-amp=".13" data-y=".437" data-x0=".03" data-x1=".97" data-gap=".5" data-lw="auto" aria-hidden="true"></canvas>{layers3}</div>
+<canvas class="lg3-welcome" aria-hidden="true"></canvas>
+<div class="lg3-hint" aria-hidden="true"><span class="lg3-mouse"><i></i></span><b>Κάντε scroll</b><span class="lg3-chev"><i></i><i></i></span></div>
+<div class="lgm-scrim"></div>
+<div class="lgm-copy"><h1>{h1}</h1><p class="lead">{lead}</p>
+<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div></div></section>'''
+    page("index-logo3.html", "Δοκιμή: λογότυπο με scroll | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με κίνηση του λογότυπου στο scroll.",
+         lg3 + (rest[:cut] + car + rest[cut:]).replace(PULSE, "", 1), [], "index", extra=f'<script src="{ver("js/logomotion3.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
+
     # HOME, TEST VARIATION 2: the headphones assemble from their parts while the view zooms out (index-parts.html). index.html is untouched.
     # img/parts/ = the logo headphones at 4x resolution (hp4-source.webp, super-resolved from the original artwork), cut by make-parts.py into
     # band / shell / ear cushion per side, with the hidden open face of each shell painted in. drv.svg = drawn speaker driver (left cup; mirrored for the right).

@@ -158,30 +158,40 @@
   // heartbeat divider (variation D): an electric heart-pulse signal. A fixed (invisible) cardiogram runs across the whole
   // width and a short bright neon section of it is "written" along the line, like a monitor trace: the head travels
   // along the path at a steady speed, so it climbs and drops through every spike instead of revealing it at once.
-  // After a pass the line stays dark for a moment, then it repeats.
+  // After a pass the line stays dark for a moment, then it repeats. The same pulse runs behind the headphones of the logo intro
+  // (canvas.ecg-pulse, index-logo3.html), set up by data- attributes: beats = R-peak x positions (fraction of the width) : height,
+  // spf = beat width (fraction of the width), amp = height (fraction of the canvas), y = baseline, x0/x1 = where the line starts and
+  // ends, gap = dark pause in seconds, lw=auto = line widths scaled to the canvas width.
   const BEAT = [[0, 0], [.03, -.1], [.06, 1], [.1, -.66], [.145, .3], [.17, .04], [.2, .24], [.235, -.05], [.26, 0], [1, 0]];
-  document.querySelectorAll('.ecg canvas').forEach(cv => {
-    const ctx = cv.getContext('2d');
-    let W = 0, H = 0, d = 1, pts = [], acc = [], total = 0, L = 600, vis = true, raf = 0;
+  document.querySelectorAll('.ecg canvas, canvas.ecg-pulse').forEach(cv => {
+    const ctx = cv.getContext('2d'), o = cv.dataset, num = (k, v) => o[k] != null ? +o[k] : v;
+    let W = 0, H = 0, d = 1, pts = [], acc = [], total = 0, L = 600, lw = 1, vis = true, raf = 0;
     const size = () => {
       const r = cv.getBoundingClientRect(); d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
       cv.width = W * d; cv.height = H * d;
       // only whole heartbeats, centred, with a flat lead-in and lead-out (no beat cut in half at either edge)
-      const sp = W < 600 ? 190 : 340, mid = H / 2, A = H * .42, cw = .26 * sp, n = Math.max(1, Math.floor((W - cw - sp * .3) / sp) + 1), x0 = (W - (n - 1) * sp - cw) / 2;
-      pts = [[0, mid]];
-      for (let i = 0; i < n; i++) { const k = [1, .9, .96, .86][i % 4]; BEAT.forEach(([u, v]) => { if (u <= .26) pts.push([x0 + i * sp + u * sp, mid - v * A * k]); }); }
-      pts.push([W, mid]);
+      lw = o.lw === 'auto' ? Math.max(.45, Math.min(1.1, W / 1250)) : 1;
+      const mid = H * num('y', .5), A = H * num('amp', .42), lx = W * num('x0', 0), rx = W * num('x1', 1);
+      let sp, beats;
+      if (o.beats) { sp = W * num('spf', .2); beats = o.beats.split(',').map(b => { const [x, k] = b.split(':').map(Number); return [x * W - .06 * sp, k || 1]; }); }
+      else {
+        sp = W < 600 ? 190 : 340; const cw = .26 * sp, n = Math.max(1, Math.floor((W - cw - sp * .3) / sp) + 1), x0 = (W - (n - 1) * sp - cw) / 2;
+        beats = Array.from({length: n}, (_, i) => [x0 + i * sp, [1, .9, .96, .86][i % 4]]);
+      }
+      pts = [[lx, mid]];
+      beats.forEach(([bx, k]) => BEAT.forEach(([u, v]) => { if (u <= .26) pts.push([bx + u * sp, mid - v * A * k]); }));
+      pts.push([rx, mid]);
       acc = [0]; for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-      total = acc[acc.length - 1]; L = (acc[acc.length - 1] - W) / n + sp * 1.05;   // the lit section: about one heartbeat of path
+      total = acc[acc.length - 1]; L = (total - (rx - lx)) / beats.length + sp * 1.05;   // the lit section: about one heartbeat of path
     };
     const at = s => { let i = 1; while (i < acc.length - 1 && acc[i] < s) i++; const f = (s - acc[i - 1]) / ((acc[i] - acc[i - 1]) || 1); return [i, pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f]; };
     const sub = (s0, s1) => { const [i0, ax, ay] = at(s0), [i1, bx, by] = at(s1), o = [[ax, ay]]; for (let i = i0; i < i1; i++) o.push(pts[i]); o.push([bx, by]); return o; };
-    const poly = (q, w, col, a) => { ctx.globalAlpha = a; ctx.lineWidth = w; ctx.strokeStyle = col; ctx.beginPath(); q.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
+    const poly = (q, w, col, a) => { ctx.globalAlpha = a; ctx.lineWidth = w * lw; ctx.strokeStyle = col; ctx.beginPath(); q.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
     const LAYERS = [[24, 'rgba(50,130,255,.1)'], [13, 'rgba(60,145,255,.22)'], [7, 'rgba(80,160,255,.5)'], [3.6, 'rgba(150,200,255,.9)'], [2, '#f6faff']];
     const draw = t => {
       ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
       if (still) { ctx.lineCap = 'round'; LAYERS.forEach(([w, c]) => poly(pts, w, c, 1)); return; }
-      const speed = L / .5, P = (total + L) / speed + 1.0, ph = ((t % P) + P) % P, head = ph * speed;
+      const speed = L / .5, P = (total + L) / speed + num('gap', 1), ph = ((t % P) + P) % P, head = ph * speed;
       if (head - L > total) return;
       const s1 = Math.min(head, total), tail = head - L, fade = L * .3, K = 16, s0 = Math.max(0, tail);
       if (s1 - s0 < 1) return;
@@ -193,7 +203,7 @@
         const bs = Math.max(0, tail + fade); ctx.lineCap = 'round'; if (s1 - bs > .5) poly(sub(bs, s1), w, c, 1);
       });
       // a bright point at the pen
-      if (head < total) { const [, hx, hy] = at(head), pa = Math.min(1, head / 40, (total - head) / 40), g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 14); g.addColorStop(0, 'rgba(240,248,255,.95)'); g.addColorStop(.3, 'rgba(120,185,255,.45)'); g.addColorStop(1, 'rgba(60,140,255,0)'); ctx.globalAlpha = Math.max(0, pa); ctx.fillStyle = g; ctx.fillRect(hx - 14, hy - 14, 28, 28); }
+      if (head < total) { const [, hx, hy] = at(head), pa = Math.min(1, head / 40, (total - head) / 40), R = 14 * lw, g = ctx.createRadialGradient(hx, hy, 0, hx, hy, R); g.addColorStop(0, 'rgba(240,248,255,.95)'); g.addColorStop(.3, 'rgba(120,185,255,.45)'); g.addColorStop(1, 'rgba(60,140,255,0)'); ctx.globalAlpha = Math.max(0, pa); ctx.fillStyle = g; ctx.fillRect(hx - R, hy - R, 2 * R, 2 * R); }
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     };
     // the clock restarts each time the divider comes into view, so the first pass always starts at the left edge
