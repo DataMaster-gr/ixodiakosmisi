@@ -433,17 +433,17 @@ def season_banner():
 # ---------------- pages ----------------
 HERO_ALT = {
     "pyrotexnimata": "Νεόνυμφοι περνούν ανάμεσα σε συντριβάνια ψυχρής φλόγας σε υπαίθρια δεξίωση",
-    "enaeria-pyrotexnimata": "Εναέρια πυροτεχνήματα πάνω από την πίστα την ώρα που ο γαμπρός σηκώνει τη νύφη",
+    "enaeria-pyrotexnimata": "Ασπρόμαυρη φωτογραφία: η νύφη χορεύει κάτω από εναέρια πυροτεχνήματα",
     "gamos": "Πρώτος χορός νεόνυμφων σε υπαίθρια δεξίωση με συντριβάνια ψυχρής φλόγας, μοβ φωτισμό και φωτάκια",
     "dj-ixitiki-kalypsi": "Κονσόλα DJ Rane με laptop σε ταβέρνα, κάτω από επαγγελματικό ηχείο",
-    "diakosmisi": "Στρωμένο τραπέζι δεξίωσης με κρυστάλλινα ποτήρια και λευκά λινά στο φως του απογεύματος",
-    "fotismos": "Ταβάνι αίθουσας με φωτορυθμικά, ταινίες LED και disco ball την ώρα της ανθοδέσμης",
-    "parti": "Disco ball και φωτορυθμικό που γεμίζουν το ταβάνι με χρωματιστές δέσμες",
+    "diakosmisi": "Αίθουσα δεξίωσης με καμάρες LED, disco ball και φωτορυθμικά την ώρα της ανθοδέσμης",
+    "fotismos": "Η νύφη χορεύει με τους καλεσμένους σε πίστα με φωτισμό LED και χρωματιστά φώτα",
+    "parti": "Οι φίλοι σηκώνουν τον γαμπρό στους ώμους σε βραδινό πάρτι κάτω από φωτάκια",
     "genethlia": "Στήσιμο DJ για πάρτι γενεθλίων σε ταράτσα με μπαλόνια και θέα την Ακρόπολη",
-    "vaftisi": "Βιβλίο της τελετής στα χέρια του ιερέα κατά τη μυστηριακή ακολουθία",
+    "vaftisi": "Συντριβάνια ψυχρής φλόγας στην πίστα αίθουσας, με το σταντ του DJ στο πλάι",
     "ypiresies": "Σιλουέτα ζευγαριού μπροστά σε καταρράκτη πυροτεχνημάτων",
-    "fotografos": "Νεόνυμφοι κρατιούνται από το χέρι μπροστά σε λευκό νησιώτικο εκκλησάκι",
-    "catering": "Καράφα με κόκκινο κρασί και κρυστάλλινα ποτήρια σε στρωμένο τραπέζι",
+    "fotografos": "Πρώτος χορός σε αίθουσα δεξίωσης μέσα σε καπνό ξηρού πάγου",
+    "catering": "Στρωμένο τραπέζι δεξίωσης με κρυστάλλινα ποτήρια και λευκά λινά",
     "live-mousiki": "Βιολί και λαούτο συνοδεύουν τους νεόνυμφους και τους καλεσμένους σε νησιώτικο γάμο",
     "bar": "Πρόποση με ποτήρια που τσουγκρίζουν σε εκδήλωση",
     "mousika-paixnidia-karaoke": "Κόσμος που χορεύει κάτω από κομφετί και μπαλόνια σε πάρτι",
@@ -503,36 +503,47 @@ def img_wh(path):
     try: return _PIL.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), path)).size
     except Exception: return None
 GAL_SIZES = "(max-width:640px) 100vw, (max-width:1100px) 50vw, 33vw"
+PHOTO_FOCUS = {  # landscape photos shown in portrait tiles: keep the subject in frame
+    "xiros-pagos-aithousa": "74% 50%", "dj-taratsa-akropoli": "78% 50%", "sikoma-gampros": "38% 50%",
+    "protos-xoros-spinthires": "60% 50%", "kyklikos-xoros": "45% 50%", "nyfi-pista-led": "52% 50%",
+}
 def photo(n, sizes=GAL_SIZES, alt=None, wide_px=None):
     """<picture> for img/photos/<n>: WebP 600w + full size, JPG fallback, lazy, Greek alt, cache-busted URLs."""
     wh = img_wh(f"img/photos/{n}.jpg") or (1000, 1000)
     dim = f' width="{wh[0]}" height="{wh[1]}"'
     return (f'<picture><source type="image/webp" srcset="{ver(f"img/photos/{n}-600.webp")} 600w, {ver(f"img/photos/{n}.webp")} {wh[0]}w" sizes="{sizes}">'
-            f'<img src="{ver(f"img/photos/{n}.jpg")}"{dim} alt="{esc(alt or PHOTOS[n])}" loading="lazy" decoding="async"></picture>')
+            f'<img src="{ver(f"img/photos/{n}.jpg")}"{dim} alt="{esc(alt or PHOTOS[n])}" loading="lazy" decoding="async"{f' style="object-position:{PHOTO_FOCUS[n]}"' if n in PHOTO_FOCUS else ""}></picture>')
 PAGE_PHOTOS = {  # photo strip under the text of a page
     "dj-ixitiki-kalypsi": ["pista-disco", "dj-rane-nyxta", "pista-kokkini", "dj-taratsa-akropoli"],
-    "fotismos": ["anthodesmi-mov", "nyfi-pista-led", "nyfi-omixli", "protos-xoros-mov"],
+    "fotismos": ["anthodesmi-mov", "pista-disco", "nyfi-omixli", "protos-xoros-mov"],
     "pyrotexnimata": ["protos-xoros-exo-spinthires", "spinthires-aspromavro", "katarraktis-zevgari", "xiros-pagos-aithousa"],
-    "enaeria-pyrotexnimata": ["enaeria-zevgari", "enaeria-nyfi", "enaeria-agkalia"],
+    "enaeria-pyrotexnimata": ["enaeria-zevgari", "enaeria-mple", "enaeria-agkalia"],
     "gamos": ["kyklikos-xoros", "sikoma-gampros", "nyfi-xoros-nyxta", "anthodesmi-roz"],
     "parti": ["nyfi-sikoma-disco", "pista-roz", "dj-taratsa-akropoli", "pista-kokkini"],
     "genethlia": ["dj-rane-nyxta", "led-tavani-anthodesmi", "protos-xoros-4-sintrivania"],
     "paidiko-parti": ["dj-paidiko"],
-    "vaftisi": ["sintrivania-tenta", "trapezi-gamou", "protos-xoros-aithousa-truss"],
+    "vaftisi": ["sintrivania-tenta", "trapezi-gamou", "teleti-vivlio"],
     "live-mousiki": ["pompi-nisi", "kyklikos-xoros"],
 }
 def photo_strip(slug, h="Από τις εκδηλώσεις μας"):
     ns = PAGE_PHOTOS.get(slug)
     if not ns: return ""
     figs = "".join(f'<figure>{photo(n)}</figure>' for n in ns)
-    return f'<section class="band"><div class="wrap"><div class="head"><h2>{h}</h2><p class="mute"><a href="portfolio.html">Δείτε όλες τις δουλειές μας →</a></p></div><div class="gal strip">{figs}</div></div></section>'
+    return f'<section class="band"><div class="wrap"><div class="head"><h2>{h}</h2><p class="mute"><a href="portfolio.html">Δείτε όλες τις δουλειές μας →</a></p></div><div class="gal strip n{len(ns)}">{figs}</div></div></section>'
 
 
+HERO_FOCUS = {  # object-position of the hero photo where the subject is off-centre
+    "pyrotexnimata": "55% 50%", "enaeria-pyrotexnimata": "50% 40%", "gamos": "62% 50%",
+    "live-mousiki": "50% 35%", "dj-ixitiki-kalypsi": "50% 55%", "diakosmisi": "50% 40%",
+    "ypiresies": "45% 55%", "genethlia": "60% 55%", "fotismos": "55% 50%", "parti": "45% 45%",
+    "fotografos": "70% 50%", "vaftisi": "50% 50%", "catering": "50% 40%", "mousika-paixnidia-karaoke": "60% 40%",
+}
 def svc_hero(slug, cr, h1, lead, quote_href="kratisi.html", alt=None):
     # one photo per service page: img/<slug>.jpg (replace the file to change the photo)
     a = esc(alt or HERO_ALT.get(slug) or h1)
     wh = img_wh(f"img/{slug}.jpg"); dim = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
-    im = f'<img src="{ver(f"img/{slug}.jpg")}"{dim} alt="{a}" fetchpriority="high">'
+    fp = HERO_FOCUS.get(slug, "50% 50%")
+    im = f'<img src="{ver(f"img/{slug}.jpg")}"{dim} alt="{a}" fetchpriority="high" style="object-position:{fp}">'
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"img/{slug}.webp")):
         im = f'<picture><source media="(max-width:900px)" type="image/webp" srcset="{ver(f"img/{slug}-m.webp")}"><source type="image/webp" srcset="{ver(f"img/{slug}.webp")}">{im}</picture>'
     return f'''<section class="hero sub"><div class="slides"><figure class="slide on">{im}</figure></div><div class="shade"></div>

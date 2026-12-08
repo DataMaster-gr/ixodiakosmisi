@@ -461,3 +461,9 @@ dm-contact .dmc-button.dmc-wide{margin-top:6px}
 dm-contact .dmc-done h2{font-size:clamp(22px,2.2vw,28px);margin:0 0 12px}
 dm-contact .dmc-status{color:var(--mute)}
 @media(max-width:640px){dm-contact .dmc-button.dmc-wide{width:100%;justify-content:center}}
+/* service/event heroes on desktop: photo in the right 64%, fading into the text side, so a 3:2 photo is barely cropped */
+@media(min-width:901px){.hero.sub .slides{left:auto;width:64%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36%);mask-image:linear-gradient(90deg,transparent 0,#000 36%)}.hero.sub .shade{background:linear-gradient(90deg,rgba(10,12,19,.55) 0%,rgba(10,12,19,0) 50%),linear-gradient(180deg,rgba(10,12,19,.3) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 72%,var(--bg) 100%)}}
+.gal.strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:900px){.gal.strip{grid-template-columns:repeat(4,minmax(0,1fr))}.gal.strip.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.gal.strip.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.gal.strip.n1{grid-template-columns:minmax(0,420px)}}
+@media(max-width:899px){.gal.strip.n1{grid-template-columns:1fr}}
+@media(max-width:899px){.gal.strip.n3 figure:first-child{grid-column:span 2;aspect-ratio:8/5}}
