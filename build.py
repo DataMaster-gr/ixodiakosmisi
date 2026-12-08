@@ -590,7 +590,7 @@ def build():
 <p class="mute">Διαθέτουμε ένα δίκτυο από έμπειρους DJs, όπου ο καθένας ξεχωρίζει στο δικό του μουσικό ύφος: από παραδοσιακά, νησιώτικα και λαϊκά γλέντια, μέχρι rock, 80s-90s disco, σύγχρονη ελληνική και ξένη pop, house, R&amp;B ή θεματικά πάρτι. Ανάλογα με το προφίλ των καλεσμένων σας και το στυλ της βραδιάς, επιλέγουμε μαζί τον κατάλληλο DJ που «μιλάει» τη δική σας μουσική γλώσσα — εξασφαλίζοντας ότι η πίστα θα μείνει γεμάτη από την αρχή μέχρι το τέλος.</p>
 <p style="margin-top:24px"><a class="btn btn-g" href="dj-ixitiki-kalypsi.html">{ic("head","")}Ήχος &amp; DJ</a></p></div></div></section>
 {steps_html()}
-<section class="band"><div class="wrap"><div class="head"><h2>Στιγμές που στήσαμε</h2><p class="mute">Πρώτοι χοροί, πυροτεχνήματα, ξηρός πάγος και πίστες που δεν άδειασαν. <a href="portfolio.html">Όλες οι δουλειές μας →</a></p></div>
+<section class="band"><div class="wrap"><div class="head"><h2>Στιγμές που δημιουργήσαμε</h2><p class="mute">Πρώτοι χοροί, πυροτεχνήματα, ξηρός πάγος και πίστες που δεν άδειασαν. <a href="portfolio.html">Όλες οι δουλειές μας →</a></p></div>
 <div class="gal strip">{"".join(f'<figure>{photo(n)}</figure>' for n in ["xiros-pagos-sikoma","katarraktis-zevgari","dj-rane-nyxta","enaeria-mple"])}</div></div></section>
 <section class="band"><div class="wrap"><div class="head"><h2>Έτοιμα πακέτα</h2><p class="mute">Ξεκινήστε από ένα πακέτο και προσαρμόστε το στην εκδήλωσή σας. <a href="paketa.html">Όλα τα πακέτα →</a></p></div>
 <div class="pk">{"".join(pk_card(p) for p in PACKAGES[:3])}</div></div></section>
