@@ -1,7 +1,17 @@
 {
   // mobile menu
   const b = document.querySelector('.burger'), n = document.getElementById('nav');
-  if (b && n) b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  if (b && n) b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o); document.body.classList.toggle('nav-open', o); });
+  // in the mobile menu «Υπηρεσίες» and «Εκδηλώσεις» fold open one at a time instead of listing everything
+  if (b && n) n.querySelectorAll('.dd>button').forEach(t => {
+    t.setAttribute('aria-expanded', 'false');
+    t.addEventListener('click', () => {
+      if (getComputedStyle(b).display === 'none') return;
+      const d = t.parentElement, o = !d.classList.contains('open');
+      n.querySelectorAll('.dd.open').forEach(x => { x.classList.remove('open'); x.firstElementChild.setAttribute('aria-expanded', 'false'); });
+      d.classList.toggle('open', o); t.setAttribute('aria-expanded', o);
+    });
+  });
 
   // seasonal banner: shows the block matching the current month (Dec-Jan Christmas, Mar-Apr Easter, May-Sep summer)
   const m = new Date().getMonth() + 1;
