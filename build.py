@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Static site generator for ΗΧΟΔΙΑΚΟΣΜΗΣΗ events. Run: python3 build.py <outdir>"""
-import json, sys, os, html
+import json, sys, os, html, re
 from datetime import date
 
 OUT = sys.argv[1]
@@ -618,6 +618,8 @@ def build():
     hero = body[a:b]; rest = body[b:]
     h1 = hero[hero.index('<h1>') + 4:hero.index('</h1>')]; la = hero.index('<p class="lead">'); lb = hero.index('</p>', la); lead = hero[la + 16:lb]
     car = hero.replace('<h1>' + h1 + '</h1>', '<h2>Στιγμές από τις εκδηλώσεις μας</h2>').replace(hero[la:lb], '<p class="lead">Κονσόλα, φώτα, στολισμένα τραπέζια και κόσμος που χορεύει. Μια μικρή γεύση από όσα στήνουμε σε κάθε γιορτή.').replace('fetchpriority="high"', 'loading="lazy"').replace('class="hero"', 'class="hero low"')
+    # carousel further down the page: photos only, no call/booking buttons (they repeat the hero's; Kostas 2026-12-10)
+    car = re.sub(r'<div class="row"><div class="ctas">.*?</div>\s*</div>', '', car, count=1, flags=re.S)
     cut = rest.index('<section class="band"', rest.index('class="facts"')); cut = rest.index('<section class="band"', cut + 10)
     SP = [(31,35,"#6fb6ff"),(27,31,"#ffffff"),(23,38,"#ffb070"),(19,34,"#6fb6ff"),(33,40,"#9d7bff"),(29,27,"#6fb6ff"),(15,36,"#ffffff"),(35,32,"#ffb070"),
           (68,35,"#6fb6ff"),(72,31,"#ffffff"),(76,38,"#ffb070"),(80,34,"#6fb6ff"),(66,40,"#9d7bff"),(70,27,"#6fb6ff"),(85,36,"#ffffff"),(64,32,"#ffb070")]
@@ -852,7 +854,7 @@ def build():
     blocks = ""
     for k,icn,name,head,txt,items in SEASONS:
         lis = "".join(f"<li><b>{x}</b></li>" for x in items.split(";"))
-        blocks += f'''<section class="band" id="{k}"><div class="wrap two" style="align-items:start"><div><div class="season" style="grid-template-columns:auto 1fr;margin-bottom:22px">{ic(icn,"")}<div><span class="tag">{name}</span><h2>{head}</h2></div></div><p class="lead">{txt}</p><a class="btn btn-p" href="epikoinonia.html">Κλείσε ημερομηνία</a></div><ul class="feat" style="grid-template-columns:1fr">{lis}</ul></div></section>'''
+        blocks += f'''<section class="band" id="{k}"><div class="wrap two" style="align-items:start"><div><div class="season" style="grid-template-columns:auto 1fr;margin-bottom:22px">{ic(icn,"")}<div><span class="tag">{name}</span><h2>{head}</h2></div></div><p class="lead">{txt}</p><a class="btn btn-p m-hide" href="epikoinonia.html">Κλείσε ημερομηνία</a></div><ul class="feat" style="grid-template-columns:1fr">{lis}</ul></div></section>'''
     body = f'''{svc_hero("epoxiaka", cr, "Χριστουγεννιάτικα πάρτι και εποχιακές εκδηλώσεις", "Χριστούγεννα, Πάσχα και καλοκαίρι: οι εποχές που η χαρά βγαίνει στον δρόμο. Δείτε τι ετοιμάζουμε για κάθε μία, και για την εταιρεία σας τη σελίδα <a href='etairikes-ekdiloseis.html'>εταιρικές εκδηλώσεις</a>.")}
 {PULSE}{draft("Η ενότητα ενημερώνεται ανά εποχή με banner, κείμενο και αντίστοιχο post στα social. Στην αρχική εμφανίζεται αυτόματα το banner της τρέχουσας εποχής.")}
 {blocks}{cta()}'''
