@@ -499,3 +499,5 @@ dm-contact .dmc-status{color:var(--mute)}
 @media(min-width:1921px){.hero:not(.sub) .car{right:calc((100% - 1800px) / 2 + 2%)}}
 .callbar{grid-template-columns:3fr 2fr}.callbar a{font-size:16px;font-weight:600;padding-block:14px}
 .callbar{background:#0a0c13}.callbar a+a{background:#0a0c13}
+/* phones: call/booking buttons live only in the fixed bottom bar (Κλήση + Κράτηση), none inside the page content (Kostas 2026-12-10) */
+@media(max-width:700px){.ctas,.m-hide{display:none!important}.band.cta .lead{margin-bottom:0}}
