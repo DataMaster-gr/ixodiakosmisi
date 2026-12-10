@@ -2,13 +2,13 @@
 // The visitor's scroll drives it. It opens on "WELCOME / Καλώς ήλθατε" over the dimmed background, with a clear scroll cue.
 // On the first scroll the words crumble into dust that drifts away; the background comes up, the headphones settle in, the
 // electric pulse (the moving cardiogram of divider D, canvas.ecg-pulse, drawn by main.js on a permanent loop) lights up
-// behind the headphones, the sparks flicker on, EVENTS lights up, the name is written in from left to right, one soft flash,
+// behind the headphones, the sparks flicker on, EVENTS lights up, the name is written in from left to right,
 // then the headline and buttons. Scrolling back up plays it backwards. The static cardiograms of the picture are not used.
 {
   const sec = document.querySelector('.lg3');
   if (sec && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const stage = sec.querySelector('.lgm-stage'), frame = sec.querySelector('.lgm-frame'), q = s => sec.querySelector(s);
-    const plate = q('.lgm-plate'), glow = q('.lgm-glow'), scrim = q('.lgm-scrim'), txt = q('.lgm-copy'), hint = q('.lg3-hint');
+    const plate = q('.lgm-plate'), scrim = q('.lgm-scrim'), txt = q('.lgm-copy'), hint = q('.lg3-hint');
     const hp = q('.lg2-hp'), ev = q('.lg2-ev'), sp = q('.lg2-sp'), name = q('.lg2-tx'), pulse = q('.lg3-pulse'), wc = q('.lg3-welcome');
     const hd = document.querySelector('header'); const navh = () => { if (hd) sec.style.setProperty('--navh', hd.offsetHeight + 'px'); }; navh(); addEventListener('resize', navh);
     sec.classList.add('js');
@@ -115,9 +115,7 @@
       const n = inOut(seg(p, 0.56, 0.78)), edge = (n * 130 - 15).toFixed(1);
       name.style.webkitMaskImage = name.style.maskImage = 'linear-gradient(90deg,#000 ' + edge + '%,transparent ' + (+edge + 15) + '%)';
       name.style.opacity = seg(p, 0.56, 0.6); name.style.transform = 'translateY(' + ((1 - outCubic(seg(p, 0.56, 0.78))) * 10).toFixed(1) + '%)';
-      // 5. one soft flash
-      const f = seg(p, 0.76, 0.9); glow.style.opacity = (Math.sin(f * Math.PI) * 0.6).toFixed(3);
-      // 6. headline and buttons
+      // 5. headline and buttons
       const c = seg(p, 0.86, 0.97); txt.style.opacity = c; scrim.style.opacity = c; txt.style.transform = 'translateY(' + ((1 - c) * 18).toFixed(1) + 'px)'; txt.style.pointerEvents = c > 0.6 ? 'auto' : 'none';
     };
     const read = () => { const r = sec.getBoundingClientRect(), top = parseFloat(getComputedStyle(stage).top) || 0; p = clamp(clamp((top - r.top) / Math.max(1, r.height - stage.offsetHeight)) / 0.92); };

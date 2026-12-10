@@ -659,12 +659,12 @@ def build():
     # without the picture's static cardiograms (side waves and inner wave): the electric pulse of divider D runs behind the
     # headphones on a permanent loop instead (canvas.ecg-pulse, drawn by main.js), so the page has no divider D/C under the hero.
     # Opens on "WELCOME / Καλώς ήλθατε" that crumbles into dust on scroll, with a clear scroll cue. js/logomotion3.js,
-    # "Logo intro on scroll" block in css/style.css. Rollback = delete this block, that file and that CSS block.
+    # "Logo intro on scroll" block in css/style.css. No soft glow flash inside the headphones (Kostas 2026-12-10). Rollback = delete this block, that file and that CSS block.
     layers3 = "".join(f'<img class="lgm-l lg2-{k}" src="{ver(f'img/hero-motion2/{k}.webp')}" width="{w}" height="{h}" alt="" style="left:{x}%;top:{y}%;width:{wd}%">' for k, x, y, wd, w, h in LY2 if k not in ("wi", "wl", "wr"))
     lg3 = f'''<section class="lgm lg2 lg3"><div class="lgm-stage"><div class="lgm-frame">
 <img class="lgm-plate" src="{ver("img/hero-motion2/plate.jpg")}" width="2212" height="1420" alt="">
 <img class="lgm-final" src="{ver("img/hero-motion2/final.jpg")}" width="2212" height="1420" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" fetchpriority="high">
-<div class="lgm-glow"></div><canvas class="lg3-pulse ecg-pulse" data-beats=".1:.72,.19:1,.5:.36,.81:1,.9:.72" data-spf=".2" data-amp=".13" data-y=".437" data-x0=".03" data-x1=".97" data-gap=".5" data-lw="auto" aria-hidden="true"></canvas>{layers3}</div>
+<canvas class="lg3-pulse ecg-pulse" data-beats=".1:.72,.19:1,.5:.36,.81:1,.9:.72" data-spf=".2" data-amp=".13" data-y=".437" data-x0=".03" data-x1=".97" data-gap=".5" data-lw="auto" aria-hidden="true"></canvas>{layers3}</div>
 <canvas class="lg3-welcome" aria-hidden="true"></canvas>
 <div class="lg3-hint" aria-hidden="true"><span class="lg3-mouse"><i></i></span><b>Κάντε scroll</b><span class="lg3-chev"><i></i><i></i></span></div>
 <div class="lgm-scrim"></div>
