@@ -91,43 +91,6 @@
       wx.globalAlpha = 1; wx.globalCompositeOperation = 'source-over';
     };
 
-    // ---- stars (only with ?stars, for comparison): drawn, not a picture. Fine points and a few four-point sparkles
-    // around the headphones, each one coming on at its own moment of the scroll and twinkling slowly after that ----
-    const sc = q('.lg3-stars'), STARS = /[?&]stars\b/.test(location.search) && sc;
-    let sx = null, SW = 0, SH = 0, sdpr = 1, field = [];
-    if (STARS) {
-      sec.classList.add('stars'); sx = sc.getContext('2d');
-      // fixed layout in frame fractions, kept out of the headphones, EVENTS and the name
-      const keep = (x, y) => !(x > 0.29 && x < 0.71 && y > 0.17 && y < 0.6) && !(y > 0.58 && y < 0.75 && x > 0.1 && x < 0.9);
-      for (let i = 0, n = 0; n < 64 && i < 2000; i++) {
-        const x = 0.04 + rnd(i, 7) * 0.92, y = 0.1 + rnd(i, 8) * 0.8; if (!keep(x, y)) continue;
-        const big = n % 9 === 0;
-        field.push({x, y, big, r: big ? 6 + rnd(i, 9) * 5 : 0.5 + rnd(i, 9) * 0.9, on: rnd(i, 10) * 0.85, ph: rnd(i, 11) * 6.283,
-          sp: 0.5 + rnd(i, 12) * 1.1, c: ['#ffffff', '#dfe9ff', '#a9c6ff'][Math.floor(rnd(i, 13) * 3)]});
-        n++;
-      }
-    }
-    const sizeStars = () => { if (!STARS) return; const r = sc.getBoundingClientRect(); sdpr = Math.min(devicePixelRatio || 1, 2); SW = r.width; SH = r.height; sc.width = SW * sdpr; sc.height = SH * sdpr; };
-    const sparkle = (x, y, r) => {   // four thin rays with a tapered waist, and a small round core
-      sx.beginPath();
-      for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2, b = a + Math.PI / 4, w = r * 0.13;
-        sx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); sx.lineTo(x + Math.cos(b) * w, y + Math.sin(b) * w); }
-      sx.closePath(); sx.fill(); sx.beginPath(); sx.arc(x, y, r * 0.16, 0, 6.283); sx.fill();
-    };
-    const stars = (s, t) => {
-      if (!STARS) return;
-      sx.setTransform(1, 0, 0, 1, 0, 0); sx.clearRect(0, 0, sc.width, sc.height); if (s <= 0) return;
-      sx.setTransform(sdpr, 0, 0, sdpr, 0, 0); const k = Math.max(0.55, Math.min(1, SW / 1100));
-      for (const st of field) {
-        const a = clamp((s - st.on) / 0.15); if (a <= 0) continue;
-        const tw = 0.55 + 0.45 * Math.sin(t * st.sp + st.ph);
-        sx.globalAlpha = a * (st.big ? 0.5 + 0.5 * tw : 0.35 + 0.65 * tw); sx.fillStyle = st.c;
-        if (st.big) sparkle(st.x * SW, st.y * SH, st.r * k * (0.8 + 0.2 * tw));
-        else { sx.beginPath(); sx.arc(st.x * SW, st.y * SH, st.r * Math.max(0.8, k), 0, 6.283); sx.fill(); }
-      }
-      sx.globalAlpha = 1;
-    };
-
     const clamp = v => Math.max(0, Math.min(1, v)), seg = (p, a, b) => clamp((p - a) / (b - a));
     const outCubic = t => 1 - Math.pow(1 - t, 3), outBack = t => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2), inOut = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     const flick = (p, a, b, seed) => { const t = seg(p, a, b); if (t <= 0) return 0; if (t >= 1) return 1; const n = Math.sin((t * 9 + seed) * 6.283) * .5 + .5; return n < t * 1.15 ? 1 : 0.12; };
@@ -144,7 +107,6 @@
       hp.style.transform = 'translateY(' + ((outBack(d) - 1) * 28).toFixed(2) + '%) scale(' + (1.08 - 0.08 * outCubic(d)).toFixed(3) + ')';
       // 2. the electric pulse comes on behind them (it keeps running from here on)
       pulse.style.opacity = flick(p, 0.38, 0.52, 0.21);
-      stars(seg(p, 0.42, 0.66), t);
       // 3. EVENTS lights up
       const e = seg(p, 0.5, 0.62);
       ev.style.opacity = flick(p, 0.5, 0.62, 0.8) * e; ev.style.transform = 'translateY(' + ((1 - outCubic(e)) * 30).toFixed(1) + '%)';
@@ -155,10 +117,14 @@
       // 5. headline and buttons
       const c = seg(p, 0.86, 0.97); txt.style.opacity = c; scrim.style.opacity = c; txt.style.transform = 'translateY(' + ((1 - c) * 18).toFixed(1) + 'px)'; txt.style.pointerEvents = c > 0.6 ? 'auto' : 'none';
     };
-    const read = () => { const r = sec.getBoundingClientRect(), top = parseFloat(getComputedStyle(stage).top) || 0; p = clamp(clamp((top - r.top) / Math.max(1, r.height - stage.offsetHeight)) / 0.92); };
+    // less scrolling after the headphones have settled (Kostas 2026-12-10): the section is shorter (css .lg3.js height),
+    // and this keeps the first stretch (welcome to headphones, up to p = 0.42) as long as before in pixels,
+    // so only the stretch from EVENTS to the headline and buttons gets shorter
+    const K = 0.855, P1 = 0.42, Q1 = P1 / K, tl = s => s < Q1 ? s * K : P1 + (s - Q1) / (1 - Q1) * (1 - P1);
+    const read = () => { const r = sec.getBoundingClientRect(), top = parseFloat(getComputedStyle(stage).top) || 0; p = tl(clamp(clamp((top - r.top) / Math.max(1, r.height - stage.offsetHeight)) / 0.92)); };
     const loop = now => { read(); draw(now); if (vis) raf = requestAnimationFrame(loop); };
     new IntersectionObserver(es => { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(loop); }).observe(sec);
-    const relayout = () => { fit(); build(); sizeStars(); lastD = -1; read(); draw(performance.now()); };
+    const relayout = () => { fit(); build(); lastD = -1; read(); draw(performance.now()); };
     fit(); new ResizeObserver(relayout).observe(stage);
     // the words are drawn with the web fonts: draw them again once the fonts are in
     if (document.fonts) document.fonts.ready.then(relayout);
