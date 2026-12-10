@@ -217,8 +217,8 @@ p{margin:0 0 1em}
 .pk li{font-size:16px;color:#d9d5ce;padding:11px 0;border-bottom:1px solid var(--line)}
 .pk .btn{margin-top:auto}
 /* packages page: all 5 cards on one row on desktop, 3+2 / 2 / 1 below */
-@media(min-width:1180px){.pk.pk5{grid-template-columns:repeat(5,minmax(0,1fr))}.pk.pk5 article{padding:32px 22px 26px}.pk.pk5 h3{font-size:clamp(22px,1.75vw,27px)}.pk.pk5 li{font-size:15px;padding:10px 0}.pk.pk5 .btn{padding-inline:14px;justify-content:center;text-align:center}}
-@media(min-width:900px) and (max-width:1179px){.pk.pk5{grid-template-columns:repeat(6,minmax(0,1fr))}.pk.pk5 article{grid-column:span 2}.pk.pk5 article:nth-child(4),.pk.pk5 article:nth-child(5){grid-column:span 3}}
+@media(min-width:1280px){.pk.pk5{grid-template-columns:repeat(5,minmax(0,1fr))}.pk.pk5 article{padding:32px 22px 26px}.pk.pk5 h3{font-size:clamp(22px,1.75vw,27px)}.pk.pk5 li{font-size:15px;padding:10px 0}.pk.pk5 .btn{padding-inline:14px;justify-content:center;text-align:center}}
+@media(min-width:900px) and (max-width:1279px){.pk.pk5{grid-template-columns:repeat(6,minmax(0,1fr))}.pk.pk5 article{grid-column:span 2}.pk.pk5 article:nth-child(4),.pk.pk5 article:nth-child(5){grid-column:span 3}}
 
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
@@ -482,3 +482,20 @@ dm-contact .dmc-status{color:var(--mute)}
 @media(min-width:900px){.gal.strip{grid-template-columns:repeat(4,minmax(0,1fr))}.gal.strip.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.gal.strip.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.gal.strip.n1{grid-template-columns:minmax(0,420px)}}
 @media(max-width:899px){.gal.strip.n1{grid-template-columns:1fr}}
 @media(max-width:899px){.gal.strip.n3 figure:first-child{grid-column:span 2;aspect-ratio:8/5}}
+/* Short screens in landscape (phones turned sideways): slimmer header with the call button in it instead of the bottom call bar,
+   and heroes whose picture leaves room for the headline */
+@media(max-height:500px) and (orientation:landscape){.top .wrap{height:56px}.brand img{height:46px}.top .wrap>.btn{display:inline-flex;margin-left:auto;order:2}.top .wrap>.burger{margin-left:12px;order:3}.nav{max-height:calc(100svh - 57px)}.callbar{display:none!important}body{padding-bottom:0}.slides,.car{aspect-ratio:auto!important;height:50svh}.shade{padding-bottom:0!important;height:50svh}.hero h1,.hero.sub h1{font-size:30px;max-width:24ch}.hero .in{padding-top:6px}.hero.sub .crumbs{margin-bottom:10px}.lgm.js .lgm-copy{padding-bottom:12px}.lgm-copy h1{font-size:22px;margin-bottom:8px}.lgm-copy .ctas .btn{padding-block:9px}.lg3.js .lg3-hint{bottom:12px}}
+.lgm.tight .lgm-copy .lead{display:none}
+@media(max-width:1260px){.nav .dd>button{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;padding:12px 12px;font-size:16px;color:var(--ink)}.nav>a{padding:12px 12px;font-size:16px}.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd-menu{display:none}.dd.open .dd-menu{display:grid;padding-bottom:8px}.dd.open>button{color:var(--gold)}.nav .dd+.dd,.nav .dd+a,.nav>a+a,.nav>a+.dd{border-top:1px solid var(--line)}body.nav-open .callbar{display:none}}
+/* screen-size fixes (audit 2026-12-09) */
+@media(max-width:400px){.facts{grid-template-columns:1fr}.facts li{display:flex;align-items:baseline;gap:16px;padding:14px 0 0}.facts b{flex:none;min-width:58px;margin:0}}
+@media(min-width:620px){.grid:has(>:nth-child(4):last-child),.grid:has(>:nth-child(8):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.grid:has(>:nth-child(4):last-child),.grid:has(>:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:700px){.pk:not(.pk5):has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:640px) and (max-width:899px){.pk.pk5 article:last-child{grid-column:1/-1}}
+@media(min-width:1921px){.hero:not(.sub) .slide .main{right:calc((100% - 1800px) / 2)}.hero:not(.sub) .slide .fit{right:calc((100% - 1800px) / 2 + 4%)}}
+@media(max-width:700px){.leds{height:84px}.ecg{height:90px}}
+.legal a{display:inline-block;padding:8px 0}.crumbs a{display:inline-block;padding:4px 0}
+@media(min-width:1921px){.hero:not(.sub) .car{right:calc((100% - 1800px) / 2 + 2%)}}
+.callbar{grid-template-columns:3fr 2fr}.callbar a{font-size:16px;font-weight:600;padding-block:14px}
+.callbar{background:#0a0c13}.callbar a+a{background:#0a0c13}

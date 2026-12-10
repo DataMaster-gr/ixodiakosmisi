@@ -15,13 +15,22 @@
     const AR = 1106 / 710;
     // the picture: same placement as index-logo2 (middle of the stage, at most 1250px wide, edges fading into the stage colour)
     const fit = () => {
-      const sw = stage.clientWidth, sh = stage.clientHeight, ch = txt.offsetHeight;
-      const w = Math.min(sw / 0.8, Math.max(sw, (sh - ch * 0.5) * AR * 0.92), 1250, sh * AR * 0.92 > sw ? sw / 0.8 : 1250), h = w / AR;
+      const sw = stage.clientWidth, sh = stage.clientHeight;
+      // the drawing (sparks down to the bottom of the name) spans about 18% to 72% of the picture's height and has to stay above
+      // the headline and buttons; on short screens the picture shrinks for that, and if it would get too small the lead text is dropped
+      const free = ch => Math.min(sw / 0.8, Math.max(sw, (sh - ch * 0.5) * AR * 0.92), 1250, sh * AR * 0.92 > sw ? sw / 0.8 : 1250);
+      const size = ch => Math.min(free(ch), (sh - ch - 18) / 0.54 * AR);
+      sec.classList.remove('tight');
+      let ch = txt.offsetHeight, w = size(ch);
+      if (w < free(ch) * 0.85) { sec.classList.add('tight'); ch = txt.offsetHeight; w = size(ch); }
+      w = Math.max(w, Math.min(sw, 1250) * 0.42); const h = w / AR;
       const top = h < sh ? (sh - h) * 0.3 : -(h - sh) * 0.3;
       const fx = w > sw + 4 ? '' : 'linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%),';
       frame.style.webkitMaskImage = frame.style.maskImage = fx + 'linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)';
       frame.style.webkitMaskComposite = 'source-in'; frame.style.maskComposite = 'intersect';
-      const lift = Math.max(0, Math.min(top + h * 0.74 - (sh - ch - 8), top + h * 0.18));
+      // on screens wider than the picture its own background would show as a faint box: that layer alone fades out round
+      plate.style.webkitMaskImage = plate.style.maskImage = fx ? 'radial-gradient(ellipse 50% 50% at 50% 48%,#000 35%,transparent 95%)' : '';
+      const lift = Math.max(0, Math.min(top + h * 0.74 - (sh - ch - 16), top + h * 0.18));
       frame.style.width = w + 'px'; frame.style.left = ((sw - w) / 2) + 'px'; frame.style.top = (top - lift) + 'px';
       scrim.style.height = Math.min(sh, ch + 24) + 'px';
     };
