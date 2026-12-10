@@ -366,7 +366,7 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 .lg2.js .lgm-final{opacity:0}
 .lg2-hp{transform-origin:50% 60%}.lg2-wi{transform-origin:50% 55%}.lg2-wl{transform-origin:100% 50%}.lg2-wr{transform-origin:0 50%}.lg2-tx{transform-origin:50% 100%}
 /* Logo intro on scroll (index-logo3.html): welcome words that turn to dust, pulse behind the headphones; js/logomotion3.js */
-.lg3.js{height:440svh}
+.lg3.js{height:391svh}
 .lg3-pulse,.lg3-welcome,.lg3-hint{display:none}
 .lg3.js .lg3-pulse{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
 .lg3.js .lg3-welcome{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
@@ -379,7 +379,7 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 .lg3-chev i+i{animation-delay:.2s}
 @keyframes lg3wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:0}}
 @keyframes lg3chev{0%,100%{opacity:.2;transform:translateY(-3px) rotate(45deg)}50%{opacity:1;transform:translateY(3px) rotate(45deg)}}
-@media(max-width:700px){.lg3.js{height:380svh}.lg3.js .lg3-hint{bottom:96px}.lg3-hint b{font-size:12px}}
+@media(max-width:700px){.lg3.js{height:339svh}.lg3.js .lg3-hint{bottom:96px}.lg3-hint b{font-size:12px}}
 
 /* Online booking page (kratisi.html) */
 .bk{max-width:900px}

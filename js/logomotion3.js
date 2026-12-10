@@ -2,14 +2,14 @@
 // The visitor's scroll drives it. It opens on "WELCOME / Καλώς ήλθατε" over the dimmed background, with a clear scroll cue.
 // On the first scroll the words crumble into dust that drifts away; the background comes up, the headphones settle in, the
 // electric pulse (the moving cardiogram of divider D, canvas.ecg-pulse, drawn by main.js on a permanent loop) lights up
-// behind the headphones, the sparks flicker on, EVENTS lights up, the name is written in from left to right, one soft flash,
+// behind the headphones, EVENTS lights up, the name is written in from left to right,
 // then the headline and buttons. Scrolling back up plays it backwards. The static cardiograms of the picture are not used.
 {
   const sec = document.querySelector('.lg3');
   if (sec && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const stage = sec.querySelector('.lgm-stage'), frame = sec.querySelector('.lgm-frame'), q = s => sec.querySelector(s);
-    const plate = q('.lgm-plate'), glow = q('.lgm-glow'), scrim = q('.lgm-scrim'), txt = q('.lgm-copy'), hint = q('.lg3-hint');
-    const hp = q('.lg2-hp'), ev = q('.lg2-ev'), sp = q('.lg2-sp'), name = q('.lg2-tx'), pulse = q('.lg3-pulse'), wc = q('.lg3-welcome');
+    const plate = q('.lgm-plate'), scrim = q('.lgm-scrim'), txt = q('.lgm-copy'), hint = q('.lg3-hint');
+    const hp = q('.lg2-hp'), ev = q('.lg2-ev'), name = q('.lg2-tx'), pulse = q('.lg3-pulse'), wc = q('.lg3-welcome');
     const hd = document.querySelector('header'); const navh = () => { if (hd) sec.style.setProperty('--navh', hd.offsetHeight + 'px'); }; navh(); addEventListener('resize', navh);
     sec.classList.add('js');
     const AR = 1106 / 710;
@@ -116,7 +116,6 @@
       hp.style.transform = 'translateY(' + ((outBack(d) - 1) * 28).toFixed(2) + '%) scale(' + (1.08 - 0.08 * outCubic(d)).toFixed(3) + ')';
       // 2. the electric pulse comes on behind them (it keeps running from here on)
       pulse.style.opacity = flick(p, 0.38, 0.52, 0.21);
-      sp.style.opacity = (flick(p, 0.44, 0.62, 0.31) * (0.85 + 0.15 * Math.sin(t * 6))).toFixed(3);
       // 3. EVENTS lights up
       const e = seg(p, 0.5, 0.62);
       ev.style.opacity = flick(p, 0.5, 0.62, 0.8) * e; ev.style.transform = 'translateY(' + ((1 - outCubic(e)) * 30).toFixed(1) + '%)';
@@ -124,12 +123,14 @@
       const n = inOut(seg(p, 0.56, 0.78)), edge = (n * 130 - 15).toFixed(1);
       name.style.webkitMaskImage = name.style.maskImage = 'linear-gradient(90deg,#000 ' + edge + '%,transparent ' + (+edge + 15) + '%)';
       name.style.opacity = seg(p, 0.56, 0.6); name.style.transform = 'translateY(' + ((1 - outCubic(seg(p, 0.56, 0.78))) * 10).toFixed(1) + '%)';
-      // 5. one soft flash
-      const f = seg(p, 0.76, 0.9); glow.style.opacity = (Math.sin(f * Math.PI) * 0.6).toFixed(3);
-      // 6. headline and buttons
+      // 5. headline and buttons
       const c = seg(p, 0.86, 0.97); txt.style.opacity = c; scrim.style.opacity = c; txt.style.transform = 'translateY(' + ((1 - c) * 18).toFixed(1) + 'px)'; txt.style.pointerEvents = c > 0.6 ? 'auto' : 'none';
     };
-    const read = () => { const r = sec.getBoundingClientRect(), top = parseFloat(getComputedStyle(stage).top) || 0; p = clamp(clamp((top - r.top) / Math.max(1, r.height - stage.offsetHeight)) / 0.92); };
+    // less scrolling after the headphones have settled (Kostas 2026-12-10): the section is shorter (css .lg3.js height),
+    // and this keeps the first stretch (welcome to headphones, up to p = 0.42) as long as before in pixels,
+    // so only the stretch from EVENTS to the headline and buttons gets shorter
+    const K = 0.855, P1 = 0.42, Q1 = P1 / K, tl = s => s < Q1 ? s * K : P1 + (s - Q1) / (1 - Q1) * (1 - P1);
+    const read = () => { const r = sec.getBoundingClientRect(), top = parseFloat(getComputedStyle(stage).top) || 0; p = tl(clamp(clamp((top - r.top) / Math.max(1, r.height - stage.offsetHeight)) / 0.92)); };
     const loop = now => { read(); draw(now); if (vis) raf = requestAnimationFrame(loop); };
     new IntersectionObserver(es => { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(loop); }).observe(sec);
     const relayout = () => { fit(); build(); lastD = -1; read(); draw(performance.now()); };
