@@ -81,6 +81,9 @@ PULSE_LEDS = '<div class="leds" aria-hidden="true"><canvas></canvas></div>'   # 
 PULSE_SPEC = '<div class="spec" aria-hidden="true"><canvas></canvas></div>'   # variation B
 PULSE_ECG = '<div class="ecg" aria-hidden="true"><canvas></canvas></div>'   # variation D: electric heart-pulse signal
 PULSE = PULSE_LEDS   # variation C (chosen)
+# Petrol theme (index-petrol.html): a still line with one heartbeat, the cardiogram of the new logo. Styles: .pdiv in css/petrol.css.
+PETROL_DIVIDER = ('<div class="pdiv" aria-hidden="true"><i></i><svg viewBox="0 0 363 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'
+                  '<path d="M0 40H60l10-9 9 9h26l11-30 16 62 12-32h30l12-34 17 66 12-32h28l9-9 10 9h26l11-30 16 62 12-32h36" opacity=".9"/></svg><i></i></div>')
 
 # ---------------- content ----------------
 EVENTS = [("Βαφτίσεις", "vaftisi.html"), ("Παιδικά πάρτι", "paidiko-parti.html"), ("Γάμοι", "gamos.html"), ("Εταιρικά events", "etairikes-ekdiloseis.html"), ("Εγκαίνια", "etairikes-ekdiloseis.html"), ("Gender reveal", "gender-reveal.html"), ("Γενέθλια", "genethlia.html"), ("Πάρτι", "parti.html"), ("Εκδηλώσεις συλλόγων & σχολείων", "ekdiloseis-syllogon-sxoleion.html")]
@@ -308,12 +311,18 @@ ANALYTICS = """<script>
 
 def esc(s): return html.escape(s, quote=True)
 
-def nav(cur):
+# Logo per theme. None = the current site; "petrol" = the new brand of 2026-12-13 (test page index-petrol.html).
+NAV_LOGO = {None: '<img src="img/logo-mark.webp" srcset="img/logo-mark-240.webp 240w, img/logo-mark-360.webp 360w, img/logo-mark.webp 484w" sizes="115px" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="484" height="312">',
+            "petrol": '<img src="img/brand/logo-horizontal.svg" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="1002" height="146">'}
+FOOT_LOGO = {None: '<img src="img/logo-mark.webp" srcset="img/logo-mark-240.webp 240w, img/logo-mark-360.webp 360w, img/logo-mark.webp 484w" sizes="202px" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="484" height="312" loading="lazy">',
+             "petrol": '<img src="img/brand/logo-stacked-tagline.svg" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events. Styled to wow, tuned to move" width="476" height="327" loading="lazy">'}
+
+def nav(cur, theme=None):
     sv = "".join(f'<a href="{s["slug"]}.html"{" aria-current=page" if cur==s["slug"] else ""}>{s["name"]}</a>' for s in SERVICES) + f'<a href="gender-reveal.html"{" aria-current=page" if cur=="gender-reveal" else ""}>Gender reveal</a>' + f'<a href="epoxiaka.html"{" aria-current=page" if cur=="epoxiaka" else ""}>Εποχιακά</a>'
     def a(h, t, k): return f'<a href="{h}"{" aria-current=page" if cur==k else ""}>{t}</a>'
     ev = "".join(a(e["slug"]+".html", e["nav"], e["slug"]) for e in EVENT_PAGES) + a("gender-reveal.html", "Gender reveal", "gender-reveal")
     return f'''<header class="top"><div class="wrap">
-<a class="brand" href="{HOME}" aria-label="{NAME} αρχική"><img src="img/logo-mark.webp" srcset="img/logo-mark-240.webp 240w, img/logo-mark-360.webp 360w, img/logo-mark.webp 484w" sizes="115px" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="484" height="312"></a>
+<a class="brand" href="{HOME}" aria-label="{NAME} αρχική">{NAV_LOGO.get(theme, NAV_LOGO[None])}</a>
 <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Μενού">{ic("menu","")}</button>
 <nav class="nav" id="nav" aria-label="Κύριο μενού">{a(HOME,"Αρχική","index")}
 <div class="dd"><button type="button" aria-haspopup="true">Υπηρεσίες ▾</button><div class="dd-menu"><a href="ypiresies.html"{" aria-current=page" if cur=="ypiresies" else ""}>Όλες οι υπηρεσίες</a>{sv}</div></div>
@@ -322,10 +331,10 @@ def nav(cur):
 <a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a>
 </div></header>'''
 
-def footer():
+def footer(theme=None):
     sv = "".join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES[:6])
     return f'''<footer class="foot band"><div class="wrap">
-<div><div class="brand flogo"><img src="img/logo-mark.webp" srcset="img/logo-mark-240.webp 240w, img/logo-mark-360.webp 360w, img/logo-mark.webp 484w" sizes="202px" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="484" height="312" loading="lazy"></div><p>{TAGLINE}</p>
+<div><div class="brand flogo">{FOOT_LOGO.get(theme, FOOT_LOGO[None])}</div><p>{TAGLINE}</p>
 <div class="soc"><a href="{IG}" rel="noopener" aria-label="Instagram" title="Instagram">{ic("ig","")}</a><a href="{TT}" rel="noopener" aria-label="TikTok" title="TikTok">{ic("tt","")}</a><a href="{FB}" rel="noopener" aria-label="Facebook" title="Facebook">{ic("fb","")}</a></div></div>
 <div><h4>Υπηρεσίες</h4><ul>{sv}<li><a href="ypiresies.html">Όλες οι υπηρεσίες</a></li></ul></div>
 <div><h4>Η εταιρεία</h4><ul><li><a href="kratisi.html">Κράτηση online</a></li><li><a href="paketa.html">Πακέτα</a></li><li><a href="portfolio.html">Δουλειές μας</a></li><li><a href="asfaleia.html">Ασφάλεια</a></li><li><a href="epoxiaka.html">Εποχιακά</a></li><li><a href="gender-reveal.html">Gender reveal</a></li></ul></div>
@@ -365,14 +374,19 @@ FONT_PRELOAD = ('<link rel="preload" href="fonts/inter-tight-greek.woff2" as="fo
 HERO_PRELOAD = ('<link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-banner-m-760.webp 760w, img/hero-banner-m.webp 900w" imagesizes="100vw" media="(max-width:900px)" fetchpriority="high">'
                 '<link rel="preload" as="image" type="image/webp" href="img/hero-banner.webp" media="(min-width:901px)" fetchpriority="high">\n')
 
-def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots=None, og="og.jpg", sitemap=True, head=""):
+def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots=None, og="og.jpg", sitemap=True, head="", theme=None):
     cf = canon_fn or fn
     ld = list(ld)
     if BUSINESS not in ld: ld.insert(0, BUSINESS)
     canon = BASE + "/" + ("" if cf == "index.html" else cf)
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+    petrol = theme == "petrol"
+    icons = ('<link rel="icon" href="img/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/brand/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">' if petrol else
+             '<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">')
+    fonts = '<link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>\n' if petrol else FONT_PRELOAD
+    css = f'<link rel="stylesheet" href="{ver("css/style.css")}">' + (f'<link rel="stylesheet" href="{ver("css/petrol.css")}">' if petrol else "")
     doc = f'''<!doctype html>
-<html lang="el">
+<html lang="el"{' class="petrol"' if petrol else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -380,21 +394,21 @@ def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">{'<meta name="robots" content="noindex">' if NOINDEX_ALL else (f'<meta name="robots" content="{robots}">' if robots else "")}
-<meta name="theme-color" content="#0a0c13">
+<meta name="theme-color" content="{"#0C4B55" if petrol else "#0a0c13"}">
 <meta property="og:type" content="website"><meta property="og:locale" content="el_GR"><meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/img/{og}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-{head}{FONT_PRELOAD}<link rel="stylesheet" href="{ver("css/style.css")}">
+{icons}
+{head}{fonts}{css}
 {lds}
 </head>
 <body>
 <a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
-{nav(cur)}
+{nav(cur, theme)}
 <main id="main">
 {body}
 </main>
-{footer()}
+{footer(theme)}
 <script src="{ver("js/consent.js")}" defer></script>
 <script src="{ver("js/main.js")}" defer></script>{extra}
 </body>
@@ -656,6 +670,17 @@ def build():
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div></div></section>'''
     page("index-logo2.html", "Δοκιμή: λιτό λογότυπο | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με λιτή κίνηση του λογότυπου.",
          lg2 + (rest[:cut] + car + rest[cut:]).replace(PULSE, PULSE_ECG), [], "index", extra=f'<script src="{ver("js/logomotion2.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
+
+    # HOME, TEST VARIATION "PETROL" (index-petrol.html), Kostas 2026-12-13: the normal home (same layout and texts) wearing the new
+    # brand: petrol background, new logo in header and footer, Manrope type, Poiret One tagline. theme="petrol" in page() adds
+    # css/petrol.css (all the colours and type live there) and the new favicon. The first carousel slide (old logo banner) becomes
+    # the new logo on plain petrol; the LED divider becomes the logo's cardiogram line. Rollback: see the top of css/petrol.css.
+    pet = body
+    a0, a1 = pet.index('<figure class="slide on"'), pet.index('<figure class="slide" aria-roledescription="slide" aria-label="2 από 5">')
+    pet = pet[:a0] + f'<figure class="slide on pbrand" aria-roledescription="slide" aria-label="1 από 5"><img src="{ver("img/brand/logo-stacked-tagline.svg")}" width="476" height="327" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events. Styled to wow, tuned to move" fetchpriority="high"></figure>\n' + pet[a1:]
+    pet = pet.replace(PULSE, PETROL_DIVIDER, 1)
+    page("index-petrol.html", "Δοκιμή: νέα ταυτότητα (petrol) | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με τη νέα εταιρική ταυτότητα: λογότυπο, χρώματα και γραμματοσειρές.",
+         pet, [], "index", canon_fn="index.html", robots="noindex", sitemap=False, theme="petrol")
 
     # HOME, TEST VARIATION: logo intro driven by scroll (index-logo3.html), Kostas 2026-12-08. Parts and placement of index-logo2,
     # without the picture's static cardiograms (side waves and inner wave): the electric pulse of divider D runs behind the

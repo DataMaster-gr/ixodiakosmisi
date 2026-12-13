@@ -1,0 +1,81 @@
+/* PETROL THEME (test page index-petrol.html): the new brand of 2026-12-13 on the same layout.
+   Colours of the brand guide: petrol #0C4B55, ivory #F1FBF9, cup teal #9FC9C6, turquoise #3FD0C0, daisy yellow #FFC94A.
+   Type: Manrope (text and headings, as in the logo), Poiret One only for the English tagline (it has no Greek letters).
+   Loaded after style.css and scoped to <html class="petrol">. Rollback: delete this file, fonts/manrope-var.woff2,
+   fonts/poiret-one-latin.woff2, img/brand/ and the "PETROL" block in build.py. */
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/manrope-var.woff2) format("woff2")}
+@font-face{font-family:"Poiret One";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/poiret-one-latin.woff2) format("woff2")}
+html.petrol{--bg:#0C4B55;--bg2:#0A414A;--panel:#105863;--line:rgba(241,251,249,.14);--line2:rgba(241,251,249,.3);--ink:#F1FBF9;--mute:#B9D8D5;--gold:#3FD0C0;--pulse:#3FD0C0;--logo:#0C4B55;--navy:#0A414A;--sun:#FFC94A;--cup:#9FC9C6;--deep:#07343B}
+html.petrol *,html.petrol *::before,html.petrol *::after{font-family:"Manrope",system-ui,sans-serif!important}
+html.petrol .tagline{font-family:"Poiret One","Manrope",sans-serif!important;letter-spacing:.08em;color:var(--ink)}
+html.petrol body{font-weight:400;font-size:16.5px}
+html.petrol h1,html.petrol h2,html.petrol h3{font-weight:700;letter-spacing:-.022em;line-height:1.14}
+html.petrol h3{font-weight:600;letter-spacing:-.01em}
+html.petrol .hero h1{font-size:clamp(34px,3.6vw,52px);max-width:15ch}
+html.petrol .facts b{font-weight:700;color:var(--gold)}
+html.petrol .feat b,html.petrol .steps b,html.petrol .faq summary{font-weight:600}
+html.petrol .faq summary{font-size:18px}
+html.petrol .chips a,html.petrol .chips li>span{font-weight:500;font-size:clamp(18px,1.6vw,21px)}
+html.petrol .quote{font-style:normal;font-weight:600;letter-spacing:-.02em;font-size:clamp(24px,2.6vw,36px);line-height:1.25}
+html.petrol .steps li::before{font-weight:700}
+html.petrol .way.multi .num{font-weight:600}
+html.petrol .head .mute{letter-spacing:.01em}
+html.petrol a{text-decoration-color:rgba(63,208,192,.6)}
+
+/* header + logo */
+html.petrol .top{background:rgba(12,75,85,.92)}
+html.petrol .brand img{height:38px}
+html.petrol .nav a:hover,html.petrol .nav button:hover,html.petrol .nav a[aria-current=page]{color:var(--ink)}
+html.petrol .dd-menu{background:var(--deep)}
+@media(max-width:480px){html.petrol .brand img{height:34px}}
+@media(min-width:1261px) and (max-width:1400px){html.petrol .brand img{height:32px}html.petrol .top .wrap{gap:14px}html.petrol .nav a,html.petrol .nav button{padding-inline:9px;font-size:14.5px}}
+
+/* buttons */
+html.petrol .btn{font-weight:600;border-radius:999px;letter-spacing:.01em}
+html.petrol .btn-p{background:var(--ink);color:#0C4B55}
+html.petrol .btn-p:hover{background:var(--sun);color:#07343B}
+html.petrol .btn-g:hover{border-color:var(--gold);color:var(--gold)}
+html.petrol .filters button:hover,html.petrol .filters button[aria-pressed=true]{color:#0C4B55}
+
+/* hero carousel */
+html.petrol .hero{background:var(--bg)}
+html.petrol .shade{background:linear-gradient(90deg,rgba(12,75,85,.96) 0%,rgba(12,75,85,.86) 32%,rgba(12,75,85,.38) 58%,rgba(12,75,85,.06) 80%),linear-gradient(180deg,rgba(7,52,59,.35) 0%,rgba(7,52,59,0) 30%,rgba(7,52,59,0) 70%,var(--bg) 100%)}
+html.petrol .hero .lead{color:#DCEFEC}
+html.petrol .slide.pbrand{background:var(--bg)}
+html.petrol .shade{transition:opacity 1.2s ease}
+html.petrol .hero:has(.pbrand.on) .shade{opacity:0}
+html.petrol .slide.pbrand img{inset:auto;top:50%;right:6%;left:auto;transform:translateY(-50%);width:min(40%,560px);height:auto;object-fit:contain}
+html.petrol .car button{background:rgba(7,52,59,.6);border-color:rgba(241,251,249,.4)}
+html.petrol .car button:hover{background:rgba(7,52,59,.85);border-color:var(--ink)}
+html.petrol .car .dot,html.petrol .car .dot:hover{background:none}
+html.petrol .car .dot[aria-current=true]::after{background:var(--gold)}
+@media(min-width:1921px){html.petrol .hero .slide.pbrand img{right:calc((100% - 1800px) / 2 + 6%)}}
+@media(max-width:900px){html.petrol .slide.pbrand img{top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:auto;height:70%;top:45%}}
+
+/* brand divider: the cardiogram line of the logo */
+html.petrol .pdiv{display:flex;align-items:center;gap:0;padding:26px max(5vw,16px) 6px;color:var(--ink)}
+html.petrol .pdiv i{flex:1;height:2px;background:currentColor;opacity:.9}
+html.petrol .pdiv i:first-child{background:linear-gradient(90deg,transparent,currentColor 30%)}
+html.petrol .pdiv i:last-child{background:linear-gradient(270deg,transparent,currentColor 30%)}
+html.petrol .pdiv svg{flex:none;width:min(46vw,363px);height:auto;display:block;overflow:visible}
+html.petrol .pdiv path{vector-effect:non-scaling-stroke}
+
+/* sections */
+html.petrol .band.alt{background:var(--bg2)}
+html.petrol .phero{background:var(--bg2)}
+html.petrol .card::before{background:linear-gradient(90deg,var(--gold),var(--sun))}
+html.petrol .card .i{color:var(--gold)}
+html.petrol .card:hover .i,html.petrol a.card:focus-visible .i{color:var(--sun)}
+html.petrol .pk article:hover h3{color:var(--sun)}
+html.petrol .pk article:hover .btn-g{color:#0C4B55}
+html.petrol .pk li{color:#DCEFEC}
+html.petrol .cta{background:var(--deep)}
+html.petrol .f select option{background:var(--deep)}
+
+/* footer */
+html.petrol .foot{background:var(--deep)}
+html.petrol .foot .flogo img{height:auto;width:min(270px,78vw)}
+html.petrol .foot h4{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12.5px;color:var(--gold)}
+html.petrol .soc a[data-k="phone"]{background:var(--ink);color:#0C4B55}
+html.petrol .soc a[data-k="mail"]{background:var(--gold);color:#07343B}
+html.petrol .callbar,html.petrol .callbar a+a{background:var(--deep)}
