@@ -173,8 +173,8 @@
   // spf = beat width (fraction of the width), amp = height (fraction of the canvas), y = baseline, x0/x1 = where the line starts and
   // ends, gap = dark pause in seconds, lw=auto = line widths scaled to the canvas width.
   // look=flat (the divider of the new brand, .pdiv): the cardiogram of the logo (LOGO_BEATS, the points of its 363x80 drawing) sits
-  // in the middle of a full-width line. The line itself is not shown (Kostas: no track ahead of the light); the lit section is a plain ivory stroke with a small
-  // turquoise pen point: no glow, as in the flat logo. data-speed = seconds the lit section takes to pass a point.
+  // in the middle of a full-width line. The line itself is not shown (Kostas: no track ahead of the light); the lit section is a plain ivory stroke,
+  // with no pen point and no glow, as in the flat logo. data-speed = seconds the lit section takes to pass a point.
   const LOGO_BEATS = [[0, 0], [60, 0], [70, 9], [79, 0], [105, 0], [116, 30], [132, -32], [144, 0], [174, 0], [186, 34], [203, -32], [215, 0], [243, 0], [252, 9], [262, 0], [288, 0], [299, 30], [315, -32], [327, 0], [363, 0]];
   const BEAT = [[0, 0], [.03, -.1], [.06, 1], [.1, -.66], [.145, .3], [.17, .04], [.2, .24], [.235, -.05], [.26, 0], [1, 0]];
   document.querySelectorAll('.ecg canvas, canvas.ecg-pulse, .pdiv canvas').forEach(cv => {
@@ -224,8 +224,7 @@
         const bs = Math.max(0, tail + fade); ctx.lineCap = 'round'; if (s1 - bs > .5) poly(sub(bs, s1), w, c, 1);
       });
       // a bright point at the pen
-      if (flat) { if (head < total) { const [, hx, hy] = at(head); ctx.globalAlpha = Math.max(0, Math.min(1, head / 40, (total - head) / 40)); ctx.fillStyle = '#3FD0C0'; ctx.beginPath(); ctx.arc(hx, hy, 3.4 * lw, 0, 7); ctx.fill(); } }
-      else if (head < total) { const [, hx, hy] = at(head), pa = Math.min(1, head / 40, (total - head) / 40), R = 14 * lw, g = ctx.createRadialGradient(hx, hy, 0, hx, hy, R); g.addColorStop(0, 'rgba(240,248,255,.95)'); g.addColorStop(.3, 'rgba(120,185,255,.45)'); g.addColorStop(1, 'rgba(60,140,255,0)'); ctx.globalAlpha = Math.max(0, pa); ctx.fillStyle = g; ctx.fillRect(hx - R, hy - R, 2 * R, 2 * R); }
+      if (!flat && head < total) { const [, hx, hy] = at(head), pa = Math.min(1, head / 40, (total - head) / 40), R = 14 * lw, g = ctx.createRadialGradient(hx, hy, 0, hx, hy, R); g.addColorStop(0, 'rgba(240,248,255,.95)'); g.addColorStop(.3, 'rgba(120,185,255,.45)'); g.addColorStop(1, 'rgba(60,140,255,0)'); ctx.globalAlpha = Math.max(0, pa); ctx.fillStyle = g; ctx.fillRect(hx - R, hy - R, 2 * R, 2 * R); }
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     };
     // the clock restarts each time the divider comes into view, so the first pass always starts at the left edge
