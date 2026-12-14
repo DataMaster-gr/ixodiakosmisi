@@ -379,6 +379,8 @@ HERO_PRELOAD = ('<link rel="preload" as="image" type="image/webp" imagesrcset="i
 # Favicon set of the new brand (favicon.ico, img/icon-192.png, img/apple-touch-icon.png were replaced with it on 2026-12-14).
 ICONS = '<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="img/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">'
 
+PHERO_RE = __import__("re").compile(r'<section class="phero"><div class="wrap"><div>(.*?)</div>(?:<div class="ico">.*?</div>)?</div></section>', __import__("re").S)
+
 def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots=None, og="og.jpg", sitemap=True, head="", theme="petrol"):
     cf = canon_fn or fn
     ld = list(ld)
@@ -389,6 +391,9 @@ def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots
     # theme None = the previous look, kept only for the old test variants that animate the old logo.
     petrol = theme == "petrol"
     if petrol: body = body.replace(PULSE, PETROL_DIVIDER)
+    # Pages with a text-only header (.phero: packages, safety, portfolio, contact, booking, privacy, 404) get the same header as
+    # the service pages, with the new logo in the place of the photo (Kostas 2026-12-14: one header style on every page).
+    if petrol: body = PHERO_RE.sub(lambda m: f'<section class="hero sub"><div class="slides"><figure class="slide on pbrand"><img src="{ver("img/brand/logo-stacked.svg")}" width="476" height="267" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" fetchpriority="high"></figure></div><div class="shade"></div>\n<div class="in">{m.group(1)}</div></section>', body, count=1)
     fonts = '<link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>\n' if petrol else FONT_PRELOAD
     css = f'<link rel="stylesheet" href="{ver("css/style.css")}">' + (f'<link rel="stylesheet" href="{ver("css/petrol.css")}">' if petrol else "")
     doc = f'''<!doctype html>
