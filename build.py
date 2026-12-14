@@ -371,18 +371,23 @@ FONT_FACES = "".join(l + "\n" for l in open(os.path.join(os.path.dirname(os.path
 FONT_PRELOAD = ('<link rel="preload" href="fonts/inter-tight-greek.woff2" as="font" type="font/woff2" crossorigin>'
                 '<link rel="preload" href="fonts/noto-serif-display-greek.woff2" as="font" type="font/woff2" crossorigin>\n')
 # Home page only: start downloading the first carousel image (the LCP element) together with the HTML.
+HERO_PRELOAD_NEW = f'<link rel="preload" as="image" type="image/svg+xml" href="{ver("img/brand/logo-stacked-tagline.svg")}" fetchpriority="high">\n'
 HERO_PRELOAD = ('<link rel="preload" as="image" type="image/webp" imagesrcset="img/hero-banner-m-760.webp 760w, img/hero-banner-m.webp 900w" imagesizes="100vw" media="(max-width:900px)" fetchpriority="high">'
                 '<link rel="preload" as="image" type="image/webp" href="img/hero-banner.webp" media="(min-width:901px)" fetchpriority="high">\n')
 
-def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots=None, og="og.jpg", sitemap=True, head="", theme=None):
+# Favicon set of the new brand (favicon.ico, img/icon-192.png, img/apple-touch-icon.png were replaced with it on 2026-12-14).
+ICONS = '<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="img/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">'
+
+def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots=None, og="og.jpg", sitemap=True, head="", theme="petrol"):
     cf = canon_fn or fn
     ld = list(ld)
     if BUSINESS not in ld: ld.insert(0, BUSINESS)
     canon = BASE + "/" + ("" if cf == "index.html" else cf)
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+    # theme "petrol" = the site's look since 2026-12-14 (new logo, dark petrol, Manrope: css/petrol.css on top of css/style.css).
+    # theme None = the previous look, kept only for the old test variants that animate the old logo.
     petrol = theme == "petrol"
-    icons = ('<link rel="icon" href="img/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/brand/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">' if petrol else
-             '<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">')
+    if petrol: body = body.replace(PULSE, PETROL_DIVIDER)
     fonts = '<link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>\n' if petrol else FONT_PRELOAD
     css = f'<link rel="stylesheet" href="{ver("css/style.css")}">' + (f'<link rel="stylesheet" href="{ver("css/petrol.css")}">' if petrol else "")
     doc = f'''<!doctype html>
@@ -398,7 +403,7 @@ def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots
 <meta property="og:type" content="website"><meta property="og:locale" content="el_GR"><meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/img/{og}">
 <meta name="twitter:card" content="summary_large_image">
-{icons}
+{ICONS}
 {head}{fonts}{css}
 {lds}
 </head>
@@ -552,6 +557,11 @@ HERO_FOCUS = {  # object-position of the hero photo where the subject is off-cen
     "ypiresies": "45% 55%", "genethlia": "60% 55%", "fotismos": "55% 50%", "parti": "45% 45%",
     "fotografos": "70% 50%", "vaftisi": "50% 50%", "catering": "50% 40%", "mousika-paixnidia-karaoke": "60% 40%",
 }
+def _same_file(p, q):
+    d = os.path.dirname(os.path.abspath(__file__))
+    try: return open(os.path.join(d, p), "rb").read() == open(os.path.join(d, q), "rb").read()
+    except OSError: return False
+
 def svc_hero(slug, cr, h1, lead, quote_href="kratisi.html", alt=None):
     # one photo per service page: img/<slug>.jpg (replace the file to change the photo)
     a = esc(alt or HERO_ALT.get(slug) or h1)
@@ -560,7 +570,12 @@ def svc_hero(slug, cr, h1, lead, quote_href="kratisi.html", alt=None):
     im = f'<img src="{ver(f"img/{slug}.jpg")}"{dim} alt="{a}" fetchpriority="high" style="object-position:{fp}">'
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"img/{slug}.webp")):
         im = f'<picture><source media="(max-width:900px)" type="image/webp" srcset="{ver(f"img/{slug}-m.webp")}"><source type="image/webp" srcset="{ver(f"img/{slug}.webp")}">{im}</picture>'
-    return f'''<section class="hero sub"><div class="slides"><figure class="slide on">{im}</figure></div><div class="shade"></div>
+    # Pages without a photo of their own still hold a copy of the old logo banner as img/<slug>.jpg. With the new brand they show
+    # the new logo on the plain background instead, until the client sends a photo (replace the file and the photo shows again).
+    fig = f'<figure class="slide on">{im}</figure>'
+    if _same_file(f"img/{slug}.jpg", "img/hero-banner.jpg"):
+        fig = f'<figure class="slide on pbrand"><img src="{ver("img/brand/logo-stacked.svg")}" width="476" height="267" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" fetchpriority="high"></figure>'
+    return f'''<section class="hero sub"><div class="slides">{fig}</div><div class="shade"></div>
 <div class="in">{crumbs_html(cr)}<h1>{h1}</h1><p class="lead">{lead}</p>
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="{quote_href}">Κράτηση online</a></div></div></section>'''
 
@@ -621,9 +636,7 @@ def build():
 <div class="pk">{"".join(pk_card(p) for p in PACKAGES[:3])}</div></div></section>
 {faq_html(HOME_FAQ)}
 {cta()}'''
-    page(HOME, "DJ, Ήχος & Διακόσμηση Εκδηλώσεων στην Αθήνα | Ηχοδιακόσμηση",
-         "DJ, ηχητικά, φωτορυθμικά και διακόσμηση για βαφτίσεις, γάμους, παιδικά και εταιρικά πάρτι σε Αθήνα και Αττική. 10 χρόνια εμπειρία. Ζητήστε προσφορά.",
-         body, [BUSINESS, faq_ld(HOME_FAQ)], "index", robots="noindex" if COMING_SOON else None, sitemap=not COMING_SOON, head=HERO_PRELOAD)
+
 
     # HOME, TEST VARIATION: logo intro (autoplays on load; ?scroll = scroll-driven) built on the hero banner (img/hero-banner.jpg). index.html is untouched.
     # img/hero-motion/ holds the banner without its logo (plate.jpg) and the logo parts cut from the same picture, in the same frame.
@@ -650,7 +663,7 @@ def build():
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div>
 <div class="lgm-hint" aria-hidden="true"><span>Scroll</span><i></i></div></div></section>'''
     page("index-logo.html", "Δοκιμή: κίνηση λογότυπου | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με κίνηση του λογότυπου.",
-         lgm + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/logomotion.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
+         lgm + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/logomotion.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False, theme=None)
 
     # HOME, TEST VARIATION: minimal logo intro on the client's plain logo picture (index-logo2.html), plays on its own on load.
     # img/hero-motion2/: the client's picture (1106x710) taken to 2x (2212x1420: Real-ESRGAN x4plus super-resolution, scaled down to 2x);
@@ -669,18 +682,19 @@ def build():
 <div class="lgm-copy"><h1>{h1}</h1><p class="lead">{lead}</p>
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div></div></section>'''
     page("index-logo2.html", "Δοκιμή: λιτό λογότυπο | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με λιτή κίνηση του λογότυπου.",
-         lg2 + (rest[:cut] + car + rest[cut:]).replace(PULSE, PULSE_ECG), [], "index", extra=f'<script src="{ver("js/logomotion2.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
+         lg2 + (rest[:cut] + car + rest[cut:]).replace(PULSE, PULSE_ECG), [], "index", extra=f'<script src="{ver("js/logomotion2.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False, theme=None)
 
-    # HOME, TEST VARIATION "PETROL" (index-petrol.html), Kostas 2026-12-13: the normal home (same layout and texts) wearing the new
-    # brand: petrol background, new logo in header and footer, Manrope type, Poiret One tagline. theme="petrol" in page() adds
-    # css/petrol.css (all the colours and type live there) and the new favicon. The first carousel slide (old logo banner) becomes
-    # the new logo on plain petrol; the LED divider becomes the logo's cardiogram line. Rollback: see the top of css/petrol.css.
-    pet = body
-    a0, a1 = pet.index('<figure class="slide on"'), pet.index('<figure class="slide" aria-roledescription="slide" aria-label="2 από 5">')
-    pet = pet[:a0] + f'<figure class="slide on pbrand" aria-roledescription="slide" aria-label="1 από 5"><img src="{ver("img/brand/logo-stacked-tagline.svg")}" width="476" height="327" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events. Styled to wow, tuned to move" fetchpriority="high"></figure>\n' + pet[a1:]
-    pet = pet.replace(PULSE, PETROL_DIVIDER, 1)
+    # HOME in the new brand (Kostas 2026-12-14: "this is the main theme"). `body` above is still the old-brand markup, because the
+    # old test variants below are cut from it; `pet` swaps its first carousel slide (old logo banner) for the new logo on the plain
+    # background. The divider swap happens in page() for every petrol page. index-petrol.html = the same page under the name of
+    # the first prototype (noindex), so links already sent keep working.
+    a0, a1 = body.index('<figure class="slide on"'), body.index('<figure class="slide" aria-roledescription="slide" aria-label="2 από 5">')
+    pet = body[:a0] + f'<figure class="slide on pbrand" aria-roledescription="slide" aria-label="1 από 5"><img src="{ver("img/brand/logo-stacked-tagline.svg")}" width="476" height="327" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events. Styled to wow, tuned to move" fetchpriority="high"></figure>\n' + body[a1:]
+    page(HOME, "DJ, Ήχος & Διακόσμηση Εκδηλώσεων στην Αθήνα | Ηχοδιακόσμηση",
+         "DJ, ηχητικά, φωτορυθμικά και διακόσμηση για βαφτίσεις, γάμους, παιδικά και εταιρικά πάρτι σε Αθήνα και Αττική. 10 χρόνια εμπειρία. Ζητήστε προσφορά.",
+         pet, [BUSINESS, faq_ld(HOME_FAQ)], "index", robots="noindex" if COMING_SOON else None, sitemap=not COMING_SOON, head=HERO_PRELOAD_NEW)
     page("index-petrol.html", "Δοκιμή: νέα ταυτότητα (petrol) | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με τη νέα εταιρική ταυτότητα: λογότυπο, χρώματα και γραμματοσειρές.",
-         pet, [], "index", canon_fn="index.html", robots="noindex", sitemap=False, theme="petrol")
+         pet, [], "index", canon_fn="index.html", robots="noindex", sitemap=False)
 
     # HOME, TEST VARIATION: logo intro driven by scroll (index-logo3.html), Kostas 2026-12-08. Parts and placement of index-logo2,
     # without the picture's static cardiograms (side waves and inner wave): the electric pulse of divider D runs behind the
@@ -699,7 +713,7 @@ def build():
 <div class="lgm-copy"><h1>{h1}</h1><p class="lead">{lead}</p>
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div></div></section>'''
     page("index-logo3.html", "Δοκιμή: λογότυπο με scroll | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με κίνηση του λογότυπου στο scroll.",
-         lg3 + (rest[:cut] + car + rest[cut:]).replace(PULSE, "", 1), [], "index", extra=f'<script src="{ver("js/logomotion3.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
+         lg3 + (rest[:cut] + car + rest[cut:]).replace(PULSE, "", 1), [], "index", extra=f'<script src="{ver("js/logomotion3.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False, theme=None)
 
     # HOME, TEST VARIATION 2: the headphones assemble from their parts while the view zooms out (index-parts.html). index.html is untouched.
     # img/parts/ = the logo headphones at 4x resolution (hp4-source.webp, super-resolved from the original artwork), cut by make-parts.py into
@@ -725,7 +739,7 @@ def build():
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div>
 <div class="lgm-hint" aria-hidden="true"><span>Scroll</span><i></i></div></div></section>'''
     page("index-parts.html", "Δοκιμή: συναρμολόγηση ακουστικών | Ηχοδιακόσμηση", "Δοκιμαστική αρχική: τα ακουστικά του λογότυπου συναρμολογούνται από τα εξαρτήματά τους στο scroll.",
-         xpm + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/partsmotion.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
+         xpm + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/partsmotion.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False, theme=None)
 
     # HOME, TEST VARIATION 3: a real 3D headset (three.js) turns from side view to the logo's front view on scroll (index-3d.html). index.html is untouched.
     # Rollback = delete this block, js/hero3d.js, js/three.min.js, img/logo-hero.webp and the "3D headset hero" block in css/style.css.
@@ -735,7 +749,7 @@ def build():
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div></div>
 <div class="h3d-hint" aria-hidden="true"><span>Scroll</span><i></i></div></div></section>'''
     page("index-3d.html", "Δοκιμή: 3D ακουστικά | Ηχοδιακόσμηση", "Δοκιμαστική αρχική: 3D ακουστικά που γυρίζουν από το πλάι στην όψη του λογότυπου στο scroll.",
-         h3d + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/three.min.js")}" defer></script><script src="{ver("js/hero3d.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
+         h3d + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/three.min.js")}" defer></script><script src="{ver("js/hero3d.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False, theme=None)
 
     # SERVICES OVERVIEW
     cr = [("Αρχική",HOME),("Υπηρεσίες","ypiresies.html")]
@@ -980,7 +994,7 @@ def build():
                 + var_block("D", "Ηλεκτρικός παλμός", "Ένας ηλεκτρικός παλμός καρδιάς στα μπλε νέον του λογότυπου: ένα φωτεινό κομμάτι της γραμμής τρέχει από αριστερά προς τα δεξιά, σβήνει για λίγο και ξαναρχίζει. Ανάμεσα στους παλμούς δεν φαίνεται τίποτα.", PULSE_ECG)
                 + '<section class="band"><div class="wrap"><p class="mute">Πείτε μας απλώς το γράμμα (A, B, C ή D) και θα μπει σε όλες τις σελίδες.</p></div></section>')
     page("diaxoristika.html", "Δοκιμή: διαχωριστικά ενοτήτων | Ηχοδιακόσμηση", "Σύγκριση των τεσσάρων εκδοχών του κινούμενου διαχωριστικού.",
-         cmp_body, [], robots="noindex", sitemap=False)
+         cmp_body, [], robots="noindex", sitemap=False, theme=None)
 
     build_events()
     build_404()
@@ -1148,28 +1162,29 @@ def build_coming_soon():
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{BASE}/">{'<meta name="robots" content="noindex">' if NOINDEX_ALL else ""}
-<meta name="theme-color" content="#0a0c13">
+<meta name="theme-color" content="#0C4B55">
 <meta property="og:type" content="website"><meta property="og:locale" content="el_GR"><meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}/"><meta property="og:image" content="{BASE}/img/og.jpg">
-<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+{ICONS}
 <style>
-{FONT_FACES}
-:root{{color-scheme:dark;--bg:#0a0c13;--line2:rgba(222,230,255,.22);--ink:#f3f2ee;--mute:#a4a9bb;--gold:#93b8ff}}
+@font-face{{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-var.woff2) format("woff2")}}
+:root{{color-scheme:dark;--bg:#041D22;--line2:rgba(241,251,249,.3);--ink:#F1FBF9;--mute:#B9D8D5;--gold:#3FD0C0}}
 *{{box-sizing:border-box;margin:0}}
 html,body{{height:100%}}
-body{{min-height:100%;display:flex;align-items:center;justify-content:center;padding:32px 20px;font:400 17px/1.6 "Inter Tight",system-ui,sans-serif;color:var(--ink);text-align:center;
-background:linear-gradient(rgba(10,12,19,.80),rgba(10,12,19,.92)),url("img/hero-banner.jpg") center/cover no-repeat fixed,var(--bg)}}
+body{{min-height:100%;display:flex;align-items:center;justify-content:center;padding:32px 20px;font:400 17px/1.6 "Manrope",system-ui,sans-serif;color:var(--ink);text-align:center;
+background:var(--bg)}}
 main{{max-width:640px}}
-.logo{{width:min(260px,62vw);height:auto;margin-bottom:28px}}
+.logo{{width:min(380px,84vw);height:auto;margin-bottom:34px}}
 .kicker{{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}}
-h1{{font:300 clamp(34px,7vw,56px)/1.1 "Noto Serif Display",Georgia,serif;margin-bottom:18px}}
-h1 em{{font-style:italic;color:var(--gold)}}
+h1{{font:700 clamp(30px,6vw,48px)/1.14 "Manrope",system-ui,sans-serif;letter-spacing:-.022em;margin-bottom:18px}}
+h1 em{{font-style:normal;color:var(--gold)}}
 p{{color:var(--mute)}}
 .cta{{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:32px 0 26px}}
 .btn{{display:inline-block;padding:13px 24px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-weight:500;transition:.2s}}
 .btn:hover{{border-color:var(--gold);color:var(--gold)}}
-.btn-g{{background:var(--gold);border-color:var(--gold);color:#0a0c13}}
-.btn-g:hover{{background:transparent}}
+.btn{{font-weight:600}}
+.btn-g{{background:var(--ink);border-color:var(--ink);color:#0C4B55}}
+.btn-g:hover{{background:#FFC94A;border-color:#FFC94A;color:#07343B}}
 .soc{{display:flex;gap:22px;justify-content:center;font-size:15px}}
 .soc a{{color:var(--mute);text-decoration:none}}.soc a:hover{{color:var(--gold)}}
 small{{display:block;margin-top:34px;font-size:13px;color:var(--mute);opacity:.7}}
@@ -1178,7 +1193,7 @@ small{{display:block;margin-top:34px;font-size:13px;color:var(--mute);opacity:.7
 </head>
 <body>
 <main>
-<img class="logo" src="img/logo-mark.webp" alt="{NAME}" width="484" height="312">
+<img class="logo" src="{ver("img/brand/logo-stacked-tagline.svg")}" alt="{NAME} events. Styled to wow, tuned to move" width="476" height="327">
 <p class="kicker">DJ · Ήχος · Φωτισμός · Διακόσμηση</p>
 <h1>Ο νέος μας ιστότοπος <em>έρχεται σύντομα</em></h1>
 <p>{esc(TAGLINE)}</p>
