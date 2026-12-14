@@ -173,7 +173,7 @@
   // spf = beat width (fraction of the width), amp = height (fraction of the canvas), y = baseline, x0/x1 = where the line starts and
   // ends, gap = dark pause in seconds, lw=auto = line widths scaled to the canvas width.
   // look=flat (the divider of the new brand, .pdiv): the cardiogram of the logo (LOGO_BEATS, the points of its 363x80 drawing) sits
-  // in the middle of a full-width line. The line stays faintly visible, and the lit section is a plain ivory stroke with a small
+  // in the middle of a full-width line. The line itself is not shown (Kostas: no track ahead of the light); the lit section is a plain ivory stroke with a small
   // turquoise pen point: no glow, as in the flat logo. data-speed = seconds the lit section takes to pass a point.
   const LOGO_BEATS = [[0, 0], [60, 0], [70, 9], [79, 0], [105, 0], [116, 30], [132, -32], [144, 0], [174, 0], [186, 34], [203, -32], [215, 0], [243, 0], [252, 9], [262, 0], [288, 0], [299, 30], [315, -32], [327, 0], [363, 0]];
   const BEAT = [[0, 0], [.03, -.1], [.06, 1], [.1, -.66], [.145, .3], [.17, .04], [.2, .24], [.235, -.05], [.26, 0], [1, 0]];
@@ -209,10 +209,9 @@
     const LAYERS = flat ? [[2, '#F1FBF9']] : [[24, 'rgba(50,130,255,.1)'], [13, 'rgba(60,145,255,.22)'], [7, 'rgba(80,160,255,.5)'], [3.6, 'rgba(150,200,255,.9)'], [2, '#f6faff']];
     const draw = t => {
       ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
-      // flat look: the whole line, faint and fading out towards both ends (bright when motion is off)
+      // flat look with motion off: the whole line, still, fading out towards both ends
       const base = a => { const g = ctx.createLinearGradient(pts[0][0], 0, pts[pts.length - 1][0], 0); g.addColorStop(0, 'rgba(241,251,249,0)'); g.addColorStop(.12, '#F1FBF9'); g.addColorStop(.88, '#F1FBF9'); g.addColorStop(1, 'rgba(241,251,249,0)'); ctx.lineCap = 'round'; poly(pts, 2, g, a); ctx.globalAlpha = 1; };
       if (still) { if (flat) return base(.9); ctx.lineCap = 'round'; LAYERS.forEach(([w, c]) => poly(pts, w, c, 1)); return; }
-      if (flat) base(.22);
       const speed = L / num('speed', .5), P = (total + L) / speed + num('gap', 1), ph = ((t % P) + P) % P, head = ph * speed;
       if (head - L > total) return;
       const s1 = Math.min(head, total), tail = head - L, fade = L * .3, K = 16, s0 = Math.max(0, tail);
