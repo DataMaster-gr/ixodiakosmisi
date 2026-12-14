@@ -60,7 +60,9 @@ html.petrol .pdiv canvas{display:block;width:100%;height:100%}
 @media(max-width:700px){html.petrol .pdiv{height:64px}}
 
 /* sections */
-html.petrol .band.alt{background:var(--bg2)}
+/* Alternating section backgrounds are switched off for now (Kostas 2026-12-14). To bring them back: --alt:var(--bg2) */
+html.petrol{--alt:var(--bg)}
+html.petrol .band.alt{background:var(--alt)}
 html.petrol .phero{background:var(--bg2)}
 html.petrol .card::before{background:linear-gradient(90deg,var(--gold),var(--sun))}
 html.petrol .card .i{color:var(--gold)}
