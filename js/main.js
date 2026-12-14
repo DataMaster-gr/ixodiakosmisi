@@ -172,14 +172,14 @@
   // (canvas.ecg-pulse, index-logo3.html), set up by data- attributes: beats = R-peak x positions (fraction of the width) : height,
   // spf = beat width (fraction of the width), amp = height (fraction of the canvas), y = baseline, x0/x1 = where the line starts and
   // ends, gap = dark pause in seconds, lw=auto = line widths scaled to the canvas width.
-  // look=flat (the divider of the new brand, .pdiv): the cardiogram of the logo (LOGO_BEATS, the points of its 363x80 drawing) sits
-  // in the middle of a full-width line. The line itself is not shown (Kostas: no track ahead of the light); the lit section is a plain ivory stroke,
-  // with no pen point and no glow, as in the flat logo. data-speed = seconds the lit section takes to pass a point.
-  const LOGO_BEATS = [[0, 0], [60, 0], [70, 9], [79, 0], [105, 0], [116, 30], [132, -32], [144, 0], [174, 0], [186, 34], [203, -32], [215, 0], [243, 0], [252, 9], [262, 0], [288, 0], [299, 30], [315, -32], [327, 0], [363, 0]];
+  // look=flat (the divider of the new brand, .pdiv): peaks in the style of the logo's cardiogram (a small bump, or a sharp spike
+  // up and down) run across the whole width, with random heights, directions and spacing, and a new random line for every pass.
+  // The line itself is not shown (Kostas: no track ahead of the light); the lit section is a plain ivory stroke, with no pen
+  // point and no glow, as in the flat logo. data-speed = seconds the lit section takes to pass a point.
   const BEAT = [[0, 0], [.03, -.1], [.06, 1], [.1, -.66], [.145, .3], [.17, .04], [.2, .24], [.235, -.05], [.26, 0], [1, 0]];
   document.querySelectorAll('.ecg canvas, canvas.ecg-pulse, .pdiv canvas').forEach(cv => {
     const ctx = cv.getContext('2d'), o = cv.dataset, num = (k, v) => o[k] != null ? +o[k] : v, flat = o.look === 'flat';
-    let W = 0, H = 0, d = 1, pts = [], acc = [], total = 0, L = 600, lw = 1, vis = true, raf = 0;
+    let W = 0, H = 0, d = 1, pts = [], acc = [], total = 0, L = 600, lw = 1, vis = true, raf = 0, gen = null, ps = 0;
     const size = () => {
       const r = cv.getBoundingClientRect(); d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
       cv.width = W * d; cv.height = H * d;
@@ -192,10 +192,19 @@
         sp = W < 600 ? 190 : 340; const cw = .26 * sp, n = Math.max(1, Math.floor((W - cw - sp * .3) / sp) + 1), x0 = (W - (n - 1) * sp - cw) / 2;
         beats = Array.from({length: n}, (_, i) => [x0 + i * sp, [1, .9, .96, .86][i % 4]]);
       }
-      if (flat) {
-        const k = Math.min(1, W * .46 / 363, H / 84), gx = (W - 363 * k) / 2;
-        pts = [[lx, mid]].concat(LOGO_BEATS.map(([x, v]) => [gx + x * k, mid - v * k]), [[rx, mid]]); beats = [1, 2]; sp = 363 * k * .5; lw = Math.max(.75, k);
-      } else {
+      if (flat) { gen = () => {
+        const k = Math.min(1, H / 84), R = (a, b) => a + Math.random() * (b - a);
+        let x = lx + R(16, 44) * k; pts = [[lx, mid]];
+        while (x < rx - 70 * k) {
+          if (Math.random() < .3) { const a = R(6, 11) * k * (Math.random() < .25 ? -1 : 1); pts.push([x, mid], [x + 10 * k, mid - a], [x + 19 * k, mid]); x += 19 * k; }
+          else { const a = R(.4, 1.12) * k * (Math.random() < .18 ? -1 : 1); pts.push([x, mid], [x + 11 * k, mid - 30 * a], [x + 27 * k, mid + 32 * a * R(.6, 1.05)], [x + 39 * k, mid]); x += 39 * k; }
+          x += (Math.random() < .14 ? R(60, 110) : R(12, 44)) * k;
+        }
+        pts.push([rx, mid]); lw = Math.max(.75, k);
+        acc = [0]; for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+        total = acc[acc.length - 1]; L = Math.max(240, W * .3);
+      }; gen(); return; }
+      {
       pts = [[lx, mid]];
       beats.forEach(([bx, k]) => BEAT.forEach(([u, v]) => { if (u <= .26) pts.push([bx + u * sp, mid - v * A * k]); }));
       pts.push([rx, mid]);
@@ -212,7 +221,10 @@
       // flat look with motion off: the whole line, still, fading out towards both ends
       const base = a => { const g = ctx.createLinearGradient(pts[0][0], 0, pts[pts.length - 1][0], 0); g.addColorStop(0, 'rgba(241,251,249,0)'); g.addColorStop(.12, '#F1FBF9'); g.addColorStop(.88, '#F1FBF9'); g.addColorStop(1, 'rgba(241,251,249,0)'); ctx.lineCap = 'round'; poly(pts, 2, g, a); ctx.globalAlpha = 1; };
       if (still) { if (flat) return base(.9); ctx.lineCap = 'round'; LAYERS.forEach(([w, c]) => poly(pts, w, c, 1)); return; }
-      const speed = L / num('speed', .5), P = (total + L) / speed + num('gap', 1), ph = ((t % P) + P) % P, head = ph * speed;
+      const speed = L / num('speed', .5), P = (total + L) / speed + num('gap', 1), ph = ((t % P) + P) % P;
+      // flat look: when a pass and its pause are over (or the clock restarted), draw a new random line and start again
+      if (flat && (t < ps || t - ps >= P)) { gen(); ps = t; }
+      const head = flat ? (t - ps) * speed : ph * speed;
       if (head - L > total) return;
       const s1 = Math.min(head, total), tail = head - L, fade = L * .3, K = 16, s0 = Math.max(0, tail);
       if (s1 - s0 < 1) return;
