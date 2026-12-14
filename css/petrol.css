@@ -55,12 +55,9 @@ html.petrol .car .dot[aria-current=true]::after{background:var(--gold)}
 @media(max-width:900px){html.petrol .slide.pbrand img{top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:auto;height:70%;top:45%}}
 
 /* brand divider: the cardiogram line of the logo */
-html.petrol .pdiv{display:flex;align-items:center;gap:0;padding:26px max(5vw,16px) 6px;color:var(--ink)}
-html.petrol .pdiv i{flex:1;height:2px;background:currentColor;opacity:.9}
-html.petrol .pdiv i:first-child{background:linear-gradient(90deg,transparent,currentColor 30%)}
-html.petrol .pdiv i:last-child{background:linear-gradient(270deg,transparent,currentColor 30%)}
-html.petrol .pdiv svg{flex:none;width:min(46vw,363px);height:auto;display:block;overflow:visible}
-html.petrol .pdiv path{vector-effect:non-scaling-stroke}
+html.petrol .pdiv{height:96px;margin:14px 0 0;padding:0}
+html.petrol .pdiv canvas{display:block;width:100%;height:100%}
+@media(max-width:700px){html.petrol .pdiv{height:64px}}
 
 /* sections */
 html.petrol .band.alt{background:var(--bg2)}

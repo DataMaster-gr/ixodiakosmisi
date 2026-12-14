@@ -81,9 +81,10 @@ PULSE_LEDS = '<div class="leds" aria-hidden="true"><canvas></canvas></div>'   # 
 PULSE_SPEC = '<div class="spec" aria-hidden="true"><canvas></canvas></div>'   # variation B
 PULSE_ECG = '<div class="ecg" aria-hidden="true"><canvas></canvas></div>'   # variation D: electric heart-pulse signal
 PULSE = PULSE_LEDS   # variation C (chosen)
-# Petrol theme (index-petrol.html): a still line with one heartbeat, the cardiogram of the new logo. Styles: .pdiv in css/petrol.css.
-PETROL_DIVIDER = ('<div class="pdiv" aria-hidden="true"><i></i><svg viewBox="0 0 363 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'
-                  '<path d="M0 40H60l10-9 9 9h26l11-30 16 62 12-32h30l12-34 17 66 12-32h28l9-9 10 9h26l11-30 16 62 12-32h36" opacity=".9"/></svg><i></i></div>')
+# Divider of the new brand: the cardiogram line of the logo across the page. A lit section travels along it like a monitor trace
+# (Kostas 2026-12-14: animate it, starting from the "electric heart pulse" of variation D). Drawn by the heart-pulse code in
+# js/main.js with data-look="flat"; with reduced motion it is a still line. Styles: .pdiv in css/petrol.css.
+PETROL_DIVIDER = '<div class="pdiv" aria-hidden="true"><canvas data-look="flat" data-speed=".8" data-gap="1.2" data-x0=".03" data-x1=".97"></canvas></div>'
 
 # ---------------- content ----------------
 EVENTS = [("Βαφτίσεις", "vaftisi.html"), ("Παιδικά πάρτι", "paidiko-parti.html"), ("Γάμοι", "gamos.html"), ("Εταιρικά events", "etairikes-ekdiloseis.html"), ("Εγκαίνια", "etairikes-ekdiloseis.html"), ("Gender reveal", "gender-reveal.html"), ("Γενέθλια", "genethlia.html"), ("Πάρτι", "parti.html"), ("Εκδηλώσεις συλλόγων & σχολείων", "ekdiloseis-syllogon-sxoleion.html")]
