@@ -84,6 +84,8 @@
     const go = n => { wake(); i = (n + sl.length) % sl.length; sl.forEach((s, k) => s.classList.toggle('on', k === i)); dots.forEach((d, k) => d.setAttribute('aria-current', k === i)); };
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const play = () => { if (!still) { clearInterval(t); t = setInterval(() => go(i + 1), 6000); } };
+    // data-first on .hero = a longer first slide (ms), e.g. while the logo intro plays (index-intro.html)
+    const first = +document.querySelector('.hero').dataset.first || 0;
     dots.forEach(d => d.addEventListener('click', () => { go(+d.dataset.go); play(); }));
     document.querySelectorAll('[data-car]').forEach(b => b.addEventListener('click', () => { go(i + (b.dataset.car === 'next' ? 1 : -1)); play(); }));
     const h = document.querySelector('.hero');
@@ -94,7 +96,7 @@
     h.addEventListener('touchmove', e => { if (axis) return; const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0; if (Math.abs(dx) > 10 || Math.abs(dy) > 10) axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; }, { passive: true });
     h.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (axis === 'x' && Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); play(); }, { passive: true });
     h.addEventListener('touchcancel', play, { passive: true });
-    play();
+    if (first && !still) t = setTimeout(() => { go(i + 1); play(); }, first); else play();
   }
   // spectrum divider (variation B): coloured bar clusters + flowing waves. Palette is easy to change below.
   const SPEC_HUES = [160, 190, 222, 268, 318, 345, 22, 48]; // green, cyan, blue, violet, magenta, red, orange, yellow

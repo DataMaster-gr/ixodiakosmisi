@@ -699,6 +699,19 @@ def build():
     page(HOME, "DJ, Ήχος & Διακόσμηση Εκδηλώσεων στην Αθήνα | Ηχοδιακόσμηση",
          "DJ, ηχητικά, φωτορυθμικά και διακόσμηση για βαφτίσεις, γάμους, παιδικά και εταιρικά πάρτι σε Αθήνα και Αττική. 10 χρόνια εμπειρία. Ζητήστε προσφορά.",
          pet, [BUSINESS, faq_ld(HOME_FAQ)], "index", robots="noindex" if COMING_SOON else None, sitemap=not COMING_SOON, head=HERO_PRELOAD_NEW)
+    # HOME, TEST VARIATION "LOGO INTRO" (index-intro.html, Kostas 2026-12-15, idea 1 "heartbeat draws the logo"): the home page with
+    # the first carousel slide drawn by the light of the cardiogram (img/brand/logo-intro.svg, motion in the ".lgi" block of
+    # css/petrol.css). Plays on every visit in this test, with a "replay" button; the carousel waits until it has finished.
+    # Rollback = delete this block, img/brand/logo-intro.svg, img/brand/source/intro.py and the .lgi CSS block.
+    lgi = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "img/brand/logo-intro.svg"), encoding="utf-8").read()
+    lgi_js = ("<script>(function(){var s=document.currentScript.previousElementSibling;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
+              "s.classList.add('run');var b=document.querySelector('.lgi-again');if(b)b.addEventListener('click',function(){s.classList.remove('run');void s.getBoundingClientRect();s.classList.add('run');});})();</script>")
+    a0 = pet.index('<figure class="slide on pbrand"'); a1 = pet.index('</figure>', a0) + len('</figure>')
+    intro = pet[:a0] + f'<figure class="slide on pbrand" aria-roledescription="slide" aria-label="1 από 5">{lgi}{lgi_js}</figure>' + pet[a1:]
+    intro = intro.replace('<div class="shade"></div>', '<div class="shade"></div><button type="button" class="lgi-again">↻ Ξανά</button>', 1).replace('<section class="hero" ', '<section class="hero" data-first="9000" ', 1)
+    page("index-intro.html", "Δοκιμή: εισαγωγή λογότυπου | Ηχοδιακόσμηση", "Δοκιμαστική αρχική: το λογότυπο σχηματίζεται από το καρδιογράφημα.",
+         intro, [], "index", canon_fn="index.html", robots="noindex", sitemap=False)
+
     page("index-petrol.html", "Δοκιμή: νέα ταυτότητα (petrol) | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με τη νέα εταιρική ταυτότητα: λογότυπο, χρώματα και γραμματοσειρές.",
          pet, [], "index", canon_fn="index.html", robots="noindex", sitemap=False)
 

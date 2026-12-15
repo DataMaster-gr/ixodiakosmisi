@@ -93,3 +93,27 @@ html.petrol dm-contact .dmc-button:hover,html.petrol dm-contact .dmc-link:hover{
 html.petrol .filters button{border-radius:999px}
 @media(min-width:901px){html.petrol .hero.sub .slides:has(.pbrand){-webkit-mask-image:none;mask-image:none}html.petrol .hero.sub .slide.pbrand img{right:8%;width:min(58%,480px)}}
 @media(max-width:900px){html.petrol .hero.sub .slide.pbrand img{height:62%;top:50%}}
+
+/* Logo intro (test page index-intro.html, Kostas 2026-12-15): the light of the cardiogram draws the logo. SVG = img/brand/logo-intro.svg
+   (generator img/brand/source/intro.py); per-part start times sit in --t. The page adds "run" to start it; without "run"
+   (or with reduced motion) the final logo shows straight away. */
+.lgi .lgi-d{stroke-dasharray:1 1;stroke-dashoffset:0}
+.lgi.run .lgi-d{stroke-dashoffset:1;animation:lgi-d var(--d) var(--t) cubic-bezier(.5,.1,.6,1) forwards}
+.lgi.run .lgi-p,.lgi.run .lgi-c{transform:scale(0);animation:lgi-p .42s var(--t) cubic-bezier(.3,1.5,.5,1) forwards}
+.lgi.run .lgi-c{animation-duration:.5s}
+.lgi.run .lgi-y{transform:scaleY(0);animation:lgi-p .32s var(--t) cubic-bezier(.3,1.4,.5,1) forwards}
+.lgi.run .lgi-ch{opacity:0;transform:translateY(10px);animation:lgi-ch .45s var(--t) cubic-bezier(.2,.7,.2,1) forwards}
+.lgi.run .lgi-ev{opacity:0;transform:scaleX(.4);animation:lgi-ev .7s var(--t) cubic-bezier(.2,.7,.2,1) forwards}
+.lgi.run .lgi-tg{opacity:0;animation:lgi-tg .9s var(--t) ease-out forwards}
+@keyframes lgi-d{to{stroke-dashoffset:0}}
+@keyframes lgi-p{to{transform:none}}
+@keyframes lgi-ch{to{opacity:1;transform:none}}
+@keyframes lgi-ev{to{opacity:1;transform:none}}
+@keyframes lgi-tg{to{opacity:1}}
+html.petrol .slide.pbrand svg.lgi{position:absolute;top:50%;right:6%;transform:translateY(-50%);width:min(40%,560px);height:auto}
+@media(min-width:1921px){html.petrol .hero .slide.pbrand svg.lgi{right:calc((100% - 1800px) / 2 + 6%)}}
+@media(max-width:900px){html.petrol .slide.pbrand svg.lgi{top:45%;left:50%;right:auto;transform:translate(-50%,-50%);width:auto;height:70%}}
+@media(prefers-reduced-motion:reduce){.lgi.run *{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+.lgi-again{position:absolute;z-index:3;left:max(5vw,16px);bottom:26px;background:none;border:1px solid var(--line2);color:var(--mute);font:600 13px "Manrope",sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer}
+.lgi-again:hover{color:var(--ink);border-color:var(--ink)}
+@media(max-width:900px){.lgi-again{left:auto;right:12px;bottom:auto;top:12px}}
