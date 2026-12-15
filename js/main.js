@@ -84,6 +84,8 @@
     const go = n => { wake(); i = (n + sl.length) % sl.length; sl.forEach((s, k) => s.classList.toggle('on', k === i)); dots.forEach((d, k) => d.setAttribute('aria-current', k === i)); };
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const play = () => { if (!still) { clearInterval(t); t = setInterval(() => go(i + 1), 6000); } };
+    // data-first on .hero = a longer first slide (ms), e.g. while the logo intro plays (index-intro.html)
+    const first = +document.querySelector('.hero').dataset.first || 0;
     dots.forEach(d => d.addEventListener('click', () => { go(+d.dataset.go); play(); }));
     document.querySelectorAll('[data-car]').forEach(b => b.addEventListener('click', () => { go(i + (b.dataset.car === 'next' ? 1 : -1)); play(); }));
     const h = document.querySelector('.hero');
@@ -94,7 +96,7 @@
     h.addEventListener('touchmove', e => { if (axis) return; const dx = e.touches[0].clientX - x0, dy = e.touches[0].clientY - y0; if (Math.abs(dx) > 10 || Math.abs(dy) > 10) axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; }, { passive: true });
     h.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (axis === 'x' && Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); play(); }, { passive: true });
     h.addEventListener('touchcancel', play, { passive: true });
-    play();
+    if (first && !still) t = setTimeout(() => { go(i + 1); play(); }, first); else play();
   }
   // spectrum divider (variation B): coloured bar clusters + flowing waves. Palette is easy to change below.
   const SPEC_HUES = [160, 190, 222, 268, 318, 345, 22, 48]; // green, cyan, blue, violet, magenta, red, orange, yellow
@@ -172,10 +174,14 @@
   // (canvas.ecg-pulse, index-logo3.html), set up by data- attributes: beats = R-peak x positions (fraction of the width) : height,
   // spf = beat width (fraction of the width), amp = height (fraction of the canvas), y = baseline, x0/x1 = where the line starts and
   // ends, gap = dark pause in seconds, lw=auto = line widths scaled to the canvas width.
+  // look=flat (the divider of the new brand, .pdiv): peaks in the style of the logo's cardiogram (a small bump, or a sharp spike
+  // up and down) run across the whole width, with random heights, directions and spacing, and a new random line for every pass.
+  // The line itself is not shown (Kostas: no track ahead of the light); the lit section is a plain ivory stroke, with no pen
+  // point and no glow, as in the flat logo. data-speed = seconds the lit section takes to pass a point.
   const BEAT = [[0, 0], [.03, -.1], [.06, 1], [.1, -.66], [.145, .3], [.17, .04], [.2, .24], [.235, -.05], [.26, 0], [1, 0]];
-  document.querySelectorAll('.ecg canvas, canvas.ecg-pulse').forEach(cv => {
-    const ctx = cv.getContext('2d'), o = cv.dataset, num = (k, v) => o[k] != null ? +o[k] : v;
-    let W = 0, H = 0, d = 1, pts = [], acc = [], total = 0, L = 600, lw = 1, vis = true, raf = 0;
+  document.querySelectorAll('.ecg canvas, canvas.ecg-pulse, .pdiv canvas').forEach(cv => {
+    const ctx = cv.getContext('2d'), o = cv.dataset, num = (k, v) => o[k] != null ? +o[k] : v, flat = o.look === 'flat', brand = o.look === 'brand';
+    let W = 0, H = 0, d = 1, pts = [], acc = [], total = 0, L = 600, lw = 1, vis = true, raf = 0, gen = null, ps = 0;
     const size = () => {
       const r = cv.getBoundingClientRect(); d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
       cv.width = W * d; cv.height = H * d;
@@ -188,24 +194,64 @@
         sp = W < 600 ? 190 : 340; const cw = .26 * sp, n = Math.max(1, Math.floor((W - cw - sp * .3) / sp) + 1), x0 = (W - (n - 1) * sp - cw) / 2;
         beats = Array.from({length: n}, (_, i) => [x0 + i * sp, [1, .9, .96, .86][i % 4]]);
       }
+      if (flat) { gen = () => {
+        const k = Math.min(1, H / 84), R = (a, b) => a + Math.random() * (b - a);
+        let x = lx + R(16, 44) * k; pts = [[lx, mid]];
+        while (x < rx - 70 * k) {
+          if (Math.random() < .3) { const a = R(6, 11) * k * (Math.random() < .25 ? -1 : 1); pts.push([x, mid], [x + 10 * k, mid - a], [x + 19 * k, mid]); x += 19 * k; }
+          else { const a = R(.4, 1.12) * k * (Math.random() < .18 ? -1 : 1); pts.push([x, mid], [x + 11 * k, mid - 30 * a], [x + 27 * k, mid + 32 * a * R(.6, 1.05)], [x + 39 * k, mid]); x += 39 * k; }
+          x += (Math.random() < .14 ? R(60, 110) : R(12, 44)) * k;
+        }
+        pts.push([rx, mid]); lw = Math.max(.75, k);
+        acc = [0]; for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+        total = acc[acc.length - 1]; L = Math.max(240, W * .3);
+      }; gen(); return; }
+      {
       pts = [[lx, mid]];
       beats.forEach(([bx, k]) => BEAT.forEach(([u, v]) => { if (u <= .26) pts.push([bx + u * sp, mid - v * A * k]); }));
       pts.push([rx, mid]);
+      }
       acc = [0]; for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
       total = acc[acc.length - 1]; L = (total - (rx - lx)) / beats.length + sp * 1.05;   // the lit section: about one heartbeat of path
     };
     const at = s => { let i = 1; while (i < acc.length - 1 && acc[i] < s) i++; const f = (s - acc[i - 1]) / ((acc[i] - acc[i - 1]) || 1); return [i, pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f]; };
     const sub = (s0, s1) => { const [i0, ax, ay] = at(s0), [i1, bx, by] = at(s1), o = [[ax, ay]]; for (let i = i0; i < i1; i++) o.push(pts[i]); o.push([bx, by]); return o; };
+    // brand look: the glow is not drawn as wide strokes (their edges showed as rings, Kostas 2026-12-15) but as one turquoise
+    // stroke on a hidden canvas, laid over the line twice through a blur filter (a soft and a wide halo)
+    const gcv = brand ? document.createElement('canvas') : null, gx = gcv && gcv.getContext('2d'), canBlur = gx && 'filter' in ctx; let gfade = null;
+    const gpoly = (q, w, a) => { gx.globalAlpha = a; gx.lineWidth = w * lw; gx.strokeStyle = '#3FD0C0'; gx.beginPath(); q.forEach(([x, y], i) => i ? gx.lineTo(x, y) : gx.moveTo(x, y)); gx.stroke(); };
     const poly = (q, w, col, a) => { ctx.globalAlpha = a; ctx.lineWidth = w * lw; ctx.strokeStyle = col; ctx.beginPath(); q.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
-    const LAYERS = [[24, 'rgba(50,130,255,.1)'], [13, 'rgba(60,145,255,.22)'], [7, 'rgba(80,160,255,.5)'], [3.6, 'rgba(150,200,255,.9)'], [2, '#f6faff']];
+    // look=brand: the realistic pulse of index-logo3 in the colours of the new brand (turquoise glow, ivory core), Kostas 2026-12-15
+    const LAYERS = flat ? [[2, '#F1FBF9']] : brand ? [[3.4, 'rgba(160,236,226,.9)'], [2, '#F1FBF9']] : [[24, 'rgba(50,130,255,.1)'], [13, 'rgba(60,145,255,.22)'], [7, 'rgba(80,160,255,.5)'], [3.6, 'rgba(150,200,255,.9)'], [2, '#f6faff']];
     const draw = t => {
       ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
-      if (still) { ctx.lineCap = 'round'; LAYERS.forEach(([w, c]) => poly(pts, w, c, 1)); return; }
-      const speed = L / .5, P = (total + L) / speed + num('gap', 1), ph = ((t % P) + P) % P, head = ph * speed;
+      // flat look with motion off: the whole line, still, fading out towards both ends
+      const base = a => { const g = ctx.createLinearGradient(pts[0][0], 0, pts[pts.length - 1][0], 0); g.addColorStop(0, 'rgba(241,251,249,0)'); g.addColorStop(.12, '#F1FBF9'); g.addColorStop(.88, '#F1FBF9'); g.addColorStop(1, 'rgba(241,251,249,0)'); ctx.lineCap = 'round'; poly(pts, 2, g, a); ctx.globalAlpha = 1; };
+      if (still) { if (flat) return base(.9); ctx.lineCap = 'round'; LAYERS.forEach(([w, c]) => poly(pts, w, c, 1)); return; }
+      const speed = L / num('speed', .5), P = (total + L) / speed + num('gap', 1), ph = ((t % P) + P) % P;
+      // flat look: when a pass and its pause are over (or the clock restarted), draw a new random line and start again
+      if (flat && (t < ps || t - ps >= P)) { gen(); ps = t; }
+      const head = flat ? (t - ps) * speed : ph * speed;
       if (head - L > total) return;
       const s1 = Math.min(head, total), tail = head - L, fade = L * .3, K = 16, s0 = Math.max(0, tail);
       if (s1 - s0 < 1) return;
-      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalCompositeOperation = flat ? 'source-over' : 'lighter';
+      if (brand) {
+        const gw = Math.ceil(cv.width / 4), gh = Math.ceil(cv.height / 4), gd = d / 4;   // glow at quarter size: 16x fewer pixels to blur, and softer
+        if (gcv.width !== gw || gcv.height !== gh) { gcv.width = gw; gcv.height = gh; }
+        gx.setTransform(gd, 0, 0, gd, 0, 0); gx.clearRect(0, 0, W, H); gx.lineJoin = 'round'; gx.lineCap = 'round';
+        if (!canBlur) { gx.shadowColor = 'rgba(63,208,192,.8)'; gx.shadowBlur = 14 * lw * gd; }
+        for (let k = 0; k < K; k++) { const a = Math.max(0, tail + fade * k / K), z = Math.min(s1, tail + fade * (k + 1) / K); if (z - a > .5) gpoly(sub(a, z), 6, (k + 1) / (K + 1)); }
+        const gs = Math.max(0, tail + fade); if (s1 - gs > .5) gpoly(sub(gs, s1), 6, 1);
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+        if (canBlur) { gx.globalAlpha = 1; gx.setTransform(1, 0, 0, 1, 0, 0); gx.globalCompositeOperation = 'copy'; gx.filter = 'blur(' + (9 * lw * gd).toFixed(2) + 'px)'; gx.drawImage(gcv, 0, 0); gx.filter = 'none'; gx.globalCompositeOperation = 'source-over'; }
+        // fade the halo out towards the top and bottom of the canvas, so a tall peak never shows its glow cut off by a straight
+        // edge (Kostas 2026-12-15)
+        if (!gfade || gfade.h !== gh) { gfade = gx.createLinearGradient(0, 0, 0, gh); gfade.h = gh; [[0, 0], [.3, 1], [.7, 1], [1, 0]].forEach(([o, v]) => gfade.addColorStop(o, 'rgba(0,0,0,' + v + ')')); }
+        gx.setTransform(1, 0, 0, 1, 0, 0); gx.globalAlpha = 1; gx.globalCompositeOperation = 'destination-in'; gx.fillStyle = gfade; gx.fillRect(0, 0, gw, gh); gx.globalCompositeOperation = 'source-over';
+        ctx.imageSmoothingQuality = 'high'; ctx.globalAlpha = 1; ctx.drawImage(gcv, 0, 0, cv.width, cv.height); ctx.globalAlpha = .55; ctx.drawImage(gcv, 0, 0, cv.width, cv.height);
+        ctx.restore();
+      }
       LAYERS.forEach(([w, c]) => {
         // the tail fades out over its last 30%, drawn in short pieces of rising brightness; the rest is one stroke
         ctx.lineCap = 'butt';
@@ -213,7 +259,7 @@
         const bs = Math.max(0, tail + fade); ctx.lineCap = 'round'; if (s1 - bs > .5) poly(sub(bs, s1), w, c, 1);
       });
       // a bright point at the pen
-      if (head < total) { const [, hx, hy] = at(head), pa = Math.min(1, head / 40, (total - head) / 40), R = 14 * lw, g = ctx.createRadialGradient(hx, hy, 0, hx, hy, R); g.addColorStop(0, 'rgba(240,248,255,.95)'); g.addColorStop(.3, 'rgba(120,185,255,.45)'); g.addColorStop(1, 'rgba(60,140,255,0)'); ctx.globalAlpha = Math.max(0, pa); ctx.fillStyle = g; ctx.fillRect(hx - R, hy - R, 2 * R, 2 * R); }
+      if (!flat && head < total) { const [, hx, hy] = at(head), pa = Math.min(1, head / 40, (total - head) / 40), R = 14 * lw, g = ctx.createRadialGradient(hx, hy, 0, hx, hy, R); g.addColorStop(0, brand ? 'rgba(241,251,249,.95)' : 'rgba(240,248,255,.95)'); g.addColorStop(.3, brand ? 'rgba(63,208,192,.45)' : 'rgba(120,185,255,.45)'); g.addColorStop(1, brand ? 'rgba(63,208,192,0)' : 'rgba(60,140,255,0)'); ctx.globalAlpha = Math.max(0, pa); ctx.fillStyle = g; ctx.fillRect(hx - R, hy - R, 2 * R, 2 * R); }
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     };
     // the clock restarts each time the divider comes into view, so the first pass always starts at the left edge

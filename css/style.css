@@ -317,6 +317,9 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
 .hero.sub .ctas{margin-bottom:0}
 @media(max-width:900px){.hero.sub .in{padding-top:18px}}
 .soc.con{margin-top:4px;flex-wrap:wrap;gap:8px}
+/* footer: social buttons on top of the contact buttons in the Επικοινωνία column (Kostas 2026-12-15), same size */
+.soc.fsoc{margin-top:4px;gap:8px}.foot h4.fcon{margin-top:28px}
+.soc.fsoc a{width:40px;height:40px;border-radius:10px}.soc.fsoc svg{width:22px;height:22px}.soc.fsoc a[aria-label="Facebook"] svg{width:24px;height:24px}
 .soc.con a{width:40px;height:40px;border-radius:10px}
 .soc.con svg{width:22px;height:22px}
 .soc a[data-k="phone"]{background:#f3f2ee;color:#0a0c13}
