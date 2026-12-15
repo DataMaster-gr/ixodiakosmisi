@@ -58,21 +58,9 @@ python3 build.py .
 Όλες οι εκκρεμότητες και οι σημειώσεις μας βρίσκονται στο [EKKREMOTITES.md](EKKREMOTITES.md). Στις σελίδες του site δεν εμφανίζεται καμία σημείωση προσχεδίου.
 
 
-## Δοκιμαστική σελίδα: κίνηση λογότυπου με το scroll
+## Αρχική με intro
 
-https://datamaster-gr.github.io/ixodiakosmisi/index-logo.html
-
-Δοκιμή μόνο (noindex, εκτός sitemap). Η κανονική αρχική `index.html` δεν αλλάζει. Για αφαίρεση: σβήνουμε το μπλοκ «HOME, TEST VARIATION» στο `build.py`, τα `js/logomotion.js`, `img/hero-motion/` και `index-logo.html`.
-
-## Δοκιμαστική σελίδα 2: συναρμολόγηση ακουστικών με το scroll
-
-https://datamaster-gr.github.io/ixodiakosmisi/index-parts.html
-
-Δοκιμή μόνο (noindex, εκτός sitemap). Τα ακουστικά είναι το ίδιο το λογότυπο σε 4x ανάλυση (`img/parts/hp4-source.webp`), χωρισμένο σε στέκα, περίβλημα και μαξιλαράκι ανά πλευρά, με ζωγραφισμένη την κρυφή όψη του περιβλήματος· το ηχείο είναι σχεδιασμένο σε SVG. Μπαίνουν από έξω από το κάδρο και ενώνονται ενώ το πλάνο απομακρύνεται. Τα κομμάτια παράγονται με `python3 img/parts/make-parts.py img/parts/hp4-source.webp img/parts/` (θέλει Pillow και numpy). Για αφαίρεση: μπλοκ «TEST VARIATION 2» στο `build.py`, `js/partsmotion.js`, `img/parts/`, `index-parts.html`.
-
-### Δοκιμή 3D ακουστικών: `index-3d.html`
-
-Δοκιμή μόνο (noindex, εκτός sitemap). Τρισδιάστατα ακουστικά (three.js) που γυρίζουν στο scroll από το πλάι στην όψη του λογότυπου και σβήνουν μέσα σε αυτό. Για αφαίρεση: μπλοκ «TEST VARIATION 3» στο `build.py`, `js/hero3d.js`, `js/three.min.js`, `img/logo-hero.webp`, μπλοκ «3D headset hero» στο `css/style.css`, `index-3d.html`.
+Η αρχική (`index2.html`) ανοίγει με το intro «Καλώς ήλθατε»: με δύο scroll το λογότυπο σχηματίζεται από το καρδιογράφημα και πηγαίνει στη θέση του (js/intro2.js, μπλοκ `.i2` στο css/petrol.css). Παίζει μία φορά ανά επίσκεψη· με `?intro` στο τέλος του link παίζει ξανά. Δοκιμαστικές παραλλαγές (noindex): `index-intro.html` (αυτόματο intro), `index-intro2.html`, `index-petrol.html` (χωρίς intro). Οι παλιές δοκιμαστικές αρχικές με το παλιό λογότυπο αφαιρέθηκαν στις 2026-12-15.
 
 ## Hosting (Plesk, HappyByte)
 

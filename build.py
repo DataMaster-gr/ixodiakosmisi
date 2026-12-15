@@ -644,9 +644,9 @@ def build():
 {cta()}'''
 
 
-    # HOME, TEST VARIATION: logo intro (autoplays on load; ?scroll = scroll-driven) built on the hero banner (img/hero-banner.jpg). index.html is untouched.
-    # img/hero-motion/ holds the banner without its logo (plate.jpg) and the logo parts cut from the same picture, in the same frame.
-    # Rollback = delete this block, js/logomotion.js, img/hero-motion/ and the "Scroll-driven logo intro" block in css/style.css.
+    # Pieces of the home page shared by the home variants below: h1/lead of the hero, the photo carousel lower on the page
+    # (car) and where it goes (cut). The old-logo test pages (index-logo, -logo2, -logo3, -parts, -3d, diaxoristika) were
+    # removed after the new brand went live on main (Kostas 2026-12-15).
     a = body.index('<section class="hero"'); b = body.index('</section>', a) + len('</section>')
     hero = body[a:b]; rest = body[b:]
     h1 = hero[hero.index('<h1>') + 4:hero.index('</h1>')]; la = hero.index('<p class="lead">'); lb = hero.index('</p>', la); lead = hero[la + 16:lb]
@@ -654,42 +654,6 @@ def build():
     # carousel further down the page: photos only, no call/booking buttons (they repeat the hero's; Kostas 2026-12-10)
     car = re.sub(r'<div class="row"><div class="ctas">.*?</div>\s*</div>', '', car, count=1, flags=re.S)
     cut = rest.index('<section class="band"', rest.index('class="facts"')); cut = rest.index('<section class="band"', cut + 10)
-    SP = [(31,35,"#6fb6ff"),(27,31,"#ffffff"),(23,38,"#ffb070"),(19,34,"#6fb6ff"),(33,40,"#9d7bff"),(29,27,"#6fb6ff"),(15,36,"#ffffff"),(35,32,"#ffb070"),
-          (68,35,"#6fb6ff"),(72,31,"#ffffff"),(76,38,"#ffb070"),(80,34,"#6fb6ff"),(66,40,"#9d7bff"),(70,27,"#6fb6ff"),(85,36,"#ffffff"),(64,32,"#ffb070")]
-    sparks = "".join(f'<i style="left:{x}%;top:{y}%;--c:{c}"></i>' for x, y, c in SP)
-    LY = (("wl", 12.143, 21.972, 23.571, 330, 191), ("wr", 65.571, 22.722, 27.286, 382, 193), ("hp", 33.0, 11.147, 35.143, 492, 296),
-          ("wc", 43.714, 23.794, 13.571, 190, 112), ("tx", 21.143, 44.587, 59.0, 826, 133))
-    layers = "".join(f'<img class="lgm-l lgm-{k}" src="img/hero-motion/{k}.webp" width="{w}" height="{h}" alt="" style="left:{x}%;top:{y}%;width:{wd}%">' for k, x, y, wd, w, h in LY)
-    lgm = f'''<section class="lgm"><div class="lgm-stage"><div class="lgm-frame">
-<img class="lgm-plate" src="img/hero-motion/plate.jpg" width="1400" height="933" alt="">
-<img class="lgm-final" src="img/hero-banner.jpg" width="1400" height="933" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events: DJ, φωτισμός, διακόσμηση και κόσμος που χορεύει" fetchpriority="high">
-<div class="lgm-glow"></div>{layers}<div class="lgm-sparks" aria-hidden="true">{sparks}</div></div>
-<div class="lgm-scrim"></div>
-<div class="lgm-copy"><h1>{h1}</h1><p class="lead">{lead}</p>
-<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div>
-<div class="lgm-hint" aria-hidden="true"><span>Scroll</span><i></i></div></div></section>'''
-    page("index-logo.html", "Δοκιμή: κίνηση λογότυπου | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με κίνηση του λογότυπου.",
-         lgm + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/logomotion.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False, theme=None)
-
-    # HOME, TEST VARIATION: minimal logo intro on the client's plain logo picture (index-logo2.html), plays on its own on load.
-    # img/hero-motion2/: the client's picture (1106x710) taken to 2x (2212x1420: Real-ESRGAN x4plus super-resolution, scaled down to 2x);
-    # plate.jpg = its background without the logo (rebuilt), the .webp files = logo parts in the same frame (hp = the headphones alone, matted at 4x,
-    # without the dark disc behind the inner wave; waves = bright core + a glow grown from the core only; inner wave and EVENTS =
-    # white strokes only; sparks = small dots only), final.jpg = all of it composited (static fallback). Rollback = delete this block, js/logomotion2.js,
-    # img/hero-motion2/ and the "Minimal logo intro" block in css/style.css.
-    # Divider on this page: variation D (electric heart pulse, Kostas 2026-12-07) instead of the site-wide PULSE.
-    LY2 = (("hp", 31.51, 21.056, 34.72, 768, 460), ("wi", 41.41, 35.493, 13.834, 306, 163), ("ev", 43.4, 48.028, 11.076, 245, 49), ("wl", 4.656, 24.859, 27.486, 608, 433), ("wr", 65.506, 25.0, 30.154, 667, 432), ("sp", 0.859, 19.507, 97.649, 2160, 541), ("tx", 13.11, 60.775, 73.825, 1633, 145))
-    layers2 = "".join(f'<img class="lgm-l lg2-{k}" src="{ver(f'img/hero-motion2/{k}.webp')}" width="{w}" height="{h}" alt="" style="left:{x}%;top:{y}%;width:{wd}%">' for k, x, y, wd, w, h in LY2)
-    lg2 = f'''<section class="lgm lg2"><div class="lgm-stage"><div class="lgm-frame">
-<img class="lgm-plate" src="{ver("img/hero-motion2/plate.jpg")}" width="2212" height="1420" alt="">
-<img class="lgm-final" src="{ver("img/hero-motion2/final.jpg")}" width="2212" height="1420" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" fetchpriority="high">
-<div class="lgm-glow"></div>{layers2}</div>
-<div class="lgm-scrim"></div>
-<div class="lgm-copy"><h1>{h1}</h1><p class="lead">{lead}</p>
-<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div></div></section>'''
-    page("index-logo2.html", "Δοκιμή: λιτό λογότυπο | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με λιτή κίνηση του λογότυπου.",
-         lg2 + (rest[:cut] + car + rest[cut:]).replace(PULSE, PULSE_ECG), [], "index", extra=f'<script src="{ver("js/logomotion2.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False, theme=None)
-
     # HOME in the new brand (Kostas 2026-12-14: "this is the main theme"). `body` above is still the old-brand markup, because the
     # old test variants below are cut from it; `pet` swaps its first carousel slide (old logo banner) for the new logo on the plain
     # background. The divider swap happens in page() for every petrol page. index-petrol.html = the same page under the name of
@@ -736,61 +700,6 @@ def build():
 
     page("index-petrol.html", "Δοκιμή: νέα ταυτότητα (petrol) | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με τη νέα εταιρική ταυτότητα: λογότυπο, χρώματα και γραμματοσειρές.",
          pet, [], "index", canon_fn="index.html", robots="noindex", sitemap=False)
-
-    # HOME, TEST VARIATION: logo intro driven by scroll (index-logo3.html), Kostas 2026-12-08. Parts and placement of index-logo2,
-    # without the picture's static cardiograms (side waves and inner wave): the electric pulse of divider D runs behind the
-    # headphones on a permanent loop instead (canvas.ecg-pulse, drawn by main.js), so the page has no divider D/C under the hero.
-    # Opens on "WELCOME / Καλώς ήλθατε" that crumbles into dust on scroll, with a clear scroll cue. js/logomotion3.js,
-    # "Logo intro on scroll" block in css/style.css. No soft glow flash inside the headphones (Kostas 2026-12-10).
-    # No sparks picture (sp.webp) either (Kostas 2026-12-10); Kostas preferred none over drawn stars. Rollback = delete this block, that file and that CSS block.
-    layers3 = "".join(f'<img class="lgm-l lg2-{k}" src="{ver(f'img/hero-motion2/{k}.webp')}" width="{w}" height="{h}" alt="" style="left:{x}%;top:{y}%;width:{wd}%">' for k, x, y, wd, w, h in LY2 if k not in ("wi", "wl", "wr", "sp"))
-    lg3 = f'''<section class="lgm lg2 lg3"><div class="lgm-stage"><div class="lgm-frame">
-<img class="lgm-plate" src="{ver("img/hero-motion2/plate.jpg")}" width="2212" height="1420" alt="">
-<img class="lgm-final" src="{ver("img/hero-motion2/final.jpg")}" width="2212" height="1420" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" fetchpriority="high">
-<canvas class="lg3-pulse ecg-pulse" data-beats=".1:.72,.19:1,.5:.36,.81:1,.9:.72" data-spf=".2" data-amp=".13" data-y=".437" data-x0=".03" data-x1=".97" data-gap=".5" data-lw="auto" aria-hidden="true"></canvas>{layers3}</div>
-<canvas class="lg3-welcome" aria-hidden="true"></canvas>
-<div class="lg3-hint" aria-hidden="true"><span class="lg3-mouse"><i></i></span><b>Κάντε scroll</b><span class="lg3-chev"><i></i><i></i></span></div>
-<div class="lgm-scrim"></div>
-<div class="lgm-copy"><h1>{h1}</h1><p class="lead">{lead}</p>
-<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div></div></section>'''
-    page("index-logo3.html", "Δοκιμή: λογότυπο με scroll | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με κίνηση του λογότυπου στο scroll.",
-         lg3 + (rest[:cut] + car + rest[cut:]).replace(PULSE, "", 1), [], "index", extra=f'<script src="{ver("js/logomotion3.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False, theme=None)
-
-    # HOME, TEST VARIATION 2: the headphones assemble from their parts while the view zooms out (index-parts.html). index.html is untouched.
-    # img/parts/ = the logo headphones at 4x resolution (hp4-source.webp, super-resolved from the original artwork), cut by make-parts.py into
-    # band / shell / ear cushion per side, with the hidden open face of each shell painted in. drv.svg = drawn speaker driver (left cup; mirrored for the right).
-    # Rollback = delete this block, js/partsmotion.js, img/parts/ and the "Exploded headphones" block in css/style.css.
-    def xp(src, side, dx, a, b, ea, eb, dy=0):
-        flip = ' style="transform:scaleX(-1)"' if side > 0 and src.endswith(".svg") else ""
-        return (f'<div class="xp-p{" xp-in" if src.endswith(".svg") else ""}" data-dx="{dx}" data-dy="{dy}" data-a="{a}" data-b="{b}" data-ea="{ea}" data-eb="{eb}" data-s="{side}">'
-                f'<img src="img/parts/{src}" alt="" width="492" height="296"{flip}></div>')
-    # (file, side, exploded x offset, join from, join to, enter from, enter to)
-    parts = xp("drv.svg", -1, -70, .36, .52, .02, .16) + xp("drv.svg", 1, 70, .36, .52, .02, .16)
-    parts += xp("shellL.webp", -1, -170, .40, .58, .14, .28) + xp("cushL.webp", -1, 10, .34, .56, .08, .22)
-    parts += xp("shellR.webp", 1, 170, .40, .58, .14, .28) + xp("cushR.webp", 1, -10, .34, .56, .08, .22)
-    parts += xp("band.webp", 0, 0, .44, .62, .20, .34, dy=-120)
-    layers2 = "".join(f'<img class="lgm-l lgm-{k}" src="img/hero-motion/{k}.webp" width="{w}" height="{h}" alt="" style="left:{x}%;top:{y}%;width:{wd}%">' for k, x, y, wd, w, h in LY if k != "hp")
-    xpm = f'''<section class="lgm xp"><div class="lgm-stage"><div class="lgm-frame">
-<div class="xp-bg"><img class="lgm-plate" src="img/hero-motion/plate.jpg" width="1400" height="933" alt="">
-<img class="lgm-final" src="img/hero-banner.jpg" width="1400" height="933" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events: DJ, φωτισμός, διακόσμηση και κόσμος που χορεύει" fetchpriority="high"></div>
-<div class="lgm-glow"></div>{layers2}<div class="lgm-sparks" aria-hidden="true">{sparks}</div>
-<div class="xp-rig" aria-hidden="true">{parts}</div></div>
-<div class="lgm-scrim"></div>
-<div class="lgm-copy"><h1>{h1}</h1><p class="lead">{lead}</p>
-<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div>
-<div class="lgm-hint" aria-hidden="true"><span>Scroll</span><i></i></div></div></section>'''
-    page("index-parts.html", "Δοκιμή: συναρμολόγηση ακουστικών | Ηχοδιακόσμηση", "Δοκιμαστική αρχική: τα ακουστικά του λογότυπου συναρμολογούνται από τα εξαρτήματά τους στο scroll.",
-         xpm + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/partsmotion.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False, theme=None)
-
-    # HOME, TEST VARIATION 3: a real 3D headset (three.js) turns from side view to the logo's front view on scroll (index-3d.html). index.html is untouched.
-    # Rollback = delete this block, js/hero3d.js, js/three.min.js, img/logo-hero.webp and the "3D headset hero" block in css/style.css.
-    h3d = f'''<section class="h3d"><div class="h3d-stage"><div class="spec h3d-spec" aria-hidden="true"><canvas></canvas></div><canvas class="h3d-cv" aria-hidden="true"></canvas><img class="h3d-banner" src="img/hero-banner-hd-1536.webp" srcset="img/hero-banner-hd-1536.webp 1536w, img/hero-banner-hd-3072.webp 3072w" sizes="(max-width:700px) 150vw, (max-width:1575px) 1260px, 80vw" width="1536" height="1024" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events">
-<div class="h3d-in"><img class="h3d-logo" src="img/logo-hero.webp" width="1400" height="650" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events">
-<div class="h3d-text"><h1>{h1}</h1><p class="lead">{lead}</p>
-<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div></div>
-<div class="h3d-hint" aria-hidden="true"><span>Scroll</span><i></i></div></div></section>'''
-    page("index-3d.html", "Δοκιμή: 3D ακουστικά | Ηχοδιακόσμηση", "Δοκιμαστική αρχική: 3D ακουστικά που γυρίζουν από το πλάι στην όψη του λογότυπου στο scroll.",
-         h3d + rest[:cut] + car + rest[cut:], [], "index", extra=f'<script src="{ver("js/three.min.js")}" defer></script><script src="{ver("js/hero3d.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False, theme=None)
 
     # SERVICES OVERVIEW
     cr = [("Αρχική",HOME),("Υπηρεσίες","ypiresies.html")]
@@ -1019,23 +928,6 @@ def build():
 <h2>Πόσο τα κρατάμε</h2><p>Για όσο χρειάζεται για την εξυπηρέτηση του αιτήματός σας και την εκτέλεση της εκδήλωσης, εκτός αν ο νόμος προβλέπει διαφορετικά.</p>
 <h2>Τα δικαιώματά σας</h2><p>Έχετε δικαίωμα πρόσβασης, διόρθωσης και διαγραφής των στοιχείων σας, σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (ΓΚΠΔ). Επικοινωνήστε μαζί μας στο <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div></section>'''
     page("politiki-aporritou.html","Πολιτική Απορρήτου | Ηχοδιακόσμηση","Πώς χρησιμοποιούμε και προστατεύουμε τα στοιχεία που μας δίνετε μέσω του ιστότοπου.", body, [crumbs_ld(cr)], robots="noindex, follow", sitemap=False)
-
-    # TEST PAGE for the client: the four divider variations one under the other, to choose one (noindex, not in the sitemap).
-    # The live choice is PULSE above; this page only shows them side by side. Rollback = delete this block.
-    def var_block(letter, name, desc, html):
-        return (f'<section class="band" style="border-top:0;padding-block:clamp(40px,5vw,72px) 18px"><div class="wrap">'
-                f'<span class="kicker">Επιλογή {letter}</span><h2>{name}</h2><p class="mute" style="max-width:62ch">{desc}</p></div></section>'
-                f'{html}<div style="height:clamp(24px,3vw,40px)"></div>')
-    cmp_body = ('<section class="band" style="border-top:0;padding-block:clamp(56px,7vw,104px) 0"><div class="wrap">'
-                '<h1>Διαχωριστικό ενοτήτων: τέσσερις επιλογές</h1><p class="lead" style="max-width:64ch">Το κινούμενο «ηχητικό» διαχωριστικό μπαίνει ανάμεσα στις ενότητες του site. '
-                'Δείτε τις τέσσερις εκδοχές και διαλέξτε αυτή που σας αρέσει. Όλες κινούνται συνέχεια, σαν μουσική που παίζει.</p></div></section>'
-                + var_block("A", "Μπάρες equalizer", "Λεπτές κάθετες μπάρες που ανεβοκατεβαίνουν, σαν τον ισοσταθμιστή μιας κονσόλας. Λιτό και ήσυχο.", PULSE_BARS)
-                + var_block("B", "Φάσμα με χρώματα", "Πολύχρωμες μπάρες με κύματα που κυλάνε από άκρη σε άκρη. Το πιο ζωηρό και «πάρτι».", PULSE_SPEC)
-                + var_block("C", "LED μπλε προς μωβ", "Τμηματικές λυχνίες LED όπως στα VU meter, σε μπλε και μωβ, στα χρώματα του λογότυπου. Αυτή είναι σήμερα στο site.", PULSE_LEDS)
-                + var_block("D", "Ηλεκτρικός παλμός", "Ένας ηλεκτρικός παλμός καρδιάς στα μπλε νέον του λογότυπου: ένα φωτεινό κομμάτι της γραμμής τρέχει από αριστερά προς τα δεξιά, σβήνει για λίγο και ξαναρχίζει. Ανάμεσα στους παλμούς δεν φαίνεται τίποτα.", PULSE_ECG)
-                + '<section class="band"><div class="wrap"><p class="mute">Πείτε μας απλώς το γράμμα (A, B, C ή D) και θα μπει σε όλες τις σελίδες.</p></div></section>')
-    page("diaxoristika.html", "Δοκιμή: διαχωριστικά ενοτήτων | Ηχοδιακόσμηση", "Σύγκριση των τεσσάρων εκδοχών του κινούμενου διαχωριστικού.",
-         cmp_body, [], robots="noindex", sitemap=False, theme=None)
 
     build_events()
     build_404()
