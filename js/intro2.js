@@ -1,13 +1,17 @@
-// Scroll intro of the new brand (test page index-intro2.html, Kostas 2026-12-15). The section is three screens tall and its
+// Scroll intro of the new brand (home page index2.html and test page index-intro2.html, Kostas 2026-12-15). The section is three screens tall and its
 // stage stays pinned, so the visitor scrolls two screens through it: p = 0 at the top, 0.5 after the first screen, 1 after the second.
 //   0 -> 0.5  WELCOME / Καλώς ήλθατε crumbles into dust (as on index-logo3) while the light of the cardiogram draws the logo in
 //             the middle of the screen: the CSS animations of img/brand/logo-intro.svg are paused and scrubbed by p.
 //   0.5 -> 1  the logo shrinks into its place in the hero (.i2-slot) while the navbar and the phone bar slide in (--i2n on <html>)
 //             and the headline and buttons fade in.
 // Scrolling back plays it backwards. No automatic glide: it stays wherever the visitor stops.
+// Once per visit (Kostas 2026-12-15): the intro plays on the first home view of a browser session; coming back to the home
+// page in the same visit (sessionStorage, cleared when the browser closes) opens straight on the finished hero. ?intro forces it.
 {
   const sec = document.querySelector('.i2');
-  if (sec && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let seen = false;
+  try { seen = sessionStorage.getItem('ixo-intro') === '1' && !/[?&]intro\b/.test(location.search); sessionStorage.setItem('ixo-intro', '1'); } catch (e) {}
+  if (sec && !seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const q = s => sec.querySelector(s), stage = q('.i2-stage'), slot = q('.i2-slot'), logo = q('svg.lgi'), copy = q('.i2-copy'), hint = q('.i2-hint'), wc = q('.i2-welcome');
     const root = document.documentElement, hd = document.querySelector('header.top');
     sec.classList.add('js');
