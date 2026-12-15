@@ -218,7 +218,7 @@
     const sub = (s0, s1) => { const [i0, ax, ay] = at(s0), [i1, bx, by] = at(s1), o = [[ax, ay]]; for (let i = i0; i < i1; i++) o.push(pts[i]); o.push([bx, by]); return o; };
     // brand look: the glow is not drawn as wide strokes (their edges showed as rings, Kostas 2026-12-15) but as one turquoise
     // stroke on a hidden canvas, laid over the line twice through a blur filter (a soft and a wide halo)
-    const gcv = brand ? document.createElement('canvas') : null, gx = gcv && gcv.getContext('2d'), canBlur = gx && 'filter' in ctx;
+    const gcv = brand ? document.createElement('canvas') : null, gx = gcv && gcv.getContext('2d'), canBlur = gx && 'filter' in ctx; let gfade = null;
     const gpoly = (q, w, a) => { gx.globalAlpha = a; gx.lineWidth = w * lw; gx.strokeStyle = '#3FD0C0'; gx.beginPath(); q.forEach(([x, y], i) => i ? gx.lineTo(x, y) : gx.moveTo(x, y)); gx.stroke(); };
     const poly = (q, w, col, a) => { ctx.globalAlpha = a; ctx.lineWidth = w * lw; ctx.strokeStyle = col; ctx.beginPath(); q.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
     // look=brand: the realistic pulse of index-logo3 in the colours of the new brand (turquoise glow, ivory core), Kostas 2026-12-15
@@ -245,6 +245,10 @@
         const gs = Math.max(0, tail + fade); if (s1 - gs > .5) gpoly(sub(gs, s1), 6, 1);
         ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
         if (canBlur) { gx.globalAlpha = 1; gx.setTransform(1, 0, 0, 1, 0, 0); gx.globalCompositeOperation = 'copy'; gx.filter = 'blur(' + (9 * lw * gd).toFixed(2) + 'px)'; gx.drawImage(gcv, 0, 0); gx.filter = 'none'; gx.globalCompositeOperation = 'source-over'; }
+        // fade the halo out towards the top and bottom of the canvas, so a tall peak never shows its glow cut off by a straight
+        // edge (Kostas 2026-12-15)
+        if (!gfade || gfade.h !== gh) { gfade = gx.createLinearGradient(0, 0, 0, gh); gfade.h = gh; [[0, 0], [.3, 1], [.7, 1], [1, 0]].forEach(([o, v]) => gfade.addColorStop(o, 'rgba(0,0,0,' + v + ')')); }
+        gx.setTransform(1, 0, 0, 1, 0, 0); gx.globalAlpha = 1; gx.globalCompositeOperation = 'destination-in'; gx.fillStyle = gfade; gx.fillRect(0, 0, gw, gh); gx.globalCompositeOperation = 'source-over';
         ctx.imageSmoothingQuality = 'high'; ctx.globalAlpha = 1; ctx.drawImage(gcv, 0, 0, cv.width, cv.height); ctx.globalAlpha = .55; ctx.drawImage(gcv, 0, 0, cv.width, cv.height);
         ctx.restore();
       }

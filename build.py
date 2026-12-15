@@ -84,7 +84,7 @@ PULSE = PULSE_LEDS   # variation C (chosen)
 # Divider of the new brand: the realistic repeating heartbeat of index-logo3 (same beats and timing), in turquoise and ivory
 # (Kostas 2026-12-15; replaced the flat random trace of 2026-12-14, still in main.js as data-look="flat"). Drawn by the heart-pulse code in
 # js/main.js with data-look="brand"; with reduced motion it is a still line. Styles: .pdiv in css/petrol.css.
-PETROL_DIVIDER = '<div class="pdiv" aria-hidden="true"><canvas data-look="brand" data-beats=".1:.72,.19:1,.5:.36,.81:1,.9:.72" data-spf=".2" data-gap=".5" data-lw="auto" data-x0=".03" data-x1=".97"></canvas></div>'
+PETROL_DIVIDER = '<div class="pdiv" aria-hidden="true"><canvas data-look="brand" data-amp=".36" data-beats=".1:.72,.19:1,.5:.36,.81:1,.9:.72" data-spf=".2" data-gap=".5" data-lw="auto" data-x0=".03" data-x1=".97"></canvas></div>'
 
 # ---------------- content ----------------
 EVENTS = [("Βαφτίσεις", "vaftisi.html"), ("Παιδικά πάρτι", "paidiko-parti.html"), ("Γάμοι", "gamos.html"), ("Εταιρικά events", "etairikes-ekdiloseis.html"), ("Εγκαίνια", "etairikes-ekdiloseis.html"), ("Gender reveal", "gender-reveal.html"), ("Γενέθλια", "genethlia.html"), ("Πάρτι", "parti.html"), ("Εκδηλώσεις συλλόγων & σχολείων", "ekdiloseis-syllogon-sxoleion.html")]
