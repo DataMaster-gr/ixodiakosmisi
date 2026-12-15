@@ -330,60 +330,9 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
 svg.brand{fill:currentColor!important;stroke:none!important}
 .soc a[aria-label="TikTok"] svg{filter:drop-shadow(1px 1px 0 #fe2c55) drop-shadow(-1px -1px 0 #25f4ee);width:24px;height:24px}
 .soc a[aria-label="Facebook"] svg{width:26px;height:26px}
-/* Scroll-driven logo intro on the hero banner (test page index-logo.html). Rollback: delete this block, js/logomotion.js, img/hero-motion/ and the TEST block in build.py */
-.lgm{position:relative;background:#07061a}
-.lgm.js{height:320svh}
-.lgm.js.auto{height:auto}.lgm.js.auto .lgm-hint{display:none}
-.lgm-stage{position:relative;overflow:hidden;isolation:isolate}
-.lgm.js .lgm-stage{position:sticky;top:var(--navh,80px);height:calc(100svh - var(--navh,80px))}
-.lgm-frame{position:relative;aspect-ratio:1400/933;width:100%;max-width:1400px;margin:0 auto}
-.lgm.js .lgm-frame{position:absolute;max-width:none;margin:0}
-.lgm-frame>img{position:absolute;display:block}
-.lgm-plate,.lgm-final{inset:0;width:100%;height:100%}
-.lgm-l,.lgm-plate,.lgm-sparks,.lgm-glow,.lgm-scrim{display:none}
-.lgm.js .lgm-l,.lgm.js .lgm-plate,.lgm.js .lgm-sparks,.lgm.js .lgm-glow,.lgm.js .lgm-scrim{display:block}
-.lgm-l{height:auto;will-change:transform,opacity}
-.lgm-hp{transform-origin:50% 40%}.lgm-wc{transform-origin:50% 70%}.lgm-wl{transform-origin:100% 66%}.lgm-wr{transform-origin:0 62%}
-.lgm-glow{position:absolute;left:10%;top:2%;width:80%;height:62%;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(150,190,255,.6),rgba(110,70,255,.2) 45%,transparent 70%);opacity:0;pointer-events:none;mix-blend-mode:screen}
-.lgm-sparks{position:absolute;inset:0;pointer-events:none}
-.lgm-sparks i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;opacity:0;background:radial-gradient(circle,#fff 0%,var(--c,#6fb6ff) 35%,transparent 70%);box-shadow:0 0 12px 2px var(--c,#6fb6ff)}
-.lgm-scrim{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,rgba(7,6,26,0) 0%,rgba(7,6,26,.82) 48%,#07061a 100%);opacity:0;pointer-events:none}
-.lgm-copy{text-align:center;padding:28px max(5vw,16px) 36px}
-.lgm.js .lgm-copy{position:absolute;left:0;right:0;bottom:0;padding-top:0;padding-bottom:clamp(18px,3svh,36px)}
-.lgm-copy h1{font-size:clamp(28px,3vw,42px);max-width:none;margin:0 auto 10px}
-.lgm-copy .lead{max-width:92ch;margin:0 auto 18px;color:#d6daea}
-.lgm-copy .ctas{justify-content:center;margin:0}
-.lgm-hint{display:none}
-.lgm.js .lgm-hint{display:flex;position:absolute;left:50%;bottom:26px;transform:translateX(-50%);flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#cfd6f3;text-shadow:0 1px 8px #000}
-.lgm-hint i{width:1px;height:44px;background:linear-gradient(180deg,#cfd6f3,rgba(207,214,243,0));animation:lgmhint 1.8s ease-in-out infinite;transform-origin:top}
-@keyframes lgmhint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-.hero.low{border-top:1px solid var(--line)}
-.hero.low h2{max-width:13ch;font-size:clamp(40px,4.2vw,60px)}
-@media(max-width:900px){.hero.low h2{font-size:clamp(30px,8vw,40px)}}
-@media(max-width:700px){.lgm.js{height:280svh}.lgm.js.auto{height:auto}.lgm.js .lgm-copy{padding-bottom:84px}.lgm.js .lgm-hint{bottom:84px}.lgm-copy .lead{font-size:15px;margin-bottom:16px}.lgm-copy h1{font-size:clamp(24px,6.6vw,32px)}.lgm-copy .ctas{flex-direction:row;flex-wrap:nowrap;gap:8px}.lgm-copy .ctas .btn{width:auto;flex:1 1 0;padding-inline:10px;white-space:nowrap}.lgm-sparks i{width:7px;height:7px;margin:-3.5px}}
-@media(max-height:560px){.lgm-copy .lead{display:none}}
-/* Minimal logo intro (index-logo2.html) on the client's plain logo picture; js/logomotion2.js */
-.lg2{background:#0e0620}
-.lg2 .lgm-glow{left:22%;top:8%;width:56%;height:62%}
-.lg2 .lgm-scrim{background:linear-gradient(180deg,rgba(14,6,32,0) 0%,rgba(14,6,32,.8) 50%,#0e0620 100%)}
-.lg2.js .lgm-final{opacity:0}
-.lg2-hp{transform-origin:50% 60%}.lg2-wi{transform-origin:50% 55%}.lg2-wl{transform-origin:100% 50%}.lg2-wr{transform-origin:0 50%}.lg2-tx{transform-origin:50% 100%}
-/* Logo intro on scroll (index-logo3.html): welcome words that turn to dust, pulse behind the headphones; js/logomotion3.js */
-.lg3.js{height:391svh}
-.lg3-pulse,.lg3-welcome,.lg3-hint{display:none}
-.lg3.js .lg3-pulse{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
-.lg3.js .lg3-welcome{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.lg3.js .lg3-hint{display:flex;position:absolute;left:50%;bottom:clamp(22px,5svh,48px);transform:translateX(-50%);flex-direction:column;align-items:center;gap:10px;z-index:3;pointer-events:none;color:#fff;text-shadow:0 0 14px rgba(90,160,255,.8)}
-.lg3-hint b{font-weight:600;font-size:15px;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em}
-.lg3-mouse{position:relative;width:34px;height:54px;border:2px solid #fff;border-radius:16px;box-shadow:0 0 16px rgba(90,160,255,.75),inset 0 0 10px rgba(90,160,255,.4)}
-.lg3-mouse i{position:absolute;left:50%;top:10px;width:4px;height:10px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 8px #8fc0ff;animation:lg3wheel 1.6s ease-in-out infinite}
-.lg3-chev{display:flex;flex-direction:column;align-items:center;margin-top:-4px}
-.lg3-chev i{width:16px;height:16px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);margin-top:-6px;filter:drop-shadow(0 0 5px #8fc0ff);animation:lg3chev 1.6s ease-in-out infinite}
-.lg3-chev i+i{animation-delay:.2s}
+/* scroll cue of the home intro (.i2-hint in css/petrol.css), kept from the removed index-logo3 test page */
 @keyframes lg3wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:0}}
 @keyframes lg3chev{0%,100%{opacity:.2;transform:translateY(-3px) rotate(45deg)}50%{opacity:1;transform:translateY(3px) rotate(45deg)}}
-@media(max-width:700px){.lg3.js{height:339svh}.lg3.js .lg3-hint{bottom:96px}.lg3-hint b{font-size:12px}}
-
 /* Online booking page (kratisi.html) */
 .bk{max-width:900px}
 .bk form.f h2{font-size:clamp(22px,2.2vw,28px);margin:18px 0 0;padding-top:22px;border-top:1px solid var(--line)}
@@ -396,48 +345,6 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 .steps.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:800px){.steps.s3{grid-template-columns:1fr;gap:18px}}
 @media(max-width:640px){.bk-send .btn{width:100%;justify-content:center}}
-
-/* Exploded headphones intro (test page index-parts.html). Rollback: delete this block, js/partsmotion.js, img/parts/ and the TEST VARIATION 2 block in build.py */
-.xp .xp-bg{position:absolute;inset:0}
-.xp .xp-bg img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.xp.js .xp-bg{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
-.xp.js{height:420svh}
-.xp-rig{display:none;position:absolute;left:33%;top:11.147%;width:35.143%;aspect-ratio:492/296;transform-origin:50% 55%;will-change:transform}
-.xp.js .xp-rig{display:block}
-.xp-p{position:absolute;inset:0;will-change:transform,opacity}
-.xp-p img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none}
-.xp.js .lgm-final{opacity:0}
-@media(max-width:700px){.xp.js{height:380svh}}
-
-/* 3D headset hero (test variation, index-3d.html). Rollback: delete this block, js/hero3d.js, js/three.min.js */
-.h3d{position:relative;height:300svh;background:var(--bg)}
-.h3d-stage{position:sticky;top:var(--navh,76px);height:calc(100svh - var(--navh,76px));overflow:hidden;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse 70% 62% at 50% 40%,#3a1f96 0%,#22135f 34%,#121a3e 62%,var(--bg) 100%)}
-.h3d-stage::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(180deg,rgba(10,12,19,0),var(--bg));pointer-events:none;z-index:-1}
-.h3d-cv{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,10,.55))}
-.h3d-spec{position:absolute;left:0;right:0;top:18%;height:44%;margin:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-@media(max-width:700px){.h3d-spec{height:36%;top:20%}}
-.h3d-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;padding:12px max(5vw,16px) 28px}
-.h3d-logo{width:min(84vw,600px,62svh);height:auto;display:none;margin-bottom:clamp(4px,1.5svh,18px)}
-.h3d-banner{position:absolute;left:50%;top:0;width:var(--bw,100%);max-width:none;height:auto;transform:translateX(-50%);opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 99%),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 58%,transparent 99%),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
-.h3d:not(.static) .h3d-in{position:absolute;inset:var(--ly,56%) 0 0 0;justify-content:center;padding-top:0;padding-bottom:16px}
-.h3d:not(.static) .h3d-in::before{content:"";position:absolute;inset:-70px 0 0 0;background:linear-gradient(180deg,rgba(10,12,19,0),rgba(10,12,19,.72) 70px,rgba(10,12,19,.9));opacity:var(--t,0);pointer-events:none}.h3d:not(.static) .h3d-text{position:relative}
-.h3d:not(.static) .h3d-text{text-shadow:0 2px 14px rgba(6,6,24,.9)}.h3d:not(.static) .h3d-text .btn{text-shadow:none}
-.h3d.tight .h3d-text .lead{display:none}.h3d.tight .h3d-text h1{max-width:none;font-size:clamp(26px,3vw,40px);margin-bottom:18px}
-@media(max-width:700px){.h3d:not(.static) .h3d-in{bottom:64px}}
-.h3d-text{opacity:0;will-change:opacity,transform}
-.h3d-text h1{font-size:clamp(30px,3.6vw,50px);max-width:20ch;margin:0 auto 14px}
-.h3d-text .lead{max-width:52ch;margin:0 auto 24px;color:#d6daea}
-.h3d-text .ctas{justify-content:center;margin:0}
-.h3d-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#cfd6f3;pointer-events:none}
-.h3d-hint i{width:1px;height:44px;background:linear-gradient(180deg,#cfd6f3,rgba(207,214,243,0));animation:h3dhint 1.8s ease-in-out infinite;transform-origin:top}
-@keyframes h3dhint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-.h3d.static{height:auto}.h3d.static .h3d-stage{position:relative;top:0;height:auto;min-height:min(640px,80svh)}.h3d.static .h3d-cv,.h3d.static .h3d-spec,.h3d.static .h3d-hint{display:none}.h3d.static .h3d-banner{display:none}.h3d.static .h3d-logo{display:block}.h3d.static .h3d-text{opacity:1}
-.hero.low{border-top:1px solid var(--line)}
-@media(max-width:700px){.h3d{height:260svh}.h3d-stage{padding-bottom:64px}.h3d-hint{bottom:84px}.h3d-text .lead{font-size:15px;margin-bottom:18px}.h3d-text h1{font-size:clamp(27px,7.6vw,34px)}}
-@media(max-height:560px){.h3d-text .lead{display:none}}
-.hero.low h2{max-width:13ch;font-size:clamp(40px,4.2vw,60px)}@media(max-width:900px){.hero.low h2{font-size:clamp(30px,8vw,40px)}}
-.h3d-hint{text-shadow:0 1px 8px #000}
-.credits{max-width:var(--max);margin:0 auto;padding:14px max(5vw,16px);font-size:12px;color:var(--mute);text-align:center}.credits a{color:inherit}
 
 /* Portrait in the "Ο άνθρωπος πίσω από τη μουσική" section of the home page */
 .portrait{margin:0}
@@ -488,7 +395,6 @@ dm-contact .dmc-status{color:var(--mute)}
 /* Short screens in landscape (phones turned sideways): slimmer header with the call button in it instead of the bottom call bar,
    and heroes whose picture leaves room for the headline */
 @media(max-height:500px) and (orientation:landscape){.top .wrap{height:56px}.brand img{height:46px}.top .wrap>.btn{display:inline-flex;margin-left:auto;order:2}.top .wrap>.burger{margin-left:12px;order:3}.nav{max-height:calc(100svh - 57px)}.callbar{display:none!important}body{padding-bottom:0}.slides,.car{aspect-ratio:auto!important;height:50svh}.shade{padding-bottom:0!important;height:50svh}.hero h1,.hero.sub h1{font-size:30px;max-width:24ch}.hero .in{padding-top:6px}.hero.sub .crumbs{margin-bottom:10px}.lgm.js .lgm-copy{padding-bottom:12px}.lgm-copy h1{font-size:22px;margin-bottom:8px}.lgm-copy .ctas .btn{padding-block:9px}.lg3.js .lg3-hint{bottom:12px}}
-.lgm.tight .lgm-copy .lead{display:none}
 @media(max-width:1260px){.nav .dd>button{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;padding:12px 12px;font-size:16px;color:var(--ink)}.nav>a{padding:12px 12px;font-size:16px}.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd-menu{display:none}.dd.open .dd-menu{display:grid;padding-bottom:8px}.dd.open>button{color:var(--gold)}.nav .dd+.dd,.nav .dd+a,.nav>a+a,.nav>a+.dd{border-top:1px solid var(--line)}body.nav-open .callbar{display:none}}
 /* screen-size fixes (audit 2026-12-09) */
 @media(max-width:400px){.facts{grid-template-columns:1fr}.facts li{display:flex;align-items:baseline;gap:16px;padding:14px 0 0}.facts b{flex:none;min-width:58px;margin:0}}
