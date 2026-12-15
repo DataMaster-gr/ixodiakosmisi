@@ -122,7 +122,7 @@ html.petrol .slide.pbrand svg.lgi{position:absolute;top:50%;right:6%;transform:t
 .i2-stage{position:relative;overflow:hidden;isolation:isolate;display:flex}
 .i2-in{width:100%;max-width:calc(var(--max) + 10vw);margin:0 auto;padding:clamp(40px,5vw,64px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:5vw;align-items:center}
 .i2-slot{order:2;justify-self:end;width:min(100%,560px)}
-.i2-slot svg{display:block;width:100%;height:auto;transform-origin:0 0;position:relative;z-index:2;will-change:transform}
+.i2-slot svg{display:block;width:100%;height:auto;transform-origin:0 0;position:relative;z-index:2}
 .i2-copy h1{font-size:clamp(34px,3.6vw,52px);max-width:15ch}
 .i2-copy .lead{max-width:44ch;color:#DCEFEC}
 .i2-copy .ctas{margin-top:26px}

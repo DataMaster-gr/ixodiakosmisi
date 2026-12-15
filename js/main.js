@@ -237,14 +237,15 @@
       if (s1 - s0 < 1) return;
       ctx.globalCompositeOperation = flat ? 'source-over' : 'lighter';
       if (brand) {
-        if (gcv.width !== cv.width || gcv.height !== cv.height) { gcv.width = cv.width; gcv.height = cv.height; }
-        gx.setTransform(d, 0, 0, d, 0, 0); gx.clearRect(0, 0, W, H); gx.lineJoin = 'round'; gx.lineCap = 'round';
-        if (!canBlur) { gx.shadowColor = 'rgba(63,208,192,.8)'; gx.shadowBlur = 14 * lw * d; }
+        const gw = Math.ceil(cv.width / 4), gh = Math.ceil(cv.height / 4), gd = d / 4;   // glow at quarter size: 16x fewer pixels to blur, and softer
+        if (gcv.width !== gw || gcv.height !== gh) { gcv.width = gw; gcv.height = gh; }
+        gx.setTransform(gd, 0, 0, gd, 0, 0); gx.clearRect(0, 0, W, H); gx.lineJoin = 'round'; gx.lineCap = 'round';
+        if (!canBlur) { gx.shadowColor = 'rgba(63,208,192,.8)'; gx.shadowBlur = 14 * lw * gd; }
         for (let k = 0; k < K; k++) { const a = Math.max(0, tail + fade * k / K), z = Math.min(s1, tail + fade * (k + 1) / K); if (z - a > .5) gpoly(sub(a, z), 6, (k + 1) / (K + 1)); }
         const gs = Math.max(0, tail + fade); if (s1 - gs > .5) gpoly(sub(gs, s1), 6, 1);
         ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-        if (canBlur) { ctx.globalAlpha = .7; ctx.filter = 'blur(' + (7 * lw * d).toFixed(1) + 'px)'; ctx.drawImage(gcv, 0, 0); ctx.globalAlpha = .45; ctx.filter = 'blur(' + (18 * lw * d).toFixed(1) + 'px)'; ctx.drawImage(gcv, 0, 0); }
-        else { ctx.globalAlpha = .6; ctx.drawImage(gcv, 0, 0); }
+        if (canBlur) { gx.globalAlpha = 1; gx.setTransform(1, 0, 0, 1, 0, 0); gx.globalCompositeOperation = 'copy'; gx.filter = 'blur(' + (9 * lw * gd).toFixed(2) + 'px)'; gx.drawImage(gcv, 0, 0); gx.filter = 'none'; gx.globalCompositeOperation = 'source-over'; }
+        ctx.imageSmoothingQuality = 'high'; ctx.globalAlpha = 1; ctx.drawImage(gcv, 0, 0, cv.width, cv.height); ctx.globalAlpha = .55; ctx.drawImage(gcv, 0, 0, cv.width, cv.height);
         ctx.restore();
       }
       LAYERS.forEach(([w, c]) => {

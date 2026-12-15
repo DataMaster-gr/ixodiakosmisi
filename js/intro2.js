@@ -96,6 +96,9 @@
       const lt = seg(p, 0.06, 0.48) * LOGO_MS; anims.forEach(a => { a.currentTime = lt; });
       // scroll 2
       const m = ease(seg(p, 0.52, 0.86)), k = 1 - m;
+      // will-change only while the logo moves: a promoted layer is painted once at its first size and then stretched, which made
+      // the big logo (and the fine flower and leaves) look soft. At rest it is drawn sharp at its real size.
+      logo.style.willChange = p > 0.5 && p < 0.88 ? 'transform' : 'auto';
       logo.style.transform = 'translate(' + (S.x * k).toFixed(2) + 'px,' + (S.y * k).toFixed(2) + 'px) scale(' + (1 + (S.s - 1) * k).toFixed(4) + ')';
       root.style.setProperty('--i2n', outC(seg(p, 0.6, 0.86)).toFixed(3));
       const c = seg(p, 0.7, 0.95); copy.style.opacity = c.toFixed(3); copy.style.transform = 'translateY(' + ((1 - outC(c)) * 24).toFixed(1) + 'px)';
