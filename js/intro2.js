@@ -4,7 +4,8 @@
 //             the middle of the screen: the CSS animations of img/brand/logo-intro.svg are paused and scrubbed by p.
 //   0.5 -> 1  the logo shrinks into its place in the hero (.i2-slot) while the navbar and the phone bar slide in (--i2n on <html>)
 //             and the headline and buttons fade in.
-// When scrolling stops inside the intro, the page glides to the nearest stop (0, 0.5 or 1). Scrolling back plays it backwards.
+// When scrolling pauses inside the intro, the page glides on to the next stop (0, 0.5 or 1) in the direction of scrolling.
+// Scrolling back plays it backwards.
 {
   const sec = document.querySelector('.i2');
   if (sec && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -92,17 +93,32 @@
       const c = seg(p, 0.7, 0.95); copy.style.opacity = c.toFixed(3); copy.style.transform = 'translateY(' + ((1 - outC(c)) * 24).toFixed(1) + 'px)';
       copy.style.pointerEvents = c > 0.6 ? 'auto' : 'none';
     };
-    // ---- glide to the nearest stop when scrolling stops inside the intro ----
-    let idle = 0, gliding = false;
+    // ---- glide on to the next stop when scrolling pauses inside the intro ----
+    // It always continues in the direction the visitor was scrolling (never pulls back to the stop they left: that was the
+    // "back and forth" with a slow mouse wheel), waits for a real pause, never runs while a finger is on the screen, and any
+    // new wheel, touch or key input cancels a glide straight away.
+    let idle = 0, gliding = false, glideEnd = 0, touching = false, dir = 1, lastY = scrollY;
     const stopAt = v => sec.offsetTop + v * (sec.offsetHeight - stage.offsetHeight);
     const settle = () => {
-      if (gliding || window.i2NoSnap || p <= 0 || p >= 1) return;   // i2NoSnap: for recording tests
-      const v = p < 0.25 ? 0 : p < 0.75 ? 0.5 : 1; if (Math.abs(v - p) < 0.01) return;
-      gliding = true; scrollTo({top: stopAt(v), behavior: 'smooth'}); setTimeout(() => { gliding = false; }, 900);
+      if (gliding || touching || window.i2NoSnap || p <= 0.002 || p >= 0.998) return;
+      const v = dir > 0 ? (p < 0.5 ? 0.5 : 1) : (p > 0.5 ? 0.5 : 0);
+      if (Math.abs(v - p) < 0.004) return;
+      gliding = true; scrollTo({top: stopAt(v), behavior: 'smooth'});
+      clearTimeout(glideEnd); glideEnd = setTimeout(() => { gliding = false; }, 1100);
     };
+    const cancel = () => { clearTimeout(idle); if (gliding) { gliding = false; clearTimeout(glideEnd); scrollTo({top: scrollY, behavior: 'instant'}); } };
+    addEventListener('wheel', cancel, {passive: true});
+    addEventListener('keydown', cancel);
+    addEventListener('touchstart', () => { touching = true; cancel(); }, {passive: true});
+    addEventListener('touchend', () => { touching = false; clearTimeout(idle); idle = setTimeout(settle, 260); }, {passive: true});
+    addEventListener('touchcancel', () => { touching = false; }, {passive: true});
     let raf = 0;
     const frame = () => { raf = 0; read(); draw(); };
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(frame); clearTimeout(idle); idle = setTimeout(settle, 160); }, {passive: true});
+    addEventListener('scroll', () => {
+      const y = scrollY; if (!gliding && Math.abs(y - lastY) > 1) dir = y > lastY ? 1 : -1; lastY = y;
+      if (!raf) raf = requestAnimationFrame(frame);
+      if (!gliding) { clearTimeout(idle); idle = setTimeout(settle, 260); }
+    }, {passive: true});
     const relayout = () => { measure(); build(); lp = -2; read(); draw(); };
     new ResizeObserver(relayout).observe(stage);
     if (document.fonts) document.fonts.ready.then(relayout);
