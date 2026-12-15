@@ -117,3 +117,35 @@ html.petrol .slide.pbrand svg.lgi{position:absolute;top:50%;right:6%;transform:t
 .lgi-again{position:absolute;z-index:3;left:max(5vw,16px);bottom:26px;background:none;border:1px solid var(--line2);color:var(--mute);font:600 13px "Manrope",sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer}
 .lgi-again:hover{color:var(--ink);border-color:var(--ink)}
 @media(max-width:900px){.lgi-again{left:auto;right:12px;bottom:auto;top:12px}}
+
+/* Scroll intro (test page index-intro2.html, js/intro2.js, Kostas 2026-12-15). Without JS: the final hero, logo on the right. */
+.i2-stage{position:relative;min-height:calc(100svh - 80px);overflow:hidden;isolation:isolate;display:flex}
+.i2-in{width:100%;max-width:calc(var(--max) + 10vw);margin:0 auto;padding:clamp(40px,5vw,64px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:5vw;align-items:center}
+.i2-slot{order:2;justify-self:end;width:min(100%,560px)}
+.i2-slot svg{display:block;width:100%;height:auto;transform-origin:0 0;position:relative;z-index:2;will-change:transform}
+.i2-copy h1{font-size:clamp(34px,3.6vw,52px);max-width:15ch}
+.i2-copy .lead{max-width:44ch;color:#DCEFEC}
+.i2-copy .ctas{margin-top:26px}
+.i2-welcome,.i2-hint{display:none}
+.i2.js{height:300svh}
+.i2.js .i2-stage{position:sticky;top:0;height:100svh;min-height:0}
+.i2.js .i2-in{padding-top:calc(var(--navh,80px) + 16px)}
+.i2.js .i2-copy{opacity:0}
+.i2.js .i2-welcome{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.i2.js .i2-hint{display:flex;position:absolute;left:50%;bottom:clamp(22px,5svh,48px);transform:translateX(-50%);flex-direction:column;align-items:center;gap:10px;z-index:3;pointer-events:none;color:var(--ink)}
+.i2-hint b{font-weight:600;font-size:14px;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em}
+.i2-mouse{position:relative;width:30px;height:48px;border:2px solid var(--ink);border-radius:15px}
+.i2-mouse i{position:absolute;left:50%;top:9px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:lg3wheel 1.6s ease-in-out infinite}
+.i2-chev{display:flex;flex-direction:column;align-items:center;margin-top:-4px}
+.i2-chev i{width:14px;height:14px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);margin-top:-6px;animation:lg3chev 1.6s ease-in-out infinite}
+.i2-chev i+i{animation-delay:.2s}
+/* navbar and phone bar come in during the second scroll (--i2n 0..1 set on <html> by intro2.js) */
+html:has(.i2.js) .top{position:fixed;left:0;right:0;transform:translateY(calc((var(--i2n,0) - 1) * 105%))}
+html:has(.i2.js) .callbar{transform:translateY(calc((1 - var(--i2n,0)) * 110%))}
+@media(max-width:900px){
+  .i2-in{grid-template-columns:1fr;gap:20px;align-content:start;padding-top:20px}
+  .i2-slot{order:0;justify-self:center;width:min(86vw,400px)}
+  .i2.js .i2-in{padding-top:calc(var(--navh,72px) + 12px)}
+  .i2-copy h1{font-size:clamp(28px,7.6vw,40px)}
+}
+@media(max-width:700px){.i2.js .i2-hint{bottom:40px}.i2-hint b{font-size:12px}}

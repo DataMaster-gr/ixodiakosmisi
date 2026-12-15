@@ -712,6 +712,26 @@ def build():
     page("index-intro.html", "Δοκιμή: εισαγωγή λογότυπου | Ηχοδιακόσμηση", "Δοκιμαστική αρχική: το λογότυπο σχηματίζεται από το καρδιογράφημα.",
          intro, [], "index", canon_fn="index.html", robots="noindex", sitemap=False)
 
+    # HOME, TEST VARIATION "SCROLL INTRO" (index-intro2.html, Kostas 2026-12-15): index-intro driven by scroll, in two scrolls.
+    # It opens on WELCOME / Καλώς ήλθατε alone (no navbar, no phone bar) with the scroll cue of index-logo3. Scroll 1: the words
+    # crumble into dust while the cardiogram light draws the logo in the middle of the screen. Scroll 2: the logo shrinks into
+    # its place on the right of the hero (top on phones) while the navbar, the phone bar, the headline and buttons come in.
+    # Between the stops the page glides to the nearest one. The logo stays in the hero; the photo carousel sits lower on the
+    # page (photos only). js/intro2.js, ".i2" block in css/petrol.css. Without JavaScript or with reduced motion: the final hero.
+    car2 = re.sub(r'<figure class="slide on".*?</figure>\n?', '', car, count=1, flags=re.S).replace('<figure class="slide" ', '<figure class="slide on" ', 1)
+    car2 = re.sub(r'<button type="button" class="dot" data-go="0"[^>]*></button>', '', car2, count=1)
+    for k in range(1, 5): car2 = car2.replace(f'data-go="{k}"', f'data-go="{k-1}"').replace(f'aria-label="Εικόνα {k+1}"', f'aria-label="Εικόνα {k}"').replace(f'aria-label="{k+1} από 5"', f'aria-label="{k} από 4"')
+    car2 = car2.replace('class="dot" data-go="0"', 'class="dot" data-go="0" aria-current="true"', 1)
+    i2 = f'''<section class="i2"><div class="i2-stage">
+<div class="i2-in"><div class="i2-slot">{lgi}</div>
+<div class="i2-copy"><h1>{h1}</h1><p class="lead">{lead}</p>
+<div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div></div></div>
+<canvas class="i2-welcome" aria-hidden="true"></canvas>
+<div class="i2-hint" aria-hidden="true"><span class="i2-mouse"><i></i></span><b>Κάντε scroll</b><span class="i2-chev"><i></i><i></i></span></div>
+</div></section>'''
+    page("index-intro2.html", "Δοκιμή: εισαγωγή λογότυπου με scroll | Ηχοδιακόσμηση", "Δοκιμαστική αρχική: καλωσόρισμα και λογότυπο που σχηματίζεται με το scroll.",
+         i2 + rest[:cut] + car2 + rest[cut:], [], "index", extra=f'<script src="{ver("js/intro2.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
+
     page("index-petrol.html", "Δοκιμή: νέα ταυτότητα (petrol) | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με τη νέα εταιρική ταυτότητα: λογότυπο, χρώματα και γραμματοσειρές.",
          pet, [], "index", canon_fn="index.html", robots="noindex", sitemap=False)
 
