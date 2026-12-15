@@ -80,6 +80,11 @@
       const st = stage.getBoundingClientRect(), r = logo.getBoundingClientRect();
       const w0 = Math.min(st.width * (st.width < 700 ? 0.9 : 0.68), 760, (st.height * 0.62) * r.width / r.height);
       S = {x: st.left + (st.width - w0) / 2 - r.left, y: st.top + st.height * 0.48 - w0 * r.height / r.width / 2 - r.top, s: w0 / r.width};
+      // Less empty space under the finished hero (Kostas 2026-12-15): the hero sits at the top of the stage and the next section
+      // overlaps the empty bottom of the stage (negative margin). At most 26% of the screen, so the next section only comes into
+      // view after the logo has landed (p > .86).
+      const ib = Math.max(slot.offsetTop + slot.offsetHeight, copy.offsetTop + copy.offsetHeight) + Math.min(64, Math.max(36, st.height * 0.06));
+      sec.style.marginBottom = -Math.round(Math.max(0, Math.min(st.height - ib, st.height * 0.26))) + 'px';
     };
     let p = -1, lp = -2;
     const read = () => { const r = sec.getBoundingClientRect(), run = r.height - stage.offsetHeight; p = clamp(-r.top / Math.max(1, run)); };
