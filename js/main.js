@@ -180,7 +180,7 @@
   // point and no glow, as in the flat logo. data-speed = seconds the lit section takes to pass a point.
   const BEAT = [[0, 0], [.03, -.1], [.06, 1], [.1, -.66], [.145, .3], [.17, .04], [.2, .24], [.235, -.05], [.26, 0], [1, 0]];
   document.querySelectorAll('.ecg canvas, canvas.ecg-pulse, .pdiv canvas').forEach(cv => {
-    const ctx = cv.getContext('2d'), o = cv.dataset, num = (k, v) => o[k] != null ? +o[k] : v, flat = o.look === 'flat';
+    const ctx = cv.getContext('2d'), o = cv.dataset, num = (k, v) => o[k] != null ? +o[k] : v, flat = o.look === 'flat', brand = o.look === 'brand';
     let W = 0, H = 0, d = 1, pts = [], acc = [], total = 0, L = 600, lw = 1, vis = true, raf = 0, gen = null, ps = 0;
     const size = () => {
       const r = cv.getBoundingClientRect(); d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
@@ -217,7 +217,8 @@
     const at = s => { let i = 1; while (i < acc.length - 1 && acc[i] < s) i++; const f = (s - acc[i - 1]) / ((acc[i] - acc[i - 1]) || 1); return [i, pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f]; };
     const sub = (s0, s1) => { const [i0, ax, ay] = at(s0), [i1, bx, by] = at(s1), o = [[ax, ay]]; for (let i = i0; i < i1; i++) o.push(pts[i]); o.push([bx, by]); return o; };
     const poly = (q, w, col, a) => { ctx.globalAlpha = a; ctx.lineWidth = w * lw; ctx.strokeStyle = col; ctx.beginPath(); q.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
-    const LAYERS = flat ? [[2, '#F1FBF9']] : [[24, 'rgba(50,130,255,.1)'], [13, 'rgba(60,145,255,.22)'], [7, 'rgba(80,160,255,.5)'], [3.6, 'rgba(150,200,255,.9)'], [2, '#f6faff']];
+    // look=brand: the realistic pulse of index-logo3 in the colours of the new brand (turquoise glow, ivory core), Kostas 2026-12-15
+    const LAYERS = flat ? [[2, '#F1FBF9']] : brand ? [[24, 'rgba(63,208,192,.09)'], [13, 'rgba(63,208,192,.2)'], [7, 'rgba(63,208,192,.45)'], [3.6, 'rgba(160,236,226,.9)'], [2, '#F1FBF9']] : [[24, 'rgba(50,130,255,.1)'], [13, 'rgba(60,145,255,.22)'], [7, 'rgba(80,160,255,.5)'], [3.6, 'rgba(150,200,255,.9)'], [2, '#f6faff']];
     const draw = t => {
       ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
       // flat look with motion off: the whole line, still, fading out towards both ends
@@ -238,7 +239,7 @@
         const bs = Math.max(0, tail + fade); ctx.lineCap = 'round'; if (s1 - bs > .5) poly(sub(bs, s1), w, c, 1);
       });
       // a bright point at the pen
-      if (!flat && head < total) { const [, hx, hy] = at(head), pa = Math.min(1, head / 40, (total - head) / 40), R = 14 * lw, g = ctx.createRadialGradient(hx, hy, 0, hx, hy, R); g.addColorStop(0, 'rgba(240,248,255,.95)'); g.addColorStop(.3, 'rgba(120,185,255,.45)'); g.addColorStop(1, 'rgba(60,140,255,0)'); ctx.globalAlpha = Math.max(0, pa); ctx.fillStyle = g; ctx.fillRect(hx - R, hy - R, 2 * R, 2 * R); }
+      if (!flat && head < total) { const [, hx, hy] = at(head), pa = Math.min(1, head / 40, (total - head) / 40), R = 14 * lw, g = ctx.createRadialGradient(hx, hy, 0, hx, hy, R); g.addColorStop(0, brand ? 'rgba(241,251,249,.95)' : 'rgba(240,248,255,.95)'); g.addColorStop(.3, brand ? 'rgba(63,208,192,.45)' : 'rgba(120,185,255,.45)'); g.addColorStop(1, brand ? 'rgba(63,208,192,0)' : 'rgba(60,140,255,0)'); ctx.globalAlpha = Math.max(0, pa); ctx.fillStyle = g; ctx.fillRect(hx - R, hy - R, 2 * R, 2 * R); }
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     };
     // the clock restarts each time the divider comes into view, so the first pass always starts at the left edge
