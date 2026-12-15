@@ -216,9 +216,13 @@
     };
     const at = s => { let i = 1; while (i < acc.length - 1 && acc[i] < s) i++; const f = (s - acc[i - 1]) / ((acc[i] - acc[i - 1]) || 1); return [i, pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f]; };
     const sub = (s0, s1) => { const [i0, ax, ay] = at(s0), [i1, bx, by] = at(s1), o = [[ax, ay]]; for (let i = i0; i < i1; i++) o.push(pts[i]); o.push([bx, by]); return o; };
+    // brand look: the glow is not drawn as wide strokes (their edges showed as rings, Kostas 2026-12-15) but as one turquoise
+    // stroke on a hidden canvas, laid over the line twice through a blur filter (a soft and a wide halo)
+    const gcv = brand ? document.createElement('canvas') : null, gx = gcv && gcv.getContext('2d'), canBlur = gx && 'filter' in ctx;
+    const gpoly = (q, w, a) => { gx.globalAlpha = a; gx.lineWidth = w * lw; gx.strokeStyle = '#3FD0C0'; gx.beginPath(); q.forEach(([x, y], i) => i ? gx.lineTo(x, y) : gx.moveTo(x, y)); gx.stroke(); };
     const poly = (q, w, col, a) => { ctx.globalAlpha = a; ctx.lineWidth = w * lw; ctx.strokeStyle = col; ctx.beginPath(); q.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
     // look=brand: the realistic pulse of index-logo3 in the colours of the new brand (turquoise glow, ivory core), Kostas 2026-12-15
-    const LAYERS = flat ? [[2, '#F1FBF9']] : brand ? [[24, 'rgba(63,208,192,.09)'], [13, 'rgba(63,208,192,.2)'], [7, 'rgba(63,208,192,.45)'], [3.6, 'rgba(160,236,226,.9)'], [2, '#F1FBF9']] : [[24, 'rgba(50,130,255,.1)'], [13, 'rgba(60,145,255,.22)'], [7, 'rgba(80,160,255,.5)'], [3.6, 'rgba(150,200,255,.9)'], [2, '#f6faff']];
+    const LAYERS = flat ? [[2, '#F1FBF9']] : brand ? [[3.4, 'rgba(160,236,226,.9)'], [2, '#F1FBF9']] : [[24, 'rgba(50,130,255,.1)'], [13, 'rgba(60,145,255,.22)'], [7, 'rgba(80,160,255,.5)'], [3.6, 'rgba(150,200,255,.9)'], [2, '#f6faff']];
     const draw = t => {
       ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
       // flat look with motion off: the whole line, still, fading out towards both ends
@@ -232,6 +236,17 @@
       const s1 = Math.min(head, total), tail = head - L, fade = L * .3, K = 16, s0 = Math.max(0, tail);
       if (s1 - s0 < 1) return;
       ctx.globalCompositeOperation = flat ? 'source-over' : 'lighter';
+      if (brand) {
+        if (gcv.width !== cv.width || gcv.height !== cv.height) { gcv.width = cv.width; gcv.height = cv.height; }
+        gx.setTransform(d, 0, 0, d, 0, 0); gx.clearRect(0, 0, W, H); gx.lineJoin = 'round'; gx.lineCap = 'round';
+        if (!canBlur) { gx.shadowColor = 'rgba(63,208,192,.8)'; gx.shadowBlur = 14 * lw * d; }
+        for (let k = 0; k < K; k++) { const a = Math.max(0, tail + fade * k / K), z = Math.min(s1, tail + fade * (k + 1) / K); if (z - a > .5) gpoly(sub(a, z), 6, (k + 1) / (K + 1)); }
+        const gs = Math.max(0, tail + fade); if (s1 - gs > .5) gpoly(sub(gs, s1), 6, 1);
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+        if (canBlur) { ctx.globalAlpha = .7; ctx.filter = 'blur(' + (7 * lw * d).toFixed(1) + 'px)'; ctx.drawImage(gcv, 0, 0); ctx.globalAlpha = .45; ctx.filter = 'blur(' + (18 * lw * d).toFixed(1) + 'px)'; ctx.drawImage(gcv, 0, 0); }
+        else { ctx.globalAlpha = .6; ctx.drawImage(gcv, 0, 0); }
+        ctx.restore();
+      }
       LAYERS.forEach(([w, c]) => {
         // the tail fades out over its last 30%, drawn in short pieces of rising brightness; the rest is one stroke
         ctx.lineCap = 'butt';

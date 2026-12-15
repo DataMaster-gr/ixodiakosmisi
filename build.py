@@ -696,9 +696,6 @@ def build():
     # the first prototype (noindex), so links already sent keep working.
     a0, a1 = body.index('<figure class="slide on"'), body.index('<figure class="slide" aria-roledescription="slide" aria-label="2 από 5">')
     pet = body[:a0] + f'<figure class="slide on pbrand" aria-roledescription="slide" aria-label="1 από 5"><img src="{ver("img/brand/logo-stacked-tagline.svg")}" width="476" height="327" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events. Styled to wow, tuned to move" fetchpriority="high"></figure>\n' + body[a1:]
-    page(HOME, "DJ, Ήχος & Διακόσμηση Εκδηλώσεων στην Αθήνα | Ηχοδιακόσμηση",
-         "DJ, ηχητικά, φωτορυθμικά και διακόσμηση για βαφτίσεις, γάμους, παιδικά και εταιρικά πάρτι σε Αθήνα και Αττική. 10 χρόνια εμπειρία. Ζητήστε προσφορά.",
-         pet, [BUSINESS, faq_ld(HOME_FAQ)], "index", robots="noindex" if COMING_SOON else None, sitemap=not COMING_SOON, head=HERO_PRELOAD_NEW)
     # HOME, TEST VARIATION "LOGO INTRO" (index-intro.html, Kostas 2026-12-15, idea 1 "heartbeat draws the logo"): the home page with
     # the first carousel slide drawn by the light of the cardiogram (img/brand/logo-intro.svg, motion in the ".lgi" block of
     # css/petrol.css). Plays on every visit in this test, with a "replay" button; the carousel waits until it has finished.
@@ -731,6 +728,11 @@ def build():
 </div></section>'''
     page("index-intro2.html", "Δοκιμή: εισαγωγή λογότυπου με scroll | Ηχοδιακόσμηση", "Δοκιμαστική αρχική: καλωσόρισμα και λογότυπο που σχηματίζεται με το scroll.",
          i2 + rest[:cut] + car2 + rest[cut:], [], "index", extra=f'<script src="{ver("js/intro2.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
+    # The home page itself (index2.html) opens with this scroll intro (Kostas 2026-12-15). The automatic-carousel home without the
+    # intro is still index-petrol.html.
+    page(HOME, "DJ, Ήχος & Διακόσμηση Εκδηλώσεων στην Αθήνα | Ηχοδιακόσμηση",
+         "DJ, ηχητικά, φωτορυθμικά και διακόσμηση για βαφτίσεις, γάμους, παιδικά και εταιρικά πάρτι σε Αθήνα και Αττική. 10 χρόνια εμπειρία. Ζητήστε προσφορά.",
+         i2 + rest[:cut] + car2 + rest[cut:], [BUSINESS, faq_ld(HOME_FAQ)], "index", extra=f'<script src="{ver("js/intro2.js")}" defer></script>', robots="noindex" if COMING_SOON else None, sitemap=not COMING_SOON)
 
     page("index-petrol.html", "Δοκιμή: νέα ταυτότητα (petrol) | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με τη νέα εταιρική ταυτότητα: λογότυπο, χρώματα και γραμματοσειρές.",
          pet, [], "index", canon_fn="index.html", robots="noindex", sitemap=False)
