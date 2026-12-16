@@ -280,7 +280,8 @@
       const pick = () => {
         raf = 0; const mid = innerHeight * 0.5, band = innerHeight * 0.3; let bd = band, row = null;
         const rs = [...seen].map(b => [b, b.getBoundingClientRect()]);
-        rs.forEach(([b, r]) => { const d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; row = r; } });
+        rs.forEach(([b, r]) => { const d = Math.abs(r.top + r.height / 2 - mid) - (b === hot ? 40 : 0); if (d < bd) { bd = d; row = r; } });
+        // (the lit box keeps a 40px head start, so two neighbours never swap back and forth at the boundary)
         let best = null;
         if (row) {
           const rb = rs.filter(([b, r]) => Math.abs(r.top - row.top) < 8).sort((x, y) => x[1].left - y[1].left);

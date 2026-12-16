@@ -66,9 +66,9 @@ html.petrol .band.alt{background:var(--alt)}
 html.petrol .phero{background:var(--bg2)}
 html.petrol .card::before{background:linear-gradient(90deg,var(--gold),var(--sun))}
 html.petrol .card .i{color:var(--gold)}
-html.petrol .card:hover .i,html.petrol a.card:focus-visible .i{color:var(--sun)}
-html.petrol .pk article:hover h3{color:var(--sun)}
-html.petrol .pk article:hover .btn-g{color:#0C4B55}
+@media(hover:hover){html.petrol .card:hover .i,html.petrol a.card:focus-visible .i{color:var(--sun)}}
+@media(hover:hover){html.petrol .pk article:hover h3{color:var(--sun)}}
+@media(hover:hover){html.petrol .pk article:hover .btn-g{color:#0C4B55}}
 html.petrol .pk li{color:#DCEFEC}
 html.petrol .cta{background:var(--deep)}
 html.petrol .f select option{background:var(--deep)}
