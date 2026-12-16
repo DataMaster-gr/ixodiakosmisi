@@ -150,3 +150,5 @@ html:has(.i2.js) .callbar{transform:translateY(calc((1 - var(--i2n,0)) * 110%))}
   .i2-copy h1{font-size:clamp(28px,7.6vw,40px)}
 }
 @media(max-width:700px){.i2.js .i2-hint{bottom:40px}.i2-hint b{font-size:12px}}
+
+html.petrol .card.hot .i{color:var(--sun)}html.petrol .pk article.hot h3{color:var(--sun)}

@@ -269,5 +269,27 @@
     new ResizeObserver(() => { size(); draw(t0 < 0 ? 0 : (performance.now() - t0) / 1000); }).observe(cv);
     if (!still) new IntersectionObserver(es => { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis) { t0 = -1; raf = requestAnimationFrame(loop); } }).observe(cv);
   });
+  // Touch screens have no hover: the box nearest the middle of the screen gets the hover look (.hot) while you scroll, one at a
+  // time, as if a finger followed the scroll (Kostas 2026-12-16). Not with reduced motion; mouse users keep the real hover.
+  if (matchMedia('(hover: none)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const boxes = [...document.querySelectorAll('.card, .pk article, .way')], seen = new Set();
+    if (boxes.length) {
+      let hot = [], raf = 0;
+      // the row nearest the middle lights up: one box on phones, the whole row (left to right) on tablets
+      const pick = () => {
+        raf = 0; const mid = innerHeight * 0.5, band = innerHeight * 0.3; let bd = band, row = null;
+        const rs = [...seen].map(b => [b, b.getBoundingClientRect()]);
+        rs.forEach(([b, r]) => { const d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; row = r.top; } });
+        const now = row === null ? [] : rs.filter(([b, r]) => Math.abs(r.top - row) < 8).sort((a, c) => a[1].left - c[1].left).map(([b]) => b);
+        if (now.length === hot.length && now.every((b, i) => b === hot[i])) return;
+        hot.forEach(b => { if (!now.includes(b)) { b.classList.remove('hot'); b.style.removeProperty('--hd'); } });
+        now.forEach((b, i) => { if (!b.classList.contains('hot')) { b.style.setProperty('--hd', i * 90 + 'ms'); b.classList.add('hot'); } });
+        hot = now;
+      };
+      const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); if (!raf) raf = requestAnimationFrame(pick); });
+      boxes.forEach(b => io.observe(b));
+      addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(pick); }, {passive: true});
+    }
+  }
   const y = document.getElementById('y'); if (y) y.textContent = new Date().getFullYear();
 }

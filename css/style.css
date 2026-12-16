@@ -422,3 +422,16 @@ dm-contact .dmc-status{color:var(--mute)}
    so full-screen heights divide by --zf (see .i2 in petrol.css). Laptops, tablets and phones are unchanged. */
 @media(min-width:1920px){html{zoom:1.12;--zf:1.12}:root{--max:1270px}}
 @media(min-width:2560px){html{zoom:1.25;--zf:1.25}:root{--max:1320px}}
+
+/* touch screens: the box nearest the middle of the screen gets the hover look (.hot, set by main.js) */
+.card.hot::before{transform:scaleX(1)}.card.hot::after{opacity:1}
+.card.hot .i{transform:scale(1.4) rotate(-6deg);color:#cfe0ff}
+.card.hot h3{transform:translateY(-2px) scale(1.04);transform-origin:left}
+.card.hot p{transform:translateY(-2px)}
+.card.hot .more{transform:translateX(8px);color:var(--gold)}
+.card.hot{background:var(--panel);color:var(--ink)}
+.pk article.hot{background:var(--panel);transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:1}
+.pk article.hot::before{transform:scaleX(1)}
+.pk article.hot h3{color:#dbe6ff}
+.way.hot{background:var(--panel)}
+.card.hot,.card.hot::before,.card.hot::after,.card.hot .i,.card.hot h3,.card.hot p,.card.hot .more,.pk article.hot,.pk article.hot::before,.pk article.hot h3,.way.hot{transition-delay:var(--hd,0ms)}
