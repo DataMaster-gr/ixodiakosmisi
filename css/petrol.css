@@ -64,11 +64,9 @@ html.petrol .pdiv canvas{display:block;width:100%;height:100%}
 html.petrol{--alt:var(--bg)}
 html.petrol .band.alt{background:var(--alt)}
 html.petrol .phero{background:var(--bg2)}
-html.petrol .card::before{background:linear-gradient(90deg,var(--gold),var(--sun))}
+html.petrol .card::before,html.petrol .pk article::before{background:linear-gradient(90deg,var(--gold),var(--sun))}
 html.petrol .card .i{color:var(--gold)}
 @media(hover:hover){html.petrol .card:hover .i,html.petrol a.card:focus-visible .i{color:var(--sun)}}
-@media(hover:hover){html.petrol .pk article:hover h3{color:var(--sun)}}
-@media(hover:hover){html.petrol .pk article:hover .btn-g{color:#0C4B55}}
 html.petrol .pk li{color:#DCEFEC}
 html.petrol .cta{background:var(--deep)}
 html.petrol .f select option{background:var(--deep)}
@@ -151,4 +149,4 @@ html:has(.i2.js) .callbar{transform:translateY(calc((1 - var(--i2n,0)) * 110%))}
 }
 @media(max-width:700px){.i2.js .i2-hint{bottom:40px}.i2-hint b{font-size:12px}}
 
-html.petrol .card.hot .i{color:var(--sun)}html.petrol .pk article.hot h3{color:var(--sun)}
+html.petrol .card.hot .i{color:var(--sun)}
