@@ -77,7 +77,10 @@
     let S = null;
     const measure = () => {
       logo.style.transform = ''; const nh = hd ? hd.offsetHeight : 0; sec.style.setProperty('--navh', nh + 'px');
-      const st = stage.getBoundingClientRect(), r = logo.getBoundingClientRect();
+      // big screens scale the whole page with CSS zoom (html{zoom} in style.css): rectangles come back zoomed, while offsets,
+      // margins and transforms are in the page's own pixels, so everything is converted to those (z = 1 everywhere else)
+      const sb = stage.getBoundingClientRect(), z = sb.height / Math.max(1, stage.offsetHeight) || 1, lb = logo.getBoundingClientRect();
+      const st = {left: sb.left / z, top: sb.top / z, width: sb.width / z, height: sb.height / z}, r = {left: lb.left / z, top: lb.top / z, width: lb.width / z, height: lb.height / z};
       const w0 = Math.min(st.width * (st.width < 700 ? 0.9 : 0.68), 760, (st.height * 0.62) * r.width / r.height);
       S = {x: st.left + (st.width - w0) / 2 - r.left, y: st.top + st.height * 0.48 - w0 * r.height / r.width / 2 - r.top, s: w0 / r.width};
       // Less empty space under the finished hero (Kostas 2026-12-15): the hero sits at the top of the stage and the next section
@@ -91,7 +94,7 @@
       sec.style.marginBottom = (room >= 0 ? -Math.round(Math.min(room, st.height * 0.26)) : Math.round(-room)) + 'px';
     };
     let p = -1, lp = -2;
-    const read = () => { const r = sec.getBoundingClientRect(), run = r.height - stage.offsetHeight; p = clamp(-r.top / Math.max(1, run)); };
+    const read = () => { const r = sec.getBoundingClientRect(), run = r.height - stage.getBoundingClientRect().height; p = clamp(-r.top / Math.max(1, run)); };
     const draw = () => {
       if (p === lp) return; lp = p;
       // scroll 1
