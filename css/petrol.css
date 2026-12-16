@@ -27,7 +27,7 @@ html.petrol a{text-decoration-color:rgba(63,208,192,.6)}
 html.petrol .top{background:rgba(12,75,85,.96);border-bottom-color:rgba(241,251,249,.16)}
 @media(max-width:1260px){html.petrol .nav{background:var(--petrol)}}
 html.petrol .brand img{height:38px}
-html.petrol .nav a:hover,html.petrol .nav button:hover,html.petrol .nav a[aria-current=page]{color:var(--ink)}
+@media(hover:hover){html.petrol .nav a:hover,html.petrol .nav button:hover,html.petrol .nav a[aria-current=page]{color:var(--ink)}}
 html.petrol .dd-menu{background:#0A414A}
 @media(max-width:480px){html.petrol .brand img{height:34px}}
 @media(min-width:1261px) and (max-width:1400px){html.petrol .brand img{height:32px}html.petrol .top .wrap{gap:14px}html.petrol .nav a,html.petrol .nav button{padding-inline:9px;font-size:14.5px}}
@@ -35,9 +35,9 @@ html.petrol .dd-menu{background:#0A414A}
 /* buttons */
 html.petrol .btn{font-weight:600;border-radius:999px;letter-spacing:.01em}
 html.petrol .btn-p{background:var(--ink);color:#0C4B55}
-html.petrol .btn-p:hover{background:var(--sun);color:#07343B}
-html.petrol .btn-g:hover{border-color:var(--gold);color:var(--gold)}
-html.petrol .filters button:hover,html.petrol .filters button[aria-pressed=true]{color:#0C4B55}
+@media(hover:hover){html.petrol .btn-p:hover{background:var(--sun);color:#07343B}}
+@media(hover:hover){html.petrol .btn-g:hover{border-color:var(--gold);color:var(--gold)}}
+@media(hover:hover){html.petrol .filters button:hover,html.petrol .filters button[aria-pressed=true]{color:#0C4B55}}
 
 /* hero carousel */
 html.petrol .hero{background:var(--bg)}
@@ -48,8 +48,8 @@ html.petrol .shade{transition:opacity 1.2s ease}
 html.petrol .hero:has(.pbrand.on) .shade{opacity:0}
 html.petrol .slide.pbrand img{inset:auto;top:50%;right:6%;left:auto;transform:translateY(-50%);width:min(40%,560px);height:auto;object-fit:contain}
 html.petrol .car button{background:rgba(2,20,26,.6);border-color:rgba(241,251,249,.4)}
-html.petrol .car button:hover{background:rgba(2,20,26,.85);border-color:var(--ink)}
-html.petrol .car .dot,html.petrol .car .dot:hover{background:none}
+@media(hover:hover){html.petrol .car button:hover{background:rgba(2,20,26,.85);border-color:var(--ink)}}
+@media(hover:hover){html.petrol .car .dot,html.petrol .car .dot:hover{background:none}}
 html.petrol .car .dot[aria-current=true]::after{background:var(--gold)}
 @media(min-width:1921px){html.petrol .hero .slide.pbrand img{right:calc((100% - 1800px) / 2 + 6%)}}
 @media(max-width:900px){html.petrol .slide.pbrand img{top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:auto;height:70%;top:45%}}
@@ -64,7 +64,7 @@ html.petrol .pdiv canvas{display:block;width:100%;height:100%}
 html.petrol{--alt:var(--bg)}
 html.petrol .band.alt{background:var(--alt)}
 html.petrol .phero{background:var(--bg2)}
-html.petrol .card::before,html.petrol .pk article::before{background:linear-gradient(90deg,var(--gold),var(--sun))}
+html.petrol .card::before,html.petrol .pk article::before,html.petrol .way::before{background:linear-gradient(90deg,var(--gold),var(--sun))}
 html.petrol .card .i{color:var(--gold)}
 @media(hover:hover){html.petrol .card:hover .i,html.petrol a.card:focus-visible .i{color:var(--sun)}}
 html.petrol .pk li{color:#DCEFEC}
@@ -83,11 +83,11 @@ html.petrol .callbar,html.petrol .callbar a+a{background:var(--petrol)}
 html.petrol .phero{background:linear-gradient(180deg,#0A3840 0%,var(--bg) 100%)}
 html.petrol .hero.sub h1{max-width:19ch;font-size:clamp(30px,3.1vw,44px)}
 @media(min-width:901px){html.petrol .hero.sub .shade{background:linear-gradient(90deg,rgba(4,29,34,.55) 0%,rgba(4,29,34,0) 50%),linear-gradient(180deg,rgba(4,29,34,.3) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 72%,var(--bg) 100%)}}
-html.petrol .crumbs a:hover{color:var(--gold)}
+@media(hover:hover){html.petrol .crumbs a:hover{color:var(--gold)}}
 html.petrol .f .checks input,html.petrol .f .consent input,html.petrol dm-contact .dmc-check input{accent-color:var(--gold)}
 html.petrol dm-contact select.dmc-input option{background:var(--deep)}
 html.petrol dm-contact .dmc-button,html.petrol dm-contact .dmc-link{border-radius:999px;font-weight:600;color:#0C4B55}
-html.petrol dm-contact .dmc-button:hover,html.petrol dm-contact .dmc-link:hover{background:var(--sun);color:#07343B}
+@media(hover:hover){html.petrol dm-contact .dmc-button:hover,html.petrol dm-contact .dmc-link:hover{background:var(--sun);color:#07343B}}
 html.petrol .filters button{border-radius:999px}
 @media(min-width:901px){html.petrol .hero.sub .slides:has(.pbrand){-webkit-mask-image:none;mask-image:none}html.petrol .hero.sub .slide.pbrand img{right:8%;width:min(58%,480px)}}
 @media(max-width:900px){html.petrol .hero.sub .slide.pbrand img{height:62%;top:50%}}
@@ -113,7 +113,7 @@ html.petrol .slide.pbrand svg.lgi{position:absolute;top:50%;right:6%;transform:t
 @media(max-width:900px){html.petrol .slide.pbrand svg.lgi{top:45%;left:50%;right:auto;transform:translate(-50%,-50%);width:auto;height:70%}}
 @media(prefers-reduced-motion:reduce){.lgi.run *{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}}
 .lgi-again{position:absolute;z-index:3;left:max(5vw,16px);bottom:26px;background:none;border:1px solid var(--line2);color:var(--mute);font:600 13px "Manrope",sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer}
-.lgi-again:hover{color:var(--ink);border-color:var(--ink)}
+@media(hover:hover){.lgi-again:hover{color:var(--ink);border-color:var(--ink)}}
 @media(max-width:900px){.lgi-again{left:auto;right:12px;bottom:auto;top:12px}}
 
 /* Scroll intro (test page index-intro2.html, js/intro2.js, Kostas 2026-12-15). Without JS: the final hero, logo on the right. */
@@ -150,3 +150,9 @@ html:has(.i2.js) .callbar{transform:translateY(calc((1 - var(--i2n,0)) * 110%))}
 @media(max-width:700px){.i2.js .i2-hint{bottom:40px}.i2-hint b{font-size:12px}}
 
 html.petrol .card.hot .i{color:var(--sun)}
+/* one button shape everywhere (Kostas 2026-12-16): text buttons are pills, icon buttons are circles */
+html.petrol .way.multi .opts a{border-radius:999px;padding:10px 16px}
+html.petrol .car button,html.petrol .burger{border-radius:50%}
+/* phone bottom bar uses the same buttons as the rest of the site: filled pill = call, outline pill = booking */
+html.petrol .callbar a{border-radius:999px;border-color:rgba(241,251,249,.3)}
+html.petrol .callbar a:first-child{color:#0C4B55;border-color:var(--ink)}

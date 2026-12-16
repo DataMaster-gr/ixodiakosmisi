@@ -858,7 +858,7 @@ def build():
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Επικοινωνία και κρατήσεις</h1><p class="lead">Θα είμαστε πάντα κοντά σας. Καλέστε μας ή στείλτε μήνυμα όπου σας βολεύει. Για να κλείσετε ημερομηνία, συμπληρώστε την κράτηση online.</p></div><div class="ico">{ic("phone","")}</div></div></section>
 {PULSE}<section class="band" style="padding-top:24px"><div class="wrap"><div class="ways"><div class="way multi">{ic("phone","")}<span><b>Τηλέφωνο, Viber και WhatsApp</b><a class="num" href="tel:{PHONE}">{PHONE_FMT}</a></span><span class="opts"><a href="tel:{PHONE}">{ic("phone","")}Κλήση</a><a href="{VIBER}">{ic("viber","")}Viber</a><a href="{WA}">{ic("wa","")}WhatsApp</a></span></div>{"".join(f'<a class="way" href="{h}">{ic(i,"")}<span><b>{t}</b><small>{s}</small></span></a>' for h,i,t,s in ways)}</div></div></section>
 <section class="band alt cta"><div class="wrap"><div><h2>Κράτηση online</h2><p class="lead">Θέλετε να κλείσετε ημερομηνία; Συμπληρώστε τα στοιχεία της εκδήλωσής σας και θα σας καλέσουμε για επιβεβαίωση.</p><p class="mute">{AREA_LINE}</p></div>
-<div class="ctas" style="margin:0"><a class="btn btn-p" href="kratisi.html">{ic("clock","")}Κράτηση online</a></div></div></section>'''
+<div class="ctas" style="margin:0"><a class="btn btn-g" href="kratisi.html">{ic("clock","")}Κράτηση online</a></div></div></section>'''
     page("epikoinonia.html","Επικοινωνία & Προσφορά για Εκδήλωση | Ηχοδιακόσμηση",
          f"Κλείστε ημερομηνία για την εκδήλωσή σας. Τηλέφωνο {PHONE_FMT}, Viber, WhatsApp, Messenger ή κράτηση online. Εξυπηρετούμε Αθήνα, Πειραιά και όλη την Αττική.",
          body, [BUSINESS, crumbs_ld(cr)], "epikoinonia")
