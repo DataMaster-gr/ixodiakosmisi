@@ -269,5 +269,31 @@
     new ResizeObserver(() => { size(); draw(t0 < 0 ? 0 : (performance.now() - t0) / 1000); }).observe(cv);
     if (!still) new IntersectionObserver(es => { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis) { t0 = -1; raf = requestAnimationFrame(loop); } }).observe(cv);
   });
+  // Touch screens have no hover: the box nearest the middle of the screen gets the hover look (.hot) while you scroll, one at a
+  // time, as if a finger followed the scroll (Kostas 2026-12-16). Not with reduced motion; mouse users keep the real hover.
+  if (matchMedia('(hover: none)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const boxes = [...document.querySelectorAll('.card, .pk article, .way')], seen = new Set();
+    if (boxes.length) {
+      let hot = null, raf = 0;
+      // one box at a time: the row nearest the middle; in a row of several boxes (tablets)
+      // the light steps left to right as the row scrolls past the middle
+      const pick = () => {
+        raf = 0; const mid = innerHeight * 0.5, band = innerHeight * 0.3; let bd = band, row = null;
+        const rs = [...seen].map(b => [b, b.getBoundingClientRect()]);
+        rs.forEach(([b, r]) => { const d = Math.abs(r.top + r.height / 2 - mid) - (b === hot ? 40 : 0); if (d < bd) { bd = d; row = r; } });
+        // (the lit box keeps a 40px head start, so two neighbours never swap back and forth at the boundary)
+        let best = null;
+        if (row) {
+          const rb = rs.filter(([b, r]) => Math.abs(r.top - row.top) < 8).sort((x, y) => x[1].left - y[1].left);
+          const k = Math.min(1, Math.max(0, (mid - row.top + band - row.height / 2) / (2 * band)));
+          best = rb[Math.min(rb.length - 1, Math.floor(k * rb.length))][0];
+        }
+        if (best !== hot) { if (hot) hot.classList.remove('hot'); if (best) best.classList.add('hot'); hot = best; }
+      };
+      const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); if (!raf) raf = requestAnimationFrame(pick); });
+      boxes.forEach(b => io.observe(b));
+      addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(pick); }, {passive: true});
+    }
+  }
   const y = document.getElementById('y'); if (y) y.textContent = new Date().getFullYear();
 }
