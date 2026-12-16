@@ -416,3 +416,9 @@ dm-contact .dmc-status{color:var(--mute)}
 @media(min-width:1261px){.nav>*{flex:none}}
 .burger{flex:none}
 @media(pointer:coarse){.crumbs a{padding:10px 0}.way.multi .num{padding:6px 0}}
+
+/* Big screens (Kostas 2026-12-16, proposal): the whole page is scaled up in steps, same layout, as if zoomed in: +12% from
+   1920px, +25% from 2560px (2K, 4K, ultrawide), with a slightly wider content column. CSS zoom also scales viewport units,
+   so full-screen heights divide by --zf (see .i2 in petrol.css). Laptops, tablets and phones are unchanged. */
+@media(min-width:1920px){html{zoom:1.12;--zf:1.12}:root{--max:1270px}}
+@media(min-width:2560px){html{zoom:1.25;--zf:1.25}:root{--max:1320px}}
