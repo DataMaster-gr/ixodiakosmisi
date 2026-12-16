@@ -410,3 +410,9 @@ dm-contact .dmc-status{color:var(--mute)}
 .callbar{background:#0a0c13}.callbar a+a{background:#0a0c13}
 /* phones: call/booking buttons live only in the fixed bottom bar (Κλήση + Κράτηση), none inside the page content (Kostas 2026-12-10) */
 @media(max-width:700px){.ctas,.m-hide{display:none!important}.band.cta .lead{margin-bottom:0}}
+
+/* screen-size audit 2026-12-16: desktop menu items never shrink (the Υπηρεσίες/Εκδηλώσεις buttons overlapped their neighbours
+   by ~8px at 1440px and up), the menu button keeps its 46px on narrow phones (it was squeezed to 31px), larger touch areas */
+@media(min-width:1261px){.nav>*{flex:none}}
+.burger{flex:none}
+@media(pointer:coarse){.crumbs a{padding:10px 0}.way.multi .num{padding:6px 0}}

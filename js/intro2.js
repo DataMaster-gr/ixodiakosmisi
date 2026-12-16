@@ -84,7 +84,11 @@
       // overlaps the empty bottom of the stage (negative margin). At most 26% of the screen, so the next section only comes into
       // view after the logo has landed (p > .86).
       const ib = Math.max(slot.offsetTop + slot.offsetHeight, copy.offsetTop + copy.offsetHeight) + Math.min(64, Math.max(36, st.height * 0.06));
-      sec.style.marginBottom = -Math.round(Math.max(0, Math.min(st.height - ib, st.height * 0.26))) + 'px';
+      // On short screens (small phones, phones held sideways) the finished hero is taller than the screen: then the stage lets it
+      // run past its bottom edge (overflow-y visible) and the next section moves down by the difference, so no text is cut off
+      // (screen-size audit 2026-12-16).
+      const room = st.height - ib;
+      sec.style.marginBottom = (room >= 0 ? -Math.round(Math.min(room, st.height * 0.26)) : Math.round(-room)) + 'px';
     };
     let p = -1, lp = -2;
     const read = () => { const r = sec.getBoundingClientRect(), run = r.height - stage.offsetHeight; p = clamp(-r.top / Math.max(1, run)); };
@@ -101,7 +105,8 @@
       logo.style.willChange = p > 0.5 && p < 0.88 ? 'transform' : 'auto';
       logo.style.transform = 'translate(' + (S.x * k).toFixed(2) + 'px,' + (S.y * k).toFixed(2) + 'px) scale(' + (1 + (S.s - 1) * k).toFixed(4) + ')';
       root.style.setProperty('--i2n', outC(seg(p, 0.6, 0.86)).toFixed(3));
-      const c = seg(p, 0.7, 0.95); copy.style.opacity = c.toFixed(3); copy.style.transform = 'translateY(' + ((1 - outC(c)) * 24).toFixed(1) + 'px)';
+      // the copy fades in after the logo has (almost) landed, so the two never overlap on tablets held upright
+      const c = seg(p, 0.78, 0.97); copy.style.opacity = c.toFixed(3); copy.style.transform = 'translateY(' + ((1 - outC(c)) * 24).toFixed(1) + 'px)';
       copy.style.pointerEvents = c > 0.6 ? 'auto' : 'none';
     };
     // No automatic glide between the stops (Kostas 2026-12-15): the intro follows the scroll exactly, wherever it stops.

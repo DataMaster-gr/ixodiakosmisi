@@ -1119,7 +1119,7 @@ p{{color:var(--mute)}}
 .btn-g{{background:var(--ink);border-color:var(--ink);color:#0C4B55}}
 .btn-g:hover{{background:#FFC94A;border-color:#FFC94A;color:#07343B}}
 .soc{{display:flex;gap:22px;justify-content:center;font-size:15px}}
-.soc a{{color:var(--mute);text-decoration:none}}.soc a:hover{{color:var(--gold)}}
+.soc a{{color:var(--mute);text-decoration:none;display:inline-block;padding:12px 4px}}.soc a:hover{{color:var(--gold)}}
 small{{display:block;margin-top:34px;font-size:13px;color:var(--mute);opacity:.7}}
 </style>
 {ld}
