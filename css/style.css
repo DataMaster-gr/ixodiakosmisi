@@ -434,4 +434,3 @@ dm-contact .dmc-status{color:var(--mute)}
 .pk article.hot::before{transform:scaleX(1)}
 .pk article.hot h3{color:#dbe6ff}
 .way.hot{background:var(--panel)}
-.card.hot,.card.hot::before,.card.hot::after,.card.hot .i,.card.hot h3,.card.hot p,.card.hot .more,.pk article.hot,.pk article.hot::before,.pk article.hot h3,.way.hot{transition-delay:var(--hd,0ms)}
