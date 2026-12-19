@@ -18,7 +18,7 @@
     const root = document.documentElement, hd = document.querySelector('header.top');
     sec.classList.add('js');
     logo.classList.add('run');
-    const anims = logo.getAnimations({subtree: true}); anims.forEach(a => a.pause());
+    let anims = logo.getAnimations({subtree: true}); anims.forEach(a => a.pause());
     const LOGO_MS = 4150;   // end of the last part (tagline) in the .lgi timeline
     const clamp = v => Math.max(0, Math.min(1, v)), seg = (p, a, b) => clamp((p - a) / (b - a));
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, outC = t => 1 - Math.pow(1 - t, 3);
@@ -97,8 +97,21 @@
     };
     let p = -1, lp = -2;
     const read = () => { const r = sec.getBoundingClientRect(), run = r.height - stage.getBoundingClientRect().height; p = clamp(-r.top / Math.max(1, run)); };
+    // Once the logo has landed (p = 1) the page "settles" (Kostas 2026-12-19): the paused logo animations are cancelled (the logo
+    // stays as a still picture in its final state) and the stage is no longer sticky but sits at the bottom of the section, which
+    // is exactly where sticky held it. Otherwise ~50 GPU layers stayed alive under the rest of the page and the divider, which
+    // overlaps the stage, got a layer of its own that jumped by a pixel while scrolling on scaled screens (Windows 125%).
+    // Scrolling back into the intro restores the animations and the pinning.
+    let done = false;
+    const settle = on => {
+      if (on === done) return; done = on;
+      sec.classList.toggle('done', on);
+      if (on) { anims.forEach(a => a.cancel()); logo.classList.remove('run'); }
+      else { logo.classList.add('run'); anims = logo.getAnimations({subtree: true}); anims.forEach(a => a.pause()); }
+    };
     const draw = () => {
       if (p === lp) return; lp = p;
+      if (p < 1) settle(false);
       // scroll 1
       welcome(ease(seg(p, 0.02, 0.36)));
       hint.style.opacity = (1 - seg(p, 0, 0.04)).toFixed(3); hint.style.visibility = p > 0.05 ? 'hidden' : '';
@@ -113,6 +126,7 @@
       // the copy fades in after the logo has (almost) landed, so the two never overlap on tablets held upright
       const c = seg(p, 0.78, 0.97); copy.style.opacity = c.toFixed(3); copy.style.transform = 'translateY(' + ((1 - outC(c)) * 24).toFixed(1) + 'px)';
       copy.style.pointerEvents = c > 0.6 ? 'auto' : 'none';
+      if (p >= 1) settle(true);
     };
     // No automatic glide between the stops (Kostas 2026-12-15): the intro follows the scroll exactly, wherever it stops.
     let raf = 0;
