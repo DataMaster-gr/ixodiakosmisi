@@ -85,15 +85,19 @@
       const st = {left: sb.left / z, top: sb.top / z, width: sb.width / z, height: sb.height / z}, r = {left: lb.left / z, top: lb.top / z, width: lb.width / z, height: lb.height / z};
       const w0 = Math.min(st.width * (st.width < 700 ? 0.9 : 0.68), 760, (st.height * 0.62) * r.width / r.height);
       S = {x: st.left + (st.width - w0) / 2 - r.left, y: st.top + st.height * 0.48 - w0 * r.height / r.width / 2 - r.top, s: w0 / r.width};
-      // Less empty space under the finished hero (Kostas 2026-12-15): the hero sits at the top of the stage and the next section
-      // overlaps the empty bottom of the stage (negative margin). At most 26% of the screen, so the next section only comes into
-      // view after the logo has landed (p > .86).
+      // Less scrolling past the finished hero (Kostas 2026-12-15): the hero sits at the top of the stage, and the empty bottom of
+      // the stage (at most 26% of the screen) is taken off the intro's scroll length (see below).
       const ib = Math.max(slot.offsetTop + slot.offsetHeight, copy.offsetTop + copy.offsetHeight) + Math.min(64, Math.max(36, st.height * 0.06));
       // On short screens (small phones, phones held sideways) the finished hero is taller than the screen: then the stage lets it
       // run past its bottom edge (overflow-y visible) and the next section moves down by the difference, so no text is cut off
       // (screen-size audit 2026-12-16).
       const room = st.height - ib;
-      sec.style.marginBottom = (room >= 0 ? -Math.round(Math.min(room, st.height * 0.26)) : Math.round(-room)) + 'px';
+      // The empty bottom is no longer covered by the next section sliding up over the pinned stage (Kostas 2026-12-19: the divider
+      // looked like it moved on its own when scrolling a little at the end). Instead the section is shorter by the same amount: the
+      // intro runs over the shorter distance and ends exactly when the stage unpins, so after it everything scrolls together.
+      const cut = room >= 0 ? Math.round(Math.min(room, st.height * 0.26)) : 0;
+      sec.style.height = cut ? 'calc(' + (300 / z).toFixed(3) + 'svh - ' + cut + 'px)' : '';
+      sec.style.marginBottom = room >= 0 ? '' : Math.round(-room) + 'px';
     };
     let p = -1, lp = -2;
     const read = () => { const r = sec.getBoundingClientRect(), run = r.height - stage.getBoundingClientRect().height; p = clamp(-r.top / Math.max(1, run)); };
