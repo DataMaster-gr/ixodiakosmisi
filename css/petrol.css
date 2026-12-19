@@ -135,6 +135,10 @@ html.i2-pre body>*{visibility:hidden}
 .i2.js .i2-stage{position:sticky;top:0;height:calc(100svh / var(--zf,1));min-height:0;overflow:clip visible}
 .i2.js .i2-in{padding-top:calc(var(--navh,80px) + clamp(24px,4svh,48px));align-content:start}
 .i2.js+*{position:relative;z-index:1}
+/* intro finished (p = 1): the stage stops being sticky and stays where sticky left it, at the bottom of the section (intro2.js) */
+.i2.js.done{position:relative}
+.i2.js.done .i2-stage{position:absolute;left:0;right:0;top:auto;bottom:0}
+.i2.js.done .i2-welcome,.i2.js.done .i2-hint{display:none}
 .i2.js .i2-copy{opacity:0}
 .i2.js .i2-welcome{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .i2.js .i2-hint{display:flex;position:absolute;left:50%;bottom:clamp(22px,5svh,48px);transform:translateX(-50%);flex-direction:column;align-items:center;gap:10px;z-index:3;pointer-events:none;color:var(--ink)}

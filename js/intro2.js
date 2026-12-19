@@ -18,7 +18,7 @@
     const root = document.documentElement, hd = document.querySelector('header.top');
     sec.classList.add('js');
     logo.classList.add('run');
-    const anims = logo.getAnimations({subtree: true}); anims.forEach(a => a.pause());
+    let anims = logo.getAnimations({subtree: true}); anims.forEach(a => a.pause());
     const LOGO_MS = 4150;   // end of the last part (tagline) in the .lgi timeline
     const clamp = v => Math.max(0, Math.min(1, v)), seg = (p, a, b) => clamp((p - a) / (b - a));
     const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, outC = t => 1 - Math.pow(1 - t, 3);
@@ -36,7 +36,7 @@
       c.font = '700 ' + f + "px Manrope, sans-serif"; c.fillStyle = '#F1FBF9'; c.fillText('Καλώς ήλθατε', cx, cy + f * 0.3);
     };
     const build = () => {
-      const r = wc.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); WW = r.width; WH = r.height;
+      const r = stage.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); WW = r.width; WH = r.height;
       wc.width = WW * dpr; wc.height = WH * dpr;
       crisp = document.createElement('canvas'); crisp.width = wc.width; crisp.height = wc.height;
       const cc = crisp.getContext('2d'); cc.setTransform(dpr, 0, 0, dpr, 0, 0); words(cc);
@@ -85,20 +85,37 @@
       const st = {left: sb.left / z, top: sb.top / z, width: sb.width / z, height: sb.height / z}, r = {left: lb.left / z, top: lb.top / z, width: lb.width / z, height: lb.height / z};
       const w0 = Math.min(st.width * (st.width < 700 ? 0.9 : 0.68), 760, (st.height * 0.62) * r.width / r.height);
       S = {x: st.left + (st.width - w0) / 2 - r.left, y: st.top + st.height * 0.48 - w0 * r.height / r.width / 2 - r.top, s: w0 / r.width};
-      // Less empty space under the finished hero (Kostas 2026-12-15): the hero sits at the top of the stage and the next section
-      // overlaps the empty bottom of the stage (negative margin). At most 26% of the screen, so the next section only comes into
-      // view after the logo has landed (p > .86).
+      // Less scrolling past the finished hero (Kostas 2026-12-15): the hero sits at the top of the stage, and the empty bottom of
+      // the stage (at most 26% of the screen) is taken off the intro's scroll length (see below).
       const ib = Math.max(slot.offsetTop + slot.offsetHeight, copy.offsetTop + copy.offsetHeight) + Math.min(64, Math.max(36, st.height * 0.06));
       // On short screens (small phones, phones held sideways) the finished hero is taller than the screen: then the stage lets it
       // run past its bottom edge (overflow-y visible) and the next section moves down by the difference, so no text is cut off
       // (screen-size audit 2026-12-16).
       const room = st.height - ib;
-      sec.style.marginBottom = (room >= 0 ? -Math.round(Math.min(room, st.height * 0.26)) : Math.round(-room)) + 'px';
+      // The empty bottom is no longer covered by the next section sliding up over the pinned stage (Kostas 2026-12-19: the divider
+      // looked like it moved on its own when scrolling a little at the end). Instead the section is shorter by the same amount: the
+      // intro runs over the shorter distance and ends exactly when the stage unpins, so after it everything scrolls together.
+      const cut = room >= 0 ? Math.round(Math.min(room, st.height * 0.26)) : 0;
+      sec.style.height = cut ? 'calc(' + (300 / z).toFixed(3) + 'svh - ' + cut + 'px)' : '';
+      sec.style.marginBottom = room >= 0 ? '' : Math.round(-room) + 'px';
     };
     let p = -1, lp = -2;
     const read = () => { const r = sec.getBoundingClientRect(), run = r.height - stage.getBoundingClientRect().height; p = clamp(-r.top / Math.max(1, run)); };
+    // Once the logo has landed (p = 1) the page "settles" (Kostas 2026-12-19): the paused logo animations are cancelled (the logo
+    // stays as a still picture in its final state) and the stage is no longer sticky but sits at the bottom of the section, which
+    // is exactly where sticky held it, and the empty WELCOME canvas and the scroll cue are taken out (display none). Otherwise ~50 GPU layers stayed alive under the rest of the page and the divider, which
+    // overlaps the stage, got a layer of its own that jumped by a pixel while scrolling on scaled screens (Windows 125%).
+    // Scrolling back into the intro restores the animations and the pinning.
+    let done = false;
+    const settle = on => {
+      if (on === done) return; done = on;
+      sec.classList.toggle('done', on);
+      if (on) { anims.forEach(a => a.cancel()); logo.classList.remove('run'); }
+      else { logo.classList.add('run'); anims = logo.getAnimations({subtree: true}); anims.forEach(a => a.pause()); }
+    };
     const draw = () => {
       if (p === lp) return; lp = p;
+      if (p < 1) settle(false);
       // scroll 1
       welcome(ease(seg(p, 0.02, 0.36)));
       hint.style.opacity = (1 - seg(p, 0, 0.04)).toFixed(3); hint.style.visibility = p > 0.05 ? 'hidden' : '';
@@ -113,6 +130,7 @@
       // the copy fades in after the logo has (almost) landed, so the two never overlap on tablets held upright
       const c = seg(p, 0.78, 0.97); copy.style.opacity = c.toFixed(3); copy.style.transform = 'translateY(' + ((1 - outC(c)) * 24).toFixed(1) + 'px)';
       copy.style.pointerEvents = c > 0.6 ? 'auto' : 'none';
+      if (p >= 1) settle(true);
     };
     // No automatic glide between the stops (Kostas 2026-12-15): the intro follows the scroll exactly, wherever it stops.
     let raf = 0;
