@@ -683,6 +683,14 @@ def build():
     car2 = re.sub(r'<button type="button" class="dot" data-go="0"[^>]*></button>', '', car2, count=1)
     for k in range(1, 5): car2 = car2.replace(f'data-go="{k}"', f'data-go="{k-1}"').replace(f'aria-label="Εικόνα {k+1}"', f'aria-label="Εικόνα {k}"').replace(f'aria-label="{k+1} από 5"', f'aria-label="{k} από 4"')
     car2 = car2.replace('class="dot" data-go="0"', 'class="dot" data-go="0" aria-current="true"', 1)
+    # No flash of the finished page before the intro (Kostas 2026-12-19): intro2.js is deferred, so the browser could paint the
+    # final hero for an instant before the script switched to the intro. This inline script in <head> runs before the first paint,
+    # with the same test as intro2.js (first home view of the visit or ?intro, no reduced motion), and puts .i2-pre on <html>:
+    # petrol.css then shows only the background until intro2.js takes over and removes it. Safety: if intro2.js never runs,
+    # the class is removed after 3 s. Without JavaScript nothing changes (the final hero), so search engines see the same page.
+    i2pre = ("<script>(function(){var s,d=document.documentElement;try{s=sessionStorage.getItem('ixo-intro')}catch(e){}"
+             "if((s!=='1'||/[?&]intro\\b/.test(location.search))&&!matchMedia('(prefers-reduced-motion: reduce)').matches){"
+             "d.classList.add('i2-pre');setTimeout(function(){d.classList.remove('i2-pre')},3000)}})()</script>\n")
     i2 = f'''<section class="i2"><div class="i2-stage">
 <div class="i2-in"><div class="i2-slot">{lgi}</div>
 <div class="i2-copy"><h1>{h1}</h1><p class="lead">{lead}</p>
@@ -691,12 +699,12 @@ def build():
 <div class="i2-hint" aria-hidden="true"><span class="i2-mouse"><i></i></span><b>Κάντε scroll</b><span class="i2-chev"><i></i><i></i></span></div>
 </div></section>'''
     page("index-intro2.html", "Δοκιμή: εισαγωγή λογότυπου με scroll | Ηχοδιακόσμηση", "Δοκιμαστική αρχική: καλωσόρισμα και λογότυπο που σχηματίζεται με το scroll.",
-         i2 + rest[:cut] + car2 + rest[cut:], [], "index", extra=f'<script src="{ver("js/intro2.js")}" defer></script>', canon_fn="index.html", robots="noindex", sitemap=False)
+         i2 + rest[:cut] + car2 + rest[cut:], [], "index", extra=f'<script src="{ver("js/intro2.js")}" defer></script>', head=i2pre, canon_fn="index.html", robots="noindex", sitemap=False)
     # The home page itself (index2.html) opens with this scroll intro (Kostas 2026-12-15). The automatic-carousel home without the
     # intro is still index-petrol.html.
     page(HOME, "DJ, Ήχος & Διακόσμηση Εκδηλώσεων στην Αθήνα | Ηχοδιακόσμηση",
          "DJ, ηχητικά, φωτορυθμικά και διακόσμηση για βαφτίσεις, γάμους, παιδικά και εταιρικά πάρτι σε Αθήνα και Αττική. 10 χρόνια εμπειρία. Ζητήστε προσφορά.",
-         i2 + rest[:cut] + car2 + rest[cut:], [BUSINESS, faq_ld(HOME_FAQ)], "index", extra=f'<script src="{ver("js/intro2.js")}" defer></script>', robots="noindex" if COMING_SOON else None, sitemap=not COMING_SOON)
+         i2 + rest[:cut] + car2 + rest[cut:], [BUSINESS, faq_ld(HOME_FAQ)], "index", extra=f'<script src="{ver("js/intro2.js")}" defer></script>', head=i2pre, robots="noindex" if COMING_SOON else None, sitemap=not COMING_SOON)
 
     page("index-petrol.html", "Δοκιμή: νέα ταυτότητα (petrol) | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με τη νέα εταιρική ταυτότητα: λογότυπο, χρώματα και γραμματοσειρές.",
          pet, [], "index", canon_fn="index.html", robots="noindex", sitemap=False)

@@ -125,6 +125,8 @@ html.petrol .slide.pbrand svg.lgi{position:absolute;top:50%;right:6%;transform:t
 .i2-copy .lead{max-width:44ch;color:#DCEFEC}
 .i2-copy .ctas{margin-top:26px}
 .i2-welcome,.i2-hint{display:none}
+/* until intro2.js takes over on a first visit, show only the background (class set by the inline script in <head>; no flash of the final hero) */
+html.i2-pre body>*{visibility:hidden}
 .i2.js{height:calc(300svh / var(--zf,1))}
 .i2.js .i2-stage{position:sticky;top:0;height:calc(100svh / var(--zf,1));min-height:0;overflow:clip visible}
 .i2.js .i2-in{padding-top:calc(var(--navh,80px) + clamp(24px,4svh,48px));align-content:start}
