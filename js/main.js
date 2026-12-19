@@ -13,6 +13,24 @@
     });
   });
 
+  // desktop bar fit check: if any bar item touches the next one (or the call button), squeeze the bar (.nav-tight in petrol.css)
+  const w = document.querySelector('.top .wrap');
+  if (b && n && w) {
+    const H = document.documentElement;
+    const fit = () => {
+      H.classList.remove('nav-tight');
+      if (getComputedStyle(b).display !== 'none') return;
+      const r = [...w.querySelectorAll(':scope>.brand,.nav>*,:scope>.btn')].filter(e => e.offsetParent).map(e => e.getBoundingClientRect());
+      const wr = w.getBoundingClientRect();
+      // items may touch inside the menu (2px gap), but the logo and the call button keep at least 8px of air
+      const k = r.length - 1;
+      if (r.some((x, i) => i && r[i - 1].right > x.left - (i === 1 || i === k ? 8 : -1)) || (k >= 0 && r[k].right > wr.right + 1)) H.classList.add('nav-tight');
+    };
+    let q = 0;
+    addEventListener('resize', () => { if (!q) q = requestAnimationFrame(() => { q = 0; fit(); }); });
+    fit(); if (document.fonts) document.fonts.ready.then(fit);
+  }
+
   // seasonal banner: shows the block matching the current month (Dec-Jan Christmas, Mar-Apr Easter, May-Sep summer)
   const m = new Date().getMonth() + 1;
   const key = (m === 12 || m === 1) ? 'xmas' : (m >= 3 && m <= 4) ? 'easter' : (m >= 5 && m <= 9) ? 'summer' : 'default';
