@@ -484,6 +484,7 @@ HERO_ALT = {
     "fotismos": "Γεμάτη πίστα κάτω από disco ball, μωβ δέσμη φωτός και φωτορυθμικά σε truss",
     "parti": "Καλεσμένοι χορεύουν μέσα σε μπουρμπουλήθρες καπνού κάτω από disco ball",
     "paidiko-parti": "Κουτί σε σχήμα καρδιάς γεμάτο πολύχρωμα γυαλιά για πάρτι",
+    "epikoinonia": "Η νύφη παίζει μουσική στην κονσόλα του DJ, κάτω από κινητό φωτιστικό",
     "asfaleia": "Truss με φωτορυθμικά και disco ball πάνω από την πίστα, με συντριβάνια ψυχρής φλόγας και φωτεινά γράμματα",
 }
 
@@ -577,6 +578,7 @@ HERO_FOCUS = {  # object-position of the hero photo where the subject is off-cen
     "fotografos": "70% 50%", "catering": "50% 40%", "mousika-paixnidia-karaoke": "60% 40%",
     "diakosmisi": "45% 50%", "vaftisi": "55% 55%", "paketa": "62% 55%", "portfolio": "40% 62%", "photobooth": "38% 55%",
     "provoli-projector-othones": "50% 45%", "etairikes-ekdiloseis": "50% 100%", "fotismos": "50% 40%", "parti": "45% 45%",
+    "epikoinonia": "50% 68%",
 }
 def _same_file(p, q):
     d = os.path.dirname(os.path.abspath(__file__))
