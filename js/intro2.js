@@ -11,6 +11,8 @@
   const sec = document.querySelector('.i2');
   let seen = false;
   try { seen = sessionStorage.getItem('ixo-intro') === '1' && !/[?&]intro\b/.test(location.search); sessionStorage.setItem('ixo-intro', '1'); } catch (e) {}
+  // .i2-pre on <html> (inline script in <head>) hides the page until the intro is set up, so the final hero never flashes first
+  const reveal = () => document.documentElement.classList.remove('i2-pre');
   if (sec && !seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const q = s => sec.querySelector(s), stage = q('.i2-stage'), slot = q('.i2-slot'), logo = q('svg.lgi'), copy = q('.i2-copy'), hint = q('.i2-hint'), wc = q('.i2-welcome');
     const root = document.documentElement, hd = document.querySelector('header.top');
@@ -120,5 +122,7 @@
     new ResizeObserver(relayout).observe(stage);
     if (document.fonts) document.fonts.ready.then(relayout);
     relayout();
-  }
+    // show the page once WELCOME is drawn in Manrope (or after 800 ms at most, if the font is slow)
+    Promise.race([document.fonts ? document.fonts.ready : 0, new Promise(r => setTimeout(r, 800))]).then(() => requestAnimationFrame(() => { relayout(); reveal(); }));
+  } else reveal();
 }
