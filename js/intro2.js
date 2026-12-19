@@ -36,7 +36,7 @@
       c.font = '700 ' + f + "px Manrope, sans-serif"; c.fillStyle = '#F1FBF9'; c.fillText('Καλώς ήλθατε', cx, cy + f * 0.3);
     };
     const build = () => {
-      const r = wc.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); WW = r.width; WH = r.height;
+      const r = stage.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); WW = r.width; WH = r.height;
       wc.width = WW * dpr; wc.height = WH * dpr;
       crisp = document.createElement('canvas'); crisp.width = wc.width; crisp.height = wc.height;
       const cc = crisp.getContext('2d'); cc.setTransform(dpr, 0, 0, dpr, 0, 0); words(cc);
@@ -99,7 +99,7 @@
     const read = () => { const r = sec.getBoundingClientRect(), run = r.height - stage.getBoundingClientRect().height; p = clamp(-r.top / Math.max(1, run)); };
     // Once the logo has landed (p = 1) the page "settles" (Kostas 2026-12-19): the paused logo animations are cancelled (the logo
     // stays as a still picture in its final state) and the stage is no longer sticky but sits at the bottom of the section, which
-    // is exactly where sticky held it. Otherwise ~50 GPU layers stayed alive under the rest of the page and the divider, which
+    // is exactly where sticky held it, and the empty WELCOME canvas and the scroll cue are taken out (display none). Otherwise ~50 GPU layers stayed alive under the rest of the page and the divider, which
     // overlaps the stage, got a layer of its own that jumped by a pixel while scrolling on scaled screens (Windows 125%).
     // Scrolling back into the intro restores the animations and the pinning.
     let done = false;
