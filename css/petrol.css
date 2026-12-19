@@ -105,8 +105,11 @@ html.petrol .filters button{border-radius:999px}
 /* Logo intro (test page index-intro.html, Kostas 2026-12-15): the light of the cardiogram draws the logo. SVG = img/brand/logo-intro.svg
    (generator img/brand/source/intro.py); per-part start times sit in --t. The page adds "run" to start it; without "run"
    (or with reduced motion) the final logo shows straight away. */
-.lgi .lgi-d{stroke-dasharray:1 1;stroke-dashoffset:0}
-.lgi.run .lgi-d{stroke-dashoffset:1;animation:lgi-d var(--d) var(--t) cubic-bezier(.5,.1,.6,1) forwards}
+/* The gap is twice the path (dasharray 1 2) and the hidden offset is a hair past 1: with "1 1" and offset 1 the next dash began
+   exactly at the end of each path with zero length, and Safari/WebKit draws the round cap of a zero-length dash, so a dot of
+   each line showed before the intro started (iPhone, 2026-12-19). Chrome and Firefox skip such caps. */
+.lgi .lgi-d{stroke-dasharray:1 2;stroke-dashoffset:0}
+.lgi.run .lgi-d{stroke-dashoffset:1.001;animation:lgi-d var(--d) var(--t) cubic-bezier(.5,.1,.6,1) forwards}
 .lgi.run .lgi-p,.lgi.run .lgi-c{transform:scale(0);animation:lgi-p .42s var(--t) cubic-bezier(.3,1.5,.5,1) forwards}
 .lgi.run .lgi-c{animation-duration:.5s}
 .lgi.run .lgi-y{transform:scaleY(0);animation:lgi-p .32s var(--t) cubic-bezier(.3,1.4,.5,1) forwards}
