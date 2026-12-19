@@ -136,7 +136,10 @@
     let raf = 0;
     const frame = () => { raf = 0; read(); draw(); };
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(frame); }, {passive: true});
-    const relayout = () => { measure(); build(); lp = -2; read(); draw(); };
+    // Collect the logo animations again on every layout pass: in WebKit (iPhone) the CSS animations sometimes did not exist yet
+    // when this script first ran, so they were never paused and the logo played by itself over WELCOME with no scroll at all.
+    const grab = () => { if (done) return; anims = logo.getAnimations({subtree: true}); anims.forEach(a => a.pause()); };
+    const relayout = () => { grab(); measure(); build(); lp = -2; read(); draw(); };
     new ResizeObserver(relayout).observe(stage);
     if (document.fonts) document.fonts.ready.then(relayout);
     relayout();
