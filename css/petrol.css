@@ -30,7 +30,11 @@ html.petrol .brand img{height:38px}
 html.petrol .nav a[aria-current=page]{color:var(--ink)}@media(hover:hover){html.petrol .nav a:hover,html.petrol .nav button:hover{color:var(--ink)}}
 html.petrol .dd-menu{background:#0A414A}
 @media(max-width:480px){html.petrol .brand img{height:34px}}
-@media(min-width:1261px) and (max-width:1400px){html.petrol .brand img{height:32px}html.petrol .top .wrap{gap:14px}html.petrol .nav a,html.petrol .nav button{padding-inline:9px;font-size:14.5px}}
+/* desktop bar: the header .wrap stops at --max (1240px) on every screen from ~1380px up, so the full bar must fit 1240px, not just the 1261-1400 range */
+@media(min-width:1261px){html.petrol .top .wrap{gap:14px}html.petrol .nav a,html.petrol .nav button{padding-inline:10px;font-size:14.5px}}
+@media(min-width:1261px) and (max-width:1400px){html.petrol .brand img{height:32px}html.petrol .nav a,html.petrol .nav button{padding-inline:8px;font-size:14px}}
+/* safety net: main.js adds .nav-tight when the bar still touches the call button (other font, browser zoom/text size) */
+@media(min-width:1261px){html.nav-tight .brand img{height:30px}html.nav-tight .top .wrap{gap:10px}html.nav-tight .nav a,html.nav-tight .nav button{padding-inline:6px;font-size:13px}html.nav-tight .top .btn{padding-inline:14px}}
 
 /* buttons */
 html.petrol .btn{font-weight:600;border-radius:999px;letter-spacing:.01em}
