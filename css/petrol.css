@@ -81,6 +81,12 @@ html.petrol .foot .flogo img{height:auto;width:min(270px,78vw)}
 html.petrol .foot h4{font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12.5px;color:var(--gold)}
 html.petrol .soc a[data-k="phone"]{background:var(--ink);color:#0C4B55}
 html.petrol .soc a[data-k="mail"]{background:var(--gold);color:#07343B}
+/* footer icon buttons (Kostas 2026-12-19, sample "petrol 10px, yellow hover"): one look for social + contact, no brand colours.
+   Squares with 10px corners here on purpose (the circle rule for icon buttons does not apply to the footer). */
+html.petrol .foot .soc a,html.petrol .foot .soc a[data-k],html.petrol .foot .soc a[aria-label]{background:var(--petrol);color:var(--ink);border-radius:10px;box-shadow:none;transition:background .2s,color .2s,transform .2s}
+html.petrol .foot .soc a svg{filter:none}
+html.petrol .foot .soc a:focus-visible{background:var(--sun);color:#07343B}
+@media(hover:hover){html.petrol .foot .soc a:hover{background:var(--sun);color:#07343B;transform:translateY(-2px);box-shadow:none}}
 html.petrol .callbar,html.petrol .callbar a+a{background:var(--petrol)}
 
 /* inner pages */
