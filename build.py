@@ -438,7 +438,8 @@ def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots
     if petrol: body = body.replace(PULSE, PETROL_DIVIDER)
     # Pages with a text-only header (.phero: packages, safety, portfolio, contact, booking, privacy, 404) get the same header as
     # the service pages, with the new logo in the place of the photo (Kostas 2026-12-14: one header style on every page).
-    if petrol: body = PHERO_RE.sub(lambda m: f'<section class="hero sub"><div class="slides"><figure class="slide on pbrand"><img src="{ver("img/brand/logo-stacked.svg")}" width="476" height="267" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" fetchpriority="high"></figure></div><div class="shade"></div>\n<div class="in">{m.group(1)}</div></section>', body, count=1)
+    # A page with its own photo (img/<page>.jpg, e.g. paketa, asfaleia, portfolio) shows it there instead of the logo.
+    if petrol: body = PHERO_RE.sub(lambda m: f'<section class="hero sub"><div class="slides">{hero_fig(fn[:-5], None)}</div><div class="shade"></div>\n<div class="in">{m.group(1)}</div></section>', body, count=1)
     fonts = '<link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>\n' if petrol else FONT_PRELOAD
     css = f'<link rel="stylesheet" href="{ver("css/style.css")}">' + (f'<link rel="stylesheet" href="{ver("css/petrol.css")}">' if petrol else "")
     doc = f'''<!doctype html>
@@ -518,6 +519,22 @@ HERO_ALT = {
     "live-mousiki": "Βιολί και λαούτο συνοδεύουν τους νεόνυμφους και τους καλεσμένους σε νησιώτικο γάμο",
     "bar": "Πρόποση με ποτήρια που τσουγκρίζουν σε εκδήλωση",
     "mousika-paixnidia-karaoke": "Κόσμος που χορεύει κάτω από κομφετί και μπαλόνια σε πάρτι",
+    # 2026-12-19 set (folder ΗΧΟΔΙΑΚΟΣΜΗΣΗ, guests' faces blurred on purpose)
+    "diakosmisi": "Στολισμένο τραπέζι με δαντέλα, φωτεινά γράμματα και κουρτίνα από φωτάκια σε υπαίθρια δεξίωση",
+    "vaftisi": "Σταντ καλωσορίσματος βάπτισης με ηλιοτρόπια, πρασινάδα και ποτιστήρι",
+    "paketa": "Νεόνυμφοι μέσα σε φωτεινή καρδιά με λαμπάκια, ανάμεσα σε συντριβάνια ψυχρής φλόγας",
+    "portfolio": "Πρώτος χορός δίπλα στα φωτεινά γράμματα Just Married, κάτω από disco ball και φωτορυθμικά",
+    "photobooth": "Φωτεινή καρδιά με λαμπάκια και κουρτίνα από φωτάκια, έτοιμη για φωτογραφίες",
+    "provoli-projector-othones": "Τραπέζι νεόνυμφων με οθόνη προβολής, φωτορυθμικά σε truss και φωτεινά γράμματα Just Married",
+    "etairikes-ekdiloseis": "Σειρά από ποτήρια με κρασί και χυμό σε δεξίωση",
+    "fotismos": "Γεμάτη πίστα κάτω από disco ball, μωβ δέσμη φωτός και φωτορυθμικά σε truss",
+    "parti": "Καλεσμένοι χορεύουν μέσα σε μπουρμπουλήθρες καπνού κάτω από disco ball",
+    "paidiko-parti": "Κουτί σε σχήμα καρδιάς γεμάτο πολύχρωμα γυαλιά για πάρτι",
+    "ekdiloseis-syllogon-sxoleion": "Το στήσιμο του DJ με laptop και φωτορυθμικά πάνω από τη γεμάτη πίστα σε χριστουγεννιάτικη γιορτή σχολείου",
+    "epoxiaka": "Ο Άγιος Βασίλης με τους τάρανδους δίπλα στο στολισμένο δέντρο, και τα παιδιά στην πίστα της χριστουγεννιάτικης γιορτής",
+    "gender-reveal": "Το ζευγάρι κρατά το μεγάλο μαύρο μπαλόνι «Boy? Girl?» μπροστά σε γιρλάντα από μπαλόνια",
+    "epikoinonia": "Η νύφη παίζει μουσική στην κονσόλα του DJ, κάτω από κινητό φωτιστικό",
+    "asfaleia": "Truss με φωτορυθμικά και disco ball πάνω από την πίστα, με συντριβάνια ψυχρής φλόγας και φωτεινά γράμματα",
 }
 
 # ---------------- photos (client's own, from the Drive folder of 2026-12-08) ----------------
@@ -609,9 +626,12 @@ def photo_strip(slug, h="Από τις εκδηλώσεις μας"):
 
 HERO_FOCUS = {  # object-position of the hero photo where the subject is off-centre
     "pyrotexnimata": "55% 50%", "enaeria-pyrotexnimata": "50% 40%", "gamos": "62% 50%",
-    "live-mousiki": "50% 35%", "dj-ixitiki-kalypsi": "50% 55%", "diakosmisi": "50% 40%",
-    "ypiresies": "45% 55%", "genethlia": "60% 55%", "fotismos": "55% 50%", "parti": "45% 45%",
-    "fotografos": "70% 50%", "vaftisi": "50% 50%", "catering": "50% 40%", "mousika-paixnidia-karaoke": "60% 40%",
+    "live-mousiki": "50% 35%", "dj-ixitiki-kalypsi": "50% 55%",
+    "ypiresies": "45% 55%", "genethlia": "60% 55%",
+    "fotografos": "70% 50%", "catering": "50% 40%", "mousika-paixnidia-karaoke": "60% 40%",
+    "diakosmisi": "45% 50%", "vaftisi": "55% 55%", "paketa": "62% 55%", "portfolio": "40% 62%", "photobooth": "38% 55%",
+    "provoli-projector-othones": "50% 45%", "etairikes-ekdiloseis": "50% 100%", "fotismos": "50% 40%", "parti": "45% 45%",
+    "epikoinonia": "50% 68%", "ekdiloseis-syllogon-sxoleion": "50% 55%", "epoxiaka": "50% 60%", "gender-reveal": "50% 40%",
 }
 def _same_file(p, q):
     d = os.path.dirname(os.path.abspath(__file__))
@@ -623,19 +643,22 @@ def ideal_html(s):
     if not s.get("ideal"): return ""
     return '<ul class="feat" style="margin-bottom:32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))">' + "".join(f"<li><b>{b}</b><span>{t}</span></li>" for b, t in s["ideal"]) + '</ul>'
 
-def svc_hero(slug, cr, h1, lead, quote_href="kratisi.html", alt=None):
-    # one photo per service page: img/<slug>.jpg (replace the file to change the photo)
-    a = esc(alt or HERO_ALT.get(slug) or h1)
+def hero_fig(slug, alt):
+    """The hero picture of a page: img/<slug>.jpg (+ .webp, -m.webp). Replace the file to change the photo.
+    Pages without a photo of their own (no file, or still a copy of the old logo banner) show the new logo instead."""
+    logo = f'<figure class="slide on pbrand"><img src="{ver("img/brand/logo-stacked.svg")}" width="476" height="267" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" fetchpriority="high"></figure>'
+    d = os.path.dirname(os.path.abspath(__file__))
+    if not os.path.exists(os.path.join(d, f"img/{slug}.jpg")) or _same_file(f"img/{slug}.jpg", "img/hero-banner.jpg"): return logo
+    a = esc(alt or HERO_ALT.get(slug) or "")
     wh = img_wh(f"img/{slug}.jpg"); dim = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
     fp = HERO_FOCUS.get(slug, "50% 50%")
     im = f'<img src="{ver(f"img/{slug}.jpg")}"{dim} alt="{a}" fetchpriority="high" style="object-position:{fp}">'
-    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"img/{slug}.webp")):
+    if os.path.exists(os.path.join(d, f"img/{slug}.webp")):
         im = f'<picture><source media="(max-width:900px)" type="image/webp" srcset="{ver(f"img/{slug}-m.webp")}"><source type="image/webp" srcset="{ver(f"img/{slug}.webp")}">{im}</picture>'
-    # Pages without a photo of their own still hold a copy of the old logo banner as img/<slug>.jpg. With the new brand they show
-    # the new logo on the plain background instead, until the client sends a photo (replace the file and the photo shows again).
-    fig = f'<figure class="slide on">{im}</figure>'
-    if _same_file(f"img/{slug}.jpg", "img/hero-banner.jpg"):
-        fig = f'<figure class="slide on pbrand"><img src="{ver("img/brand/logo-stacked.svg")}" width="476" height="267" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" fetchpriority="high"></figure>'
+    return f'<figure class="slide on">{im}</figure>'
+
+def svc_hero(slug, cr, h1, lead, quote_href="kratisi.html", alt=None):
+    fig = hero_fig(slug, alt or HERO_ALT.get(slug) or h1)
     return f'''<section class="hero sub"><div class="slides">{fig}</div><div class="shade"></div>
 <div class="in">{crumbs_html(cr)}<h1>{h1}</h1><p class="lead">{lead}</p>
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="{quote_href}">Κράτηση online</a></div></div></section>'''
