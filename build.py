@@ -512,6 +512,7 @@ HERO_ALT = {
     "paidiko-parti": "Κουτί σε σχήμα καρδιάς γεμάτο πολύχρωμα γυαλιά για πάρτι",
     "ekdiloseis-syllogon-sxoleion": "Το στήσιμο του DJ με laptop και φωτορυθμικά πάνω από τη γεμάτη πίστα σε χριστουγεννιάτικη γιορτή σχολείου",
     "epoxiaka": "Ο Άγιος Βασίλης με τους τάρανδους δίπλα στο στολισμένο δέντρο, και τα παιδιά στην πίστα της χριστουγεννιάτικης γιορτής",
+    "gender-reveal": "Το ζευγάρι κρατά το μεγάλο μαύρο μπαλόνι «Boy? Girl?» μπροστά σε γιρλάντα από μπαλόνια",
     "epikoinonia": "Η νύφη παίζει μουσική στην κονσόλα του DJ, κάτω από κινητό φωτιστικό",
     "asfaleia": "Truss με φωτορυθμικά και disco ball πάνω από την πίστα, με συντριβάνια ψυχρής φλόγας και φωτεινά γράμματα",
 }
@@ -606,7 +607,7 @@ HERO_FOCUS = {  # object-position of the hero photo where the subject is off-cen
     "fotografos": "70% 50%", "catering": "50% 40%", "mousika-paixnidia-karaoke": "60% 40%",
     "diakosmisi": "45% 50%", "vaftisi": "55% 55%", "paketa": "62% 55%", "portfolio": "40% 62%", "photobooth": "38% 55%",
     "provoli-projector-othones": "50% 45%", "etairikes-ekdiloseis": "50% 100%", "fotismos": "50% 40%", "parti": "45% 45%",
-    "epikoinonia": "50% 68%", "ekdiloseis-syllogon-sxoleion": "50% 55%", "epoxiaka": "50% 60%",
+    "epikoinonia": "50% 68%", "ekdiloseis-syllogon-sxoleion": "50% 55%", "epoxiaka": "50% 60%", "gender-reveal": "50% 40%",
 }
 def _same_file(p, q):
     d = os.path.dirname(os.path.abspath(__file__))
