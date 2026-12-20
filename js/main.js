@@ -256,17 +256,6 @@
       ctx.imageSmoothingQuality = 'high'; ctx.globalAlpha = 1; ctx.drawImage(gcv, 0, 0, cv.width, cv.height); ctx.globalAlpha = .55; ctx.drawImage(gcv, 0, 0, cv.width, cv.height);
       ctx.restore();
     };
-    // data-loop="scroll": the whole cardiogram is always on and slides to the left without end, fading out at both edges
-    const scroll = (t, speed) => {
-      const lx = pts[0][0], rx = pts[pts.length - 1][0], Wp = rx - lx, sh = (t * speed * Wp / total) % Wp;
-      const qs = [0, 1].map(m => pts.map(([x, y]) => [x - sh + m * Wp, y]));
-      ctx.save(); ctx.beginPath(); ctx.rect(lx, 0, Wp, H); ctx.clip();
-      if (brand) { glowIn(); gx.save(); gx.beginPath(); gx.rect(lx, 0, Wp, H); gx.clip(); qs.forEach(q => gpoly(q, 6, 1)); gx.restore(); glowOut(); }
-      ctx.lineCap = 'round'; LAYERS.forEach(([w, c]) => qs.forEach(q => poly(q, w, c, 1)));
-      ctx.restore();
-      const g = ctx.createLinearGradient(lx, 0, rx, 0); [[0, 0], [.1, 1], [.9, 1], [1, 0]].forEach(([o, v]) => g.addColorStop(o, 'rgba(0,0,0,' + v + ')'));
-      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-in'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
-    };
     // look=brand: the realistic pulse of index-logo3 in the colours of the new brand (turquoise glow, ivory core), Kostas 2026-12-15
     const LAYERS = flat ? [[2, '#F1FBF9']] : brand ? [[3.4, 'rgba(160,236,226,.9)'], [2, '#F1FBF9']] : [[24, 'rgba(50,130,255,.1)'], [13, 'rgba(60,145,255,.22)'], [7, 'rgba(80,160,255,.5)'], [3.6, 'rgba(150,200,255,.9)'], [2, '#f6faff']];
     const draw = t => {
@@ -277,15 +266,15 @@
       const speed = L / num('speed', .5), P = (total + L) / speed + num('gap', 1), ph = ((t % P) + P) % P;
       // flat look: when a pass and its pause are over (or the clock restarted), draw a new random line and start again
       if (flat && (t < ps || t - ps >= P)) { gen(); ps = t; }
-      if (lm === 'scroll') return scroll(t, speed);
       const head = flat ? (t - ps) * speed : lm ? t * speed : ph * speed;
       if (!lm && head - L > total) return;
       const s1 = lm ? head : Math.min(head, total), tail = head - L, fade = L * .3, K = 16, s0 = Math.max(0, tail);
       if (s1 - s0 < 1) return;
       ctx.globalCompositeOperation = flat ? 'source-over' : 'lighter';
       // bands = [from, to, brightness] along the path; with data-loop the path wraps, so a band past the right end comes back in
-      // at the left (wrap: the lit section rolls straight over to the left edge; sweep: the whole line stays on, dimmer the older
-      // it is, with a short dark gap ahead of the pen, like a hospital monitor)
+      // at the left with no pause (client 2026-12-20). wrap: the lit section rolls straight over to the left edge. sweep: like a
+      // hospital monitor, the pen leaves a long trail that fades out; with data-trail only what the pen has written shows (the
+      // site divider, B1 of 2026-12-20: trail .85), without it the whole line stays on with a short dark gap ahead of the pen.
       const bands = [];
       if (lm === 'sweep') {
         // data-trail = how much of the path stays lit behind the pen (fraction); it fades to nothing, so nothing shows ahead of the pen
