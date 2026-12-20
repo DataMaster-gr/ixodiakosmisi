@@ -2,12 +2,12 @@
    theme="petrol" (the default of page() in build.py) loads it; the old test variants (index-logo*, -parts, -3d) do not.
    Page background is a much darker tone of the petrol hue (#041D22, chosen by Kostas 2026-12-14 over #083138 and #06262B); the navbar stays petrol #0C4B55.
    Colours of the brand guide: petrol #0C4B55, ivory #F1FBF9, cup teal #9FC9C6, turquoise #3FD0C0, daisy yellow #FFC94A.
-   Hover colour = --hov, logo turquoise (the client chose it over the yellow, 2026-12-20). Boxes (.card, .pk article, .way) keep the yellow hover: turquoise-to-yellow top line, yellow icon (Kostas 2026-12-20).
+   Hover colour = --hov. 2026-12-20: yellow again for the client's live check (all yellow, option 2). The turquoise version (#3FD0C0) was the standard before: set --hov:#3FD0C0 to bring it back. Boxes (.card, .pk article, .way) keep the yellow hover: turquoise-to-yellow top line, yellow icon (Kostas 2026-12-20).
    Type: Manrope (text and headings, as in the logo), Poiret One only for the English tagline (it has no Greek letters).
    Loaded after style.css and scoped to <html class="petrol">. Rollback to the old look: theme=None as the default in page(). */
 @font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/manrope-var.woff2) format("woff2")}
 @font-face{font-family:"Poiret One";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/poiret-one-latin.woff2) format("woff2")}
-html.petrol{--bg:#041D22;--bg2:#06282E;--panel:#0A3840;--line:rgba(241,251,249,.14);--line2:rgba(241,251,249,.3);--ink:#F1FBF9;--mute:#B9D8D5;--gold:#3FD0C0;--pulse:#3FD0C0;--logo:#0C4B55;--navy:#06282E;--petrol:#0C4B55;--sun:#FFC94A;--hov:#3FD0C0;--cup:#9FC9C6;--deep:#02141A}
+html.petrol{--bg:#041D22;--bg2:#06282E;--panel:#0A3840;--line:rgba(241,251,249,.14);--line2:rgba(241,251,249,.3);--ink:#F1FBF9;--mute:#B9D8D5;--gold:#3FD0C0;--pulse:#3FD0C0;--logo:#0C4B55;--navy:#06282E;--petrol:#0C4B55;--sun:#FFC94A;--hov:#FFC94A;--cup:#9FC9C6;--deep:#02141A}
 html.petrol *,html.petrol *::before,html.petrol *::after{font-family:"Manrope",system-ui,sans-serif!important}
 html.petrol .tagline{font-family:"Poiret One","Manrope",sans-serif!important;letter-spacing:.08em;color:var(--ink)}
 html.petrol body{font-weight:400;font-size:16.5px}
