@@ -502,7 +502,7 @@ def season_banner():
 
 # ---------------- pages ----------------
 HERO_ALT = {
-    "outdoor-party": "Κονσόλα DJ με laptop και επαγγελματικό ηχείο σε ταράτσα με θέα την Αθήνα το σούρουπο",
+    "outdoor-party": "Τραπέζι με γλυκά και τούρτα σε κήπο, με πολύχρωμα γιρλάντες, χάρτινες μπάλες και φούντες στα δέντρα",
     "pyrotexnimata": "Νεόνυμφοι περνούν ανάμεσα σε συντριβάνια ψυχρής φλόγας σε υπαίθρια δεξίωση",
     "enaeria-pyrotexnimata": "Ασπρόμαυρη φωτογραφία: η νύφη χορεύει κάτω από εναέρια πυροτεχνήματα",
     "gamos": "Πρώτος χορός νεόνυμφων σε υπαίθρια δεξίωση με συντριβάνια ψυχρής φλόγας, μοβ φωτισμό και φωτάκια",
@@ -538,6 +538,9 @@ PHOTOS = {
     "enaeria-zevgari": "Ασπρόμαυρη φωτογραφία: νεόνυμφοι χειροκροτούν κάτω από εναέρια πυροτεχνήματα",
     "enaeria-nyfi": "Ασπρόμαυρη φωτογραφία: η νύφη χορεύει κάτω από εναέρια πυροτεχνήματα",
     "enaeria-agkalia": "Ασπρόμαυρη φωτογραφία: αγκαλιά νεόνυμφων κάτω από πυροτεχνήματα",
+    "outdoor-kipos-trapezia": "Στρωμένα στρογγυλά τραπέζια με λευκές καρέκλες σε κήπο με γρασίδι και πολύχρωμα γιρλάντες",
+    "outdoor-omprela": "Ξύλινο τραπεζάκι με ριγέ ομπρέλα και ψάθινα καπέλα σε καταπράσινο κήπο",
+    "outdoor-tourta-kipos": "Λευκή τούρτα με λουλούδια στο τραπέζι γλυκών, με μοβ χάρτινη μπάλα και κήπο στο φόντο",
     "nyfi-xoros-kapnos": "Η νύφη χορεύει μέσα σε καπνό και μπλε φωτισμό",
     "led-tavani-anthodesmi": "Ταβάνι αίθουσας με φωτορυθμικά, ταινίες LED και disco ball, την ώρα που η νύφη πετά την ανθοδέσμη",
     "disco-tavani": "Disco ball και κινητά φωτιστικά στο ταβάνι αίθουσας δεξίωσης",
@@ -595,7 +598,7 @@ PAGE_PHOTOS = {  # photo strip under the text of a page
     "paidiko-parti": ["dj-paidiko"],
     "vaftisi": ["sintrivania-tenta", "trapezi-gamou", "teleti-vivlio"],
     "live-mousiki": ["pompi-nisi", "kyklikos-xoros"],
-    "outdoor-party": ["protos-xoros-exo-spinthires", "pompi-nisi", "dj-rane-nyxta"],
+    "outdoor-party": ["outdoor-kipos-trapezia", "outdoor-omprela", "outdoor-tourta-kipos", "dj-taratsa-akropoli"],
 }
 def photo_strip(slug, h="Από τις εκδηλώσεις μας"):
     ns = PAGE_PHOTOS.get(slug)
