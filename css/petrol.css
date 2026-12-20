@@ -176,3 +176,15 @@ html.petrol .car button:not(.dot),html.petrol .burger{border-radius:50%}
 /* phone bottom bar uses the same buttons as the rest of the site: filled pill = call, outline pill = booking */
 html.petrol .callbar a{border-radius:999px;border-color:rgba(241,251,249,.3)}
 html.petrol .callbar a:first-child{color:#0C4B55;border-color:var(--ink)}
+/* Google reviews block in the footer's last column (Kostas 2026-12-20, place D). QR hidden on phones. */
+html.petrol .foot .rv{margin-top:30px;max-width:330px}
+html.petrol .foot .rv-qr{display:block;width:112px;height:112px;border-radius:10px;margin-bottom:14px}
+html.petrol .foot .rv h3{margin:0 0 6px;font:700 16px/1.35 Manrope,sans-serif;color:var(--ink)}
+html.petrol .foot .rv-stars{display:flex;gap:3px;color:var(--sun);margin-bottom:10px}
+html.petrol .foot .rv-stars svg{width:14px;height:14px}
+html.petrol .foot .rv p{margin:0 0 14px;font-size:14px;line-height:1.6;color:var(--mute)}
+html.petrol .foot .rv-m{display:none}
+html.petrol .foot a.rv-btn{color:#0C4B55;white-space:normal;text-align:left;line-height:1.3;font-size:14.5px;padding:11px 18px;gap:9px;max-width:100%}
+html.petrol .foot .rv-btn .gl{width:18px;height:18px}
+@media(hover:hover){html.petrol .foot a.rv-btn:hover{color:#07343B}}
+@media(max-width:760px){html.petrol .foot .rv-qr,html.petrol .foot .rv-d{display:none}html.petrol .foot .rv-m{display:inline}}
