@@ -288,8 +288,9 @@
       // it is, with a short dark gap ahead of the pen, like a hospital monitor)
       const bands = [];
       if (lm === 'sweep') {
-        const lo = .22, hi = .5, E = Math.max(18, total * .035), rest = total - L - E, N = 12;
-        for (let k = 0; k < N; k++) bands.push([tail - rest + rest * k / N, tail - rest + rest * (k + 1) / N, lo + (hi - lo) * (k + 1) / N]);
+        // data-trail = how much of the path stays lit behind the pen (fraction); it fades to nothing, so nothing shows ahead of the pen
+        const tr = o.trail != null, lo = tr ? 0 : .22, hi = .5, E = Math.max(18, total * .035), rest = tr ? Math.max(0, total * num('trail', .7) - L) : total - L - E, N = 24;
+        for (let k = 0; k < N; k++) bands.push([tail - rest + rest * k / N, tail - rest + rest * (k + 1) / N, lo + (hi - lo) * ((k + 1) / N) ** (tr ? 1.6 : 1)]);
         for (let k = 0; k < K; k++) bands.push([tail + fade * k / K, tail + fade * (k + 1) / K, hi + (1 - hi) * (k + 1) / (K + 1)]);
       } else for (let k = 0; k < K; k++) bands.push([Math.max(0, tail + fade * k / K), Math.min(s1, tail + fade * (k + 1) / K), (k + 1) / (K + 1)]);
       bands.push([Math.max(lm === 'sweep' ? -Infinity : 0, tail + fade), s1, 1]);
