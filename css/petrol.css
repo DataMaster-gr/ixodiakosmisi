@@ -2,7 +2,7 @@
    theme="petrol" (the default of page() in build.py) loads it; the old test variants (index-logo*, -parts, -3d) do not.
    Page background is a much darker tone of the petrol hue (#041D22, chosen by Kostas 2026-12-14 over #083138 and #06262B); the navbar stays petrol #0C4B55.
    Colours of the brand guide: petrol #0C4B55, ivory #F1FBF9, cup teal #9FC9C6, turquoise #3FD0C0, daisy yellow #FFC94A.
-   Hover colour = --hov, logo turquoise (the client chose it over the yellow, 2026-12-20). Box icons are already turquoise, so they turn ivory on hover.
+   Hover colour = --hov, logo turquoise (the client chose it over the yellow, 2026-12-20). Boxes (.card, .pk article, .way) keep the yellow hover: turquoise-to-yellow top line, yellow icon (Kostas 2026-12-20).
    Type: Manrope (text and headings, as in the logo), Poiret One only for the English tagline (it has no Greek letters).
    Loaded after style.css and scoped to <html class="petrol">. Rollback to the old look: theme=None as the default in page(). */
 @font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/manrope-var.woff2) format("woff2")}
@@ -69,9 +69,9 @@ html.petrol .pdiv canvas{display:block;width:100%;height:100%}
 html.petrol{--alt:var(--bg)}
 html.petrol .band.alt{background:var(--alt)}
 html.petrol .phero{background:var(--bg2)}
-html.petrol .card::before,html.petrol .pk article::before,html.petrol .way::before{background:linear-gradient(90deg,var(--gold),var(--hov))}
+html.petrol .card::before,html.petrol .pk article::before,html.petrol .way::before{background:linear-gradient(90deg,var(--gold),var(--sun))}
 html.petrol .card .i{color:var(--gold)}
-html.petrol a.card:focus-visible .i{color:var(--ink)}@media(hover:hover){html.petrol .card:hover .i{color:var(--ink)}}
+html.petrol a.card:focus-visible .i{color:var(--sun)}@media(hover:hover){html.petrol .card:hover .i{color:var(--sun)}}
 html.petrol .pk li{color:#DCEFEC}
 html.petrol .cta{background:var(--deep)}
 html.petrol .f select option{background:var(--deep)}
@@ -169,7 +169,7 @@ html:has(.i2.js) .callbar{transform:translateY(calc((1 - var(--i2n,0)) * 110%))}
 }
 @media(max-width:700px){.i2.js .i2-hint{bottom:40px}.i2-hint b{font-size:12px}}
 
-html.petrol .card.hot .i{color:var(--ink)}
+html.petrol .card.hot .i{color:var(--sun)}
 /* one button shape everywhere (Kostas 2026-12-16): text buttons are pills, icon buttons are circles */
 html.petrol .way.multi .opts a{border-radius:999px;padding:10px 16px}
 html.petrol .car button:not(.dot),html.petrol .burger{border-radius:50%}
