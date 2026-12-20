@@ -524,7 +524,7 @@ HERO_ALT = {
     "vaftisi": "Σταντ καλωσορίσματος βάπτισης με ηλιοτρόπια, πρασινάδα και ποτιστήρι",
     "paketa": "Νεόνυμφοι μέσα σε φωτεινή καρδιά με λαμπάκια, ανάμεσα σε συντριβάνια ψυχρής φλόγας",
     "portfolio": "Πρώτος χορός δίπλα στα φωτεινά γράμματα Just Married, κάτω από disco ball και φωτορυθμικά",
-    "photobooth": "Φωτεινή καρδιά με λαμπάκια και κουρτίνα από φωτάκια, έτοιμη για φωτογραφίες",
+    "photobooth": "Νύφη, γαμπρός και φίλοι με γυαλιά-καρδιές και πινακίδες «Just Married» και «Let's party!» μπροστά στο photobooth",
     "provoli-projector-othones": "Τραπέζι νεόνυμφων με οθόνη προβολής, φωτορυθμικά σε truss και φωτεινά γράμματα Just Married",
     "etairikes-ekdiloseis": "Σειρά από ποτήρια με κρασί και χυμό σε δεξίωση",
     "fotismos": "Γεμάτη πίστα κάτω από disco ball, μωβ δέσμη φωτός και φωτορυθμικά σε truss",
@@ -629,7 +629,7 @@ HERO_FOCUS = {  # object-position of the hero photo where the subject is off-cen
     "live-mousiki": "50% 35%", "dj-ixitiki-kalypsi": "50% 55%",
     "ypiresies": "45% 55%", "genethlia": "60% 55%",
     "fotografos": "70% 50%", "catering": "50% 40%", "mousika-paixnidia-karaoke": "60% 40%",
-    "diakosmisi": "45% 50%", "vaftisi": "55% 55%", "paketa": "62% 55%", "portfolio": "40% 62%", "photobooth": "38% 55%",
+    "diakosmisi": "45% 50%", "vaftisi": "55% 55%", "paketa": "62% 55%", "portfolio": "40% 62%", "photobooth": "60% 25%",
     "provoli-projector-othones": "50% 45%", "etairikes-ekdiloseis": "50% 100%", "fotismos": "50% 40%", "parti": "45% 45%",
     "epikoinonia": "50% 68%", "ekdiloseis-syllogon-sxoleion": "50% 55%", "epoxiaka": "50% 60%", "gender-reveal": "50% 40%",
 }
