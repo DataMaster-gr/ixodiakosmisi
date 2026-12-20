@@ -2,11 +2,12 @@
    theme="petrol" (the default of page() in build.py) loads it; the old test variants (index-logo*, -parts, -3d) do not.
    Page background is a much darker tone of the petrol hue (#041D22, chosen by Kostas 2026-12-14 over #083138 and #06262B); the navbar stays petrol #0C4B55.
    Colours of the brand guide: petrol #0C4B55, ivory #F1FBF9, cup teal #9FC9C6, turquoise #3FD0C0, daisy yellow #FFC94A.
+   Hover colour = --hov. 2026-12-20: yellow again for the client's live check (all yellow, option 2). The turquoise version (#3FD0C0) was the standard before: set --hov:#3FD0C0 to bring it back. Boxes (.card, .pk article, .way) keep the yellow hover: turquoise-to-yellow top line, yellow icon (Kostas 2026-12-20).
    Type: Manrope (text and headings, as in the logo), Poiret One only for the English tagline (it has no Greek letters).
    Loaded after style.css and scoped to <html class="petrol">. Rollback to the old look: theme=None as the default in page(). */
 @font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/manrope-var.woff2) format("woff2")}
 @font-face{font-family:"Poiret One";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/poiret-one-latin.woff2) format("woff2")}
-html.petrol{--bg:#041D22;--bg2:#06282E;--panel:#0A3840;--line:rgba(241,251,249,.14);--line2:rgba(241,251,249,.3);--ink:#F1FBF9;--mute:#B9D8D5;--gold:#3FD0C0;--pulse:#3FD0C0;--logo:#0C4B55;--navy:#06282E;--petrol:#0C4B55;--sun:#FFC94A;--cup:#9FC9C6;--deep:#02141A}
+html.petrol{--bg:#041D22;--bg2:#06282E;--panel:#0A3840;--line:rgba(241,251,249,.14);--line2:rgba(241,251,249,.3);--ink:#F1FBF9;--mute:#B9D8D5;--gold:#3FD0C0;--pulse:#3FD0C0;--logo:#0C4B55;--navy:#06282E;--petrol:#0C4B55;--sun:#FFC94A;--hov:#FFC94A;--cup:#9FC9C6;--deep:#02141A}
 html.petrol *,html.petrol *::before,html.petrol *::after{font-family:"Manrope",system-ui,sans-serif!important}
 html.petrol .tagline{font-family:"Poiret One","Manrope",sans-serif!important;letter-spacing:.08em;color:var(--ink)}
 html.petrol body{font-weight:400;font-size:16.5px}
@@ -39,7 +40,7 @@ html.petrol .dd-menu{background:#0A414A}
 /* buttons */
 html.petrol .btn{font-weight:600;border-radius:999px;letter-spacing:.01em}
 html.petrol .btn-p{background:var(--ink);color:#0C4B55}
-@media(hover:hover){html.petrol .btn-p:hover{background:var(--sun);color:#07343B}}
+@media(hover:hover){html.petrol .btn-p:hover{background:var(--hov);color:#07343B}}
 @media(hover:hover){html.petrol .btn-g:hover{border-color:var(--gold);color:var(--gold)}}
 html.petrol .filters button[aria-pressed=true]{color:#0C4B55}@media(hover:hover){html.petrol .filters button:hover{color:#0C4B55}}
 
@@ -85,8 +86,8 @@ html.petrol .soc a[data-k="mail"]{background:var(--gold);color:#07343B}
    Squares with 10px corners here on purpose (the circle rule for icon buttons does not apply to the footer). */
 html.petrol .foot .soc a,html.petrol .foot .soc a[data-k],html.petrol .foot .soc a[aria-label]{background:var(--petrol);color:var(--ink);border-radius:10px;box-shadow:none;transition:background .2s,color .2s,transform .2s}
 html.petrol .foot .soc a svg{filter:none;color:inherit} /* svg.brand would otherwise take .brand{color:ink} of the header logo */
-html.petrol .foot .soc a:focus-visible{background:var(--sun);color:#07343B}
-@media(hover:hover){html.petrol .foot .soc a:hover{background:var(--sun);color:#07343B;transform:translateY(-2px);box-shadow:none}}
+html.petrol .foot .soc a:focus-visible{background:var(--hov);color:#07343B}
+@media(hover:hover){html.petrol .foot .soc a:hover{background:var(--hov);color:#07343B;transform:translateY(-2px);box-shadow:none}}
 html.petrol .callbar,html.petrol .callbar a+a{background:var(--petrol)}
 
 /* inner pages */
@@ -97,7 +98,7 @@ html.petrol .hero.sub h1{max-width:19ch;font-size:clamp(30px,3.1vw,44px)}
 html.petrol .f .checks input,html.petrol .f .consent input,html.petrol dm-contact .dmc-check input{accent-color:var(--gold)}
 html.petrol dm-contact select.dmc-input option{background:var(--deep)}
 html.petrol dm-contact .dmc-button,html.petrol dm-contact .dmc-link{border-radius:999px;font-weight:600;color:#0C4B55}
-@media(hover:hover){html.petrol dm-contact .dmc-button:hover,html.petrol dm-contact .dmc-link:hover{background:var(--sun);color:#07343B}}
+@media(hover:hover){html.petrol dm-contact .dmc-button:hover,html.petrol dm-contact .dmc-link:hover{background:var(--hov);color:#07343B}}
 html.petrol .filters button{border-radius:999px}
 @media(min-width:901px){html.petrol .hero.sub .slides:has(.pbrand){-webkit-mask-image:none;mask-image:none}html.petrol .hero.sub .slide.pbrand img{right:8%;width:min(58%,480px)}}
 @media(max-width:900px){html.petrol .hero.sub .slide.pbrand img{height:62%;top:50%}}
@@ -105,8 +106,11 @@ html.petrol .filters button{border-radius:999px}
 /* Logo intro (test page index-intro.html, Kostas 2026-12-15): the light of the cardiogram draws the logo. SVG = img/brand/logo-intro.svg
    (generator img/brand/source/intro.py); per-part start times sit in --t. The page adds "run" to start it; without "run"
    (or with reduced motion) the final logo shows straight away. */
-.lgi .lgi-d{stroke-dasharray:1 1;stroke-dashoffset:0}
-.lgi.run .lgi-d{stroke-dashoffset:1;animation:lgi-d var(--d) var(--t) cubic-bezier(.5,.1,.6,1) forwards}
+/* The gap is twice the path (dasharray 1 2) and the hidden offset is a hair past 1: with "1 1" and offset 1 the next dash began
+   exactly at the end of each path with zero length, and Safari/WebKit draws the round cap of a zero-length dash, so a dot of
+   each line showed before the intro started (iPhone, 2026-12-19). Chrome and Firefox skip such caps. */
+.lgi .lgi-d{stroke-dasharray:1 2;stroke-dashoffset:0}
+.lgi.run .lgi-d{stroke-dashoffset:1.001;animation:lgi-d var(--d) var(--t) cubic-bezier(.5,.1,.6,1) forwards}
 .lgi.run .lgi-p,.lgi.run .lgi-c{transform:scale(0);animation:lgi-p .42s var(--t) cubic-bezier(.3,1.5,.5,1) forwards}
 .lgi.run .lgi-c{animation-duration:.5s}
 .lgi.run .lgi-y{transform:scaleY(0);animation:lgi-p .32s var(--t) cubic-bezier(.3,1.4,.5,1) forwards}
@@ -172,3 +176,15 @@ html.petrol .car button:not(.dot),html.petrol .burger{border-radius:50%}
 /* phone bottom bar uses the same buttons as the rest of the site: filled pill = call, outline pill = booking */
 html.petrol .callbar a{border-radius:999px;border-color:rgba(241,251,249,.3)}
 html.petrol .callbar a:first-child{color:#0C4B55;border-color:var(--ink)}
+/* Google reviews card in its own band just above the footer (client picked place C 2026-12-20). QR hidden on phones. */
+html.petrol .rvband{background:var(--bg);padding-block:56px}
+html.petrol .rv{display:flex;gap:30px;align-items:center;max-width:860px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 34px}
+html.petrol .rv-qr{flex:none;display:block;width:132px;height:132px;border-radius:10px;box-shadow:0 0 0 1px rgba(241,251,249,.18)}
+html.petrol .rv h2{margin:0 0 8px;font:700 21px/1.3 Manrope,sans-serif;letter-spacing:0;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+html.petrol .rv-stars{display:inline-flex;gap:3px;color:var(--sun)}
+html.petrol .rv-stars svg{width:18px;height:18px}
+html.petrol .rv p{margin:0 0 16px;line-height:1.6;color:var(--mute);max-width:60ch}
+html.petrol .rv-m{display:none}
+html.petrol .rv-btn .gl{width:18px;height:18px}
+@media(max-width:760px){html.petrol .rvband{padding-block:40px}html.petrol .rv{padding:22px}html.petrol .rv h2{font-size:19px}html.petrol .rv-qr,html.petrol .rv-d{display:none}html.petrol .rv-m{display:inline}}
+@media(max-width:420px){html.petrol .rv-btn{white-space:normal;text-align:left}}

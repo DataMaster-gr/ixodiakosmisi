@@ -15,6 +15,9 @@ EMAIL = "events@ixodiakosmisi.gr"
 IG = "https://www.instagram.com/ixodiakosmisi_events"
 TT = "https://www.tiktok.com/@ixodiakosmisi_events"
 FB = "https://www.facebook.com/profile.php?id=61579564143759"
+# Google reviews link (Kostas 2026-12-20, from the client's Business Profile). The footer QR img/qr-kritiki.svg is made from it
+# by qr_svg() whenever segno is installed (pip install segno); without segno the existing file is kept.
+REVIEW = "https://g.page/r/CZef-fAmUG93EBM/review"
 MSG = "https://m.me/61579564143759"
 VIBER = "viber://chat?number=%2B306945303729"
 WA = "https://wa.me/306945303729"
@@ -84,7 +87,8 @@ PULSE = PULSE_LEDS   # variation C (chosen)
 # Divider of the new brand: the realistic repeating heartbeat of index-logo3 (same beats and timing), in turquoise and ivory
 # (Kostas 2026-12-15; replaced the flat random trace of 2026-12-14, still in main.js as data-look="flat"). Drawn by the heart-pulse code in
 # js/main.js with data-look="brand"; with reduced motion it is a still line. Styles: .pdiv in css/petrol.css.
-PETROL_DIVIDER = '<div class="pdiv" aria-hidden="true"><canvas data-look="brand" data-amp=".36" data-beats=".1:.72,.19:1,.5:.36,.81:1,.9:.72" data-spf=".2" data-gap=".5" data-lw="auto" data-x0=".03" data-x1=".97"></canvas></div>'
+# data-loop="sweep" data-trail=".85": no pause between passes, the pen leaves a long fading trail (client chose B1, 2026-12-20).
+PETROL_DIVIDER = '<div class="pdiv" aria-hidden="true"><canvas data-look="brand" data-amp=".36" data-beats=".1:.72,.19:1,.5:.36,.81:1,.9:.72" data-spf=".2" data-gap=".5" data-lw="auto" data-x0=".03" data-x1=".97" data-loop="sweep" data-trail=".85"></canvas></div>'
 
 # ---------------- content ----------------
 EVENTS = [("Βαφτίσεις", "vaftisi.html"), ("Παιδικά πάρτι", "paidiko-parti.html"), ("Γάμοι", "gamos.html"), ("Εταιρικά events", "etairikes-ekdiloseis.html"), ("Εγκαίνια", "etairikes-ekdiloseis.html"), ("Gender reveal", "gender-reveal.html"), ("Γενέθλια", "genethlia.html"), ("Πάρτι", "parti.html"), ("Εκδηλώσεις συλλόγων & σχολείων", "ekdiloseis-syllogon-sxoleion.html")]
@@ -332,9 +336,31 @@ def nav(cur, theme=None):
 <a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a>
 </div></header>'''
 
+def qr_svg():
+    """Write img/qr-kritiki.svg (QR of REVIEW): ivory background, dark modules, 2-module quiet zone."""
+    try: import segno
+    except ImportError: return
+    m = segno.make(REVIEW, error="m").matrix; n = len(m); q = 2
+    d = "".join(f"M{x+q} {y+q}h1v1h-1z" for y, r in enumerate(m) for x, v in enumerate(r) if v)
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n+2*q} {n+2*q}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#F1FBF9"/><path fill="#02141A" d="{d}"/></svg>\n'
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "img/qr-kritiki.svg")
+    if not os.path.exists(p) or open(p).read() != svg: open(p, "w").write(svg)
+qr_svg()
+
+GLOGO = '<svg class="gl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zM6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14zM12 6c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>'
+STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'
+def reviews():
+    """Google reviews card in its own band just above the footer, on every page (client text; client picked place C 2026-12-20).
+    Phones (<=760px) hide the QR (you cannot scan your own screen) and say «πατήστε το κουμπί»."""
+    return (f'<section class="band rvband" aria-label="Κριτικές Google"><div class="wrap"><div class="rv"><img class="rv-qr" src="{ver("img/qr-kritiki.svg")}" width="132" height="132" loading="lazy" alt="QR code για κριτική στο Google"><div class="rv-tx">'
+            f'<h2>Η δύναμή μας, η κριτική σας! <span class="rv-stars" role="img" aria-label="5 αστέρια">{STAR*5}</span></h2>'
+            '<p><span class="rv-d">Περάσατε καλά μαζί μας; Σκανάρετε το QR code ή πατήστε το κουμπί και αφήστε μας μια κριτική στο Google. Μας βοηθάει να γινόμαστε ακόμα καλύτεροι!</span>'
+            '<span class="rv-m">Περάσατε καλά μαζί μας; Πατήστε το κουμπί και αφήστε μας μια κριτική στο Google. Μας βοηθάει να γινόμαστε ακόμα καλύτεροι!</span></p>'
+            f'<a class="btn btn-p rv-btn" href="{REVIEW}" target="_blank" rel="noopener">{GLOGO}Γράψτε κριτική στο Google</a></div></div></div></section>')
+
 def footer(theme=None):
     sv = "".join(f'<li><a href="{s["slug"]}.html">{s["name"]}</a></li>' for s in SERVICES[:6])
-    return f'''<footer class="foot band"><div class="wrap">
+    return reviews() + f'''<footer class="foot band"><div class="wrap">
 <div><div class="brand flogo">{FOOT_LOGO.get(theme, FOOT_LOGO[None])}</div><p>{TAGLINE}</p>
 </div>
 <div><h4>Υπηρεσίες</h4><ul>{sv}<li><a href="ypiresies.html">Όλες οι υπηρεσίες</a></li></ul></div>
@@ -647,7 +673,7 @@ def build():
 <div class="grid">{"".join(f'<div class="card">{ic(i)}<h3>{h}</h3><p>{p}</p></div>' for h,p,i in why)}</div>
 <div class="two" style="margin-top:56px"><p class="quote">Μπορεί το φαγητό να μην το φας… αλλά από χώρο, κανείς δεν θα φύγει όρθιος!</p>
 <p class="lead" style="margin:0">Σεβόμαστε απόλυτα την αξία κάθε εκδήλωσης. Φροντίζουμε για την τέλεια εκτέλεση και την πλήρη ικανοποίηση όλων, ώστε κάθε γιορτή να είναι αξέχαστη και γεμάτη χαμόγελα.</p></div></div></section>
-<section class="band" id="o-dj"><div class="wrap two"><figure class="portrait"><img src="img/dj-portrait.jpg" width="1195" height="896" loading="lazy" alt="Ο DJ της Ηχοδιακόσμηση στην κονσόλα με το laptop, σε εκδήλωση σε κήπο"></figure><div><h2>Ο άνθρωπος πίσω από τη μουσική</h2>
+<section class="band" id="o-dj"><div class="wrap two"><figure class="portrait"><img src="img/dj-portrait-petrol.jpg" width="1195" height="896" loading="lazy" alt="Ο DJ της Ηχοδιακόσμηση στην κονσόλα με το laptop, σε εκδήλωση σε κήπο"></figure><div><h2>Ο άνθρωπος πίσω από τη μουσική</h2>
 <p class="lead" style="color:var(--ink)">Η αγάπη μου για τη μουσική και τον κόσμο είναι η κινητήριος δύναμη πίσω από κάθε εκδήλωση που αναλαμβάνω.</p>
 <p class="mute">Για μένα, ο ρόλος του DJ δεν περιορίζεται απλώς στο να παίζει τραγούδια, αλλά στο να «διαβάζει» τη διάθεση της παρέας, να χτίζει την κατάλληλη ατμόσφαιρα και να ενώνει όλες τις ηλικίες στην πίστα. Με επαγγελματισμό, θετική ενέργεια και προσωπική επαφή από την πρώτη μας συνάντηση, φροντίζω η δική σας βραδιά να κυλήσει ακριβώς όπως την έχετε ονειρευτεί.</p>
 <p class="mute">Και όταν η βραδιά σας ζητά ένα διαφορετικό μουσικό ύφος, έχω δίπλα μου μια ομάδα από DJs που εμπιστεύομαι, ώστε να διαλέξουμε μαζί αυτόν που ταιριάζει στη δική σας παρέα.</p></div></div></section>
