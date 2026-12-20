@@ -172,7 +172,12 @@ html:has(.i2.js) .callbar{transform:translateY(calc((1 - var(--i2n,0)) * 110%))}
 html.petrol .card.hot .i{color:var(--sun)}
 /* one button shape everywhere (Kostas 2026-12-16): text buttons are pills, icon buttons are circles */
 html.petrol .way.multi .opts a{border-radius:999px;padding:10px 16px}
-html.petrol .car button:not(.dot),html.petrol .burger{border-radius:50%}
+html.petrol .car button:not(.dot){border-radius:50%}
+/* Menu button (phones/tablets): just the three lines, no outline. The button keeps its 46px tap area; a faint round tint shows on hover, press and while the menu is open. */
+html.petrol .burger{border:0;border-radius:50%;background:transparent;margin-right:-10px;transition:background-color .2s}
+html.petrol .burger:active,html.petrol .burger[aria-expanded=true]{background:rgba(241,251,249,.08)}
+@media(hover:hover){html.petrol .burger:hover{background:rgba(241,251,249,.08)}}
+html.petrol .burger:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 /* phone bottom bar uses the same buttons as the rest of the site: filled pill = call, outline pill = booking */
 html.petrol .callbar a{border-radius:999px;border-color:rgba(241,251,249,.3)}
 html.petrol .callbar a:first-child{color:#0C4B55;border-color:var(--ink)}
