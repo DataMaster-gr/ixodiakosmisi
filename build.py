@@ -342,7 +342,7 @@ FOOT_LOGO = {None: '<img src="img/logo-mark.webp" srcset="img/logo-mark-240.webp
 
 def nav(cur, theme=None):
     order = SERVICES[:1] + [x for x in SERVICES if x["slug"] == "outdoor-party"] + [x for x in SERVICES[1:] if x["slug"] != "outdoor-party"]
-    sv = "".join(f'<a href="{s["slug"]}.html"{" aria-current=page" if cur==s["slug"] else ""}>{s["name"]}</a>' for s in order) + f'<a href="gender-reveal.html"{" aria-current=page" if cur=="gender-reveal" else ""}>Gender reveal</a>' + f'<a href="epoxiaka.html"{" aria-current=page" if cur=="epoxiaka" else ""}>Εποχιακά</a>'
+    sv = "".join(f'<a href="{s["slug"]}.html"{" aria-current=page" if cur==s["slug"] else ""}>{s["name"]}</a>' for s in order) + f'<a href="epoxiaka.html"{" aria-current=page" if cur=="epoxiaka" else ""}>Εποχιακά</a>'
     def a(h, t, k): return f'<a href="{h}"{" aria-current=page" if cur==k else ""}>{t}</a>'
     ev = "".join(a(e["slug"]+".html", e["nav"], e["slug"]) for e in EVENT_PAGES) + a("gender-reveal.html", "Gender reveal", "gender-reveal")
     return f'''<header class="top"><div class="wrap">
