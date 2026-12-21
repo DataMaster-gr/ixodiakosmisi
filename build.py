@@ -393,7 +393,7 @@ def cta(h="Κλείσε ημερομηνία τώρα", p="Εσύ φέρνεις
 <div class="ctas" style="margin:0"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">{ic("clock","")}Κράτηση online</a></div></div></section>'''
 
 AREA_LD = [{"@type":"City","name":"Αθήνα"},{"@type":"City","name":"Πειραιάς"},{"@type":"AdministrativeArea","name":"Αττική"},{"@type":"Country","name":"Ελλάδα"}]
-BUSINESS = {"@context":"https://schema.org","@type":"EntertainmentBusiness","@id":BASE+"/#business","name":NAME,"alternateName":"Ηχοδιακόσμηση Events","url":BASE+"/","telephone":PHONE_INT,"email":EMAIL,"image":BASE+"/img/og.jpg","logo":BASE+"/img/logo-square.png","description":"DJ, ηχητική κάλυψη, φωτορυθμικά, διακόσμηση, πυροτεχνήματα εδάφους, ανιματέρ και καραόκε για γάμους, βαπτίσεις, πάρτι και εταιρικές εκδηλώσεις.","areaServed":AREA_LD+[{"@type":"Country","name":"Ελλάδα"}],"sameAs":[IG,TT,FB],"slogan":TAGLINE}
+BUSINESS = {"@context":"https://schema.org","@type":"EntertainmentBusiness","@id":BASE+"/#business","name":NAME,"alternateName":"Ηχοδιακόσμηση Events","url":BASE+"/","telephone":PHONE_INT,"email":EMAIL,"image":BASE+"/img/brand/og.jpg","logo":BASE+"/img/logo-square.png","description":"DJ, ηχητική κάλυψη, φωτορυθμικά, διακόσμηση, πυροτεχνήματα εδάφους, ανιματέρ και καραόκε για γάμους, βαπτίσεις, πάρτι και εταιρικές εκδηλώσεις.","areaServed":AREA_LD+[{"@type":"Country","name":"Ελλάδα"}],"sameAs":[IG,TT,FB],"slogan":TAGLINE}
 
 def crumbs_ld(items):
     return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":BASE+"/"+(u if u!="index.html" else "")} for i,(n,u) in enumerate(items)]}
@@ -408,6 +408,15 @@ import hashlib
 def ver(path):
     try: return path + "?v=" + hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), path), "rb").read()).hexdigest()[:8]
     except OSError: return path
+
+# Link preview image (Facebook, Viber, WhatsApp, Messenger, LinkedIn, X). The ?v= hash changes the URL whenever the
+# picture changes, so apps that cache previews by image URL fetch the new one (img/brand/og.jpg = new logo, 2026-12-21).
+def og_tags(og):
+    url = f"{BASE}/" + ver("img/" + og)
+    alt = "ΗΧΟΔΙΑΚΟΣΜΗΣΗ events: λογότυπο με ακουστικά και μαργαρίτα, Styled to wow, tuned to move"
+    return (f'<meta property="og:image" content="{url}"><meta property="og:image:secure_url" content="{url}"><meta property="og:image:type" content="image/jpeg">'
+            f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{alt}">'
+            f'<meta name="twitter:image" content="{url}">')
 
 # @font-face rules of css/style.css, for pages that don't load style.css (the "coming soon" page)
 FONT_FACES = "".join(l + "\n" for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "css/style.css"), encoding="utf-8").read().splitlines() if l.startswith("@font-face")).replace("url(../", "url(")
@@ -426,7 +435,7 @@ ICONS = '<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href
 
 PHERO_RE = __import__("re").compile(r'<section class="phero"><div class="wrap"><div>(.*?)</div>(?:<div class="ico">.*?</div>)?</div></section>', __import__("re").S)
 
-def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots=None, og="og.jpg", sitemap=True, head="", theme="petrol"):
+def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots=None, og="brand/og.jpg", sitemap=True, head="", theme="petrol"):
     cf = canon_fn or fn
     ld = list(ld)
     if BUSINESS not in ld: ld.insert(0, BUSINESS)
@@ -453,7 +462,7 @@ def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots
 <link rel="canonical" href="{canon}">{'<meta name="robots" content="noindex">' if NOINDEX_ALL else (f'<meta name="robots" content="{robots}">' if robots else "")}
 <meta name="theme-color" content="{"#0C4B55" if petrol else "#0a0c13"}">
 <meta property="og:type" content="website"><meta property="og:locale" content="el_GR"><meta property="og:site_name" content="{NAME}">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}/img/{og}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}">{og_tags(og)}
 <meta name="twitter:card" content="summary_large_image">
 {ICONS}
 {head}{fonts}{css}
@@ -1184,7 +1193,7 @@ def build_coming_soon():
 <link rel="canonical" href="{BASE}/">{'<meta name="robots" content="noindex">' if NOINDEX_ALL else ""}
 <meta name="theme-color" content="#0C4B55">
 <meta property="og:type" content="website"><meta property="og:locale" content="el_GR"><meta property="og:site_name" content="{NAME}">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}/"><meta property="og:image" content="{BASE}/img/og.jpg">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}/">{og_tags("brand/og.jpg")}
 {ICONS}
 <style>
 @font-face{{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-var.woff2) format("woff2")}}
