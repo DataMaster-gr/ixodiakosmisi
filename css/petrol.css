@@ -30,10 +30,10 @@ html.petrol .top{background:rgba(12,75,85,.96);border-bottom-color:rgba(241,251,
 html.petrol .brand img{height:38px}
 html.petrol .nav a[aria-current=page]{color:var(--ink)}@media(hover:hover){html.petrol .nav a:hover,html.petrol .nav button:hover{color:var(--ink)}}
 html.petrol .dd-menu{background:#0A414A}
-/* dropdown items (Kostas 2026-12-21: hover was barely visible; client picked "E"): yellow text on a turquoise strip that fades out to the right, no side bar; same for keyboard focus. Open menu's own button turns yellow too. */
+/* dropdown items (Kostas 2026-12-21: hover was barely visible; Kostas picked "Δ" of the fading set): white text on a light strip that fades out to the right, no side bar; same for keyboard focus. Open menu's own button turns turquoise. */
 @media(min-width:1261px){html.petrol .dd-menu a{transition:background .15s,color .15s}
-html.petrol .dd-menu a:focus-visible{outline:none;background:linear-gradient(90deg,rgba(63,208,192,.24),rgba(63,208,192,0));color:var(--hov)}}
-@media(min-width:1261px) and (hover:hover){html.petrol .dd-menu a:hover{background:linear-gradient(90deg,rgba(63,208,192,.24),rgba(63,208,192,0));color:var(--hov)}html.petrol .dd:hover>button,html.petrol .dd:focus-within>button{color:var(--hov)}}
+html.petrol .dd-menu a:focus-visible{outline:none;background:linear-gradient(90deg,rgba(241,251,249,.16),rgba(241,251,249,0));color:var(--ink)}}
+@media(min-width:1261px) and (hover:hover){html.petrol .dd-menu a:hover{background:linear-gradient(90deg,rgba(241,251,249,.16),rgba(241,251,249,0));color:var(--ink)}html.petrol .dd:hover>button,html.petrol .dd:focus-within>button{color:var(--gold)}}
 @media(max-width:480px){html.petrol .brand img{height:34px}}
 /* desktop bar: the header .wrap stops at --max (1240px) on every screen from ~1380px up, so the full bar must fit 1240px, not just the 1261-1400 range */
 @media(min-width:1261px){html.petrol .top .wrap{gap:14px}html.petrol .nav a,html.petrol .nav button{padding-inline:10px;font-size:14.5px}}
