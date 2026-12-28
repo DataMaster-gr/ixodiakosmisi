@@ -512,22 +512,22 @@ def season_banner():
 
 # ---------------- pages ----------------
 HERO_ALT = {
-    "outdoor-party": "Τραπέζι με γλυκά και τούρτα σε κήπο, με πολύχρωμα γιρλάντες, χάρτινες μπάλες και φούντες στα δέντρα",
+    "outdoor-party": "Παρέα σε πάρτι δίπλα στη θάλασσα την ώρα του ηλιοβασιλέματος",
     "pyrotexnimata": "Νεόνυμφοι περνούν ανάμεσα σε συντριβάνια ψυχρής φλόγας σε υπαίθρια δεξίωση",
     "enaeria-pyrotexnimata": "Ασπρόμαυρη φωτογραφία: η νύφη χορεύει κάτω από εναέρια πυροτεχνήματα",
     "gamos": "Πρώτος χορός νεόνυμφων σε υπαίθρια δεξίωση με συντριβάνια ψυχρής φλόγας, μοβ φωτισμό και φωτάκια",
-    "dj-ixitiki-kalypsi": "Κονσόλα DJ Rane με laptop σε ταβέρνα, κάτω από επαγγελματικό ηχείο",
+    "dj-ixitiki-kalypsi": "Κονσόλα DJ Pioneer με μπλε φωτισμένα κουμπιά και laptop σε βραδινή εκδήλωση",
     "diakosmisi": "Αίθουσα δεξίωσης με καμάρες LED, disco ball και φωτορυθμικά την ώρα της ανθοδέσμης",
     "fotismos": "Η νύφη χορεύει με τους καλεσμένους σε πίστα με φωτισμό LED και χρωματιστά φώτα",
     "parti": "Οι φίλοι σηκώνουν τον γαμπρό στους ώμους σε βραδινό πάρτι κάτω από φωτάκια",
     "genethlia": "Στήσιμο DJ για πάρτι γενεθλίων σε ταράτσα με μπαλόνια και θέα την Ακρόπολη",
     "vaftisi": "Συντριβάνια ψυχρής φλόγας στην πίστα αίθουσας, με το σταντ του DJ στο πλάι",
-    "ypiresies": "Σιλουέτα ζευγαριού μπροστά σε καταρράκτη πυροτεχνημάτων",
+    "ypiresies": "Γεμάτη πίστα σε υπαίθρια δεξίωση, με disco ball, φωτορυθμικά σε truss και μπουρμπουλήθρες",
     "fotografos": "Πρώτος χορός σε αίθουσα δεξίωσης μέσα σε καπνό ξηρού πάγου",
     "catering": "Στρωμένο τραπέζι δεξίωσης με κρυστάλλινα ποτήρια και λευκά λινά",
     "live-mousiki": "Βιολί και λαούτο συνοδεύουν τους νεόνυμφους και τους καλεσμένους σε νησιώτικο γάμο",
-    "bar": "Πρόποση με ποτήρια που τσουγκρίζουν σε εκδήλωση",
-    "mousika-paixnidia-karaoke": "Κόσμος που χορεύει κάτω από κομφετί και μπαλόνια σε πάρτι",
+    "bar": "Σειρές από ποτήρια με δροσερό κοκτέιλ έτοιμα για τους καλεσμένους",
+    "mousika-paixnidia-karaoke": "Καλεσμένοι χορεύουν σε κύκλο κάτω από disco ball, με μπουρμπουλήθρες καπνού",
     # 2026-12-19 set (folder ΗΧΟΔΙΑΚΟΣΜΗΣΗ, guests' faces blurred on purpose)
     "diakosmisi": "Στολισμένο τραπέζι με δαντέλα, φωτεινά γράμματα και κουρτίνα από φωτάκια σε υπαίθρια δεξίωση",
     "vaftisi": "Σταντ καλωσορίσματος βάπτισης με ηλιοτρόπια, πρασινάδα και ποτιστήρι",
@@ -543,7 +543,7 @@ HERO_ALT = {
     "ekdiloseis-syllogon-sxoleion": "Το στήσιμο του DJ με laptop και φωτορυθμικά πάνω από τη γεμάτη πίστα σε χριστουγεννιάτικη γιορτή σχολείου",
     "epoxiaka": "Ο Άγιος Βασίλης με τους τάρανδους δίπλα στο στολισμένο δέντρο, και τα παιδιά στην πίστα της χριστουγεννιάτικης γιορτής",
     "gender-reveal": "Το ζευγάρι κρατά το μεγάλο μαύρο μπαλόνι «Boy? Girl?» μπροστά σε γιρλάντα από μπαλόνια",
-    "epikoinonia": "Η νύφη παίζει μουσική στην κονσόλα του DJ, κάτω από κινητό φωτιστικό",
+    "epikoinonia": "Η νύφη χορεύει με το χέρι ψηλά μέσα σε μπουρμπουλήθρες, με μπλε φωτισμό",
     "asfaleia": "Truss με φωτορυθμικά και disco ball πάνω από την πίστα, με συντριβάνια ψυχρής φλόγας και φωτεινά γράμματα",
 }
 
@@ -552,12 +552,8 @@ HERO_ALT = {
 PHOTOS = {
     "protos-xoros-spinthires": "Πρώτος χορός νεόνυμφων ανάμεσα σε συντριβάνια ψυχρής φλόγας, με μοβ φωτισμό στο κτίριο και φωτάκια πάνω από την πίστα",
     "protos-xoros-spinthires-2": "Αγκαλιά νεόνυμφων στον πρώτο χορό μέσα σε σπίθες από συντριβάνια ψυχρής φλόγας",
-    "protos-xoros-4-sintrivania": "Πρώτος χορός σε ταράτσα ανάμεσα σε τέσσερα συντριβάνια ψυχρής φλόγας",
-    "protos-xoros-aithousa-truss": "Συντριβάνια ψυχρής φλόγας στην πίστα αίθουσας, με το σταντ του DJ στο πλάι",
     "protos-xoros-mov": "Πρώτος χορός νεόνυμφων με μοβ φωτισμό μπροστά σε πέτρινο κτίριο",
     "zevgari-sintrivania": "Νεόνυμφοι περνούν ανάμεσα σε συντριβάνια ψυχρής φλόγας και η νύφη σηκώνει την ανθοδέσμη",
-    "sintrivania-tenta": "Τρία συντριβάνια ψυχρής φλόγας στην πίστα κάτω από λευκή τέντα",
-    "katarraktis-silouet": "Σιλουέτα ζευγαριού μπροστά σε καταρράκτη πυροτεχνημάτων",
     "katarraktis-zevgari": "Νεόνυμφοι μπροστά σε καταρράκτη πυροτεχνημάτων, η νύφη σηκώνει την ανθοδέσμη",
     "xiros-pagos-sikoma": "Ο γαμπρός σηκώνει τη νύφη στον πρώτο χορό μέσα σε χαμηλό καπνό ξηρού πάγου",
     "xiros-pagos-agkalia": "Αγκαλιά νεόνυμφων μέσα σε πυκνό λευκό καπνό ξηρού πάγου",
@@ -565,15 +561,8 @@ PHOTOS = {
     "enaeria-zevgari": "Ασπρόμαυρη φωτογραφία: νεόνυμφοι χειροκροτούν κάτω από εναέρια πυροτεχνήματα",
     "enaeria-nyfi": "Ασπρόμαυρη φωτογραφία: η νύφη χορεύει κάτω από εναέρια πυροτεχνήματα",
     "enaeria-agkalia": "Ασπρόμαυρη φωτογραφία: αγκαλιά νεόνυμφων κάτω από πυροτεχνήματα",
-    "outdoor-kipos-trapezia": "Στρωμένα στρογγυλά τραπέζια με λευκές καρέκλες σε κήπο με γρασίδι και πολύχρωμα γιρλάντες",
-    "outdoor-omprela": "Ξύλινο τραπεζάκι με ριγέ ομπρέλα και ψάθινα καπέλα σε καταπράσινο κήπο",
-    "outdoor-tourta-kipos": "Λευκή τούρτα με λουλούδια στο τραπέζι γλυκών, με μοβ χάρτινη μπάλα και κήπο στο φόντο",
-    "nyfi-xoros-kapnos": "Η νύφη χορεύει μέσα σε καπνό και μπλε φωτισμό",
-    "led-tavani-anthodesmi": "Ταβάνι αίθουσας με φωτορυθμικά, ταινίες LED και disco ball, την ώρα που η νύφη πετά την ανθοδέσμη",
-    "disco-tavani": "Disco ball και κινητά φωτιστικά στο ταβάνι αίθουσας δεξίωσης",
+    "led-tavani-anthodesmi": "Η νύφη με την ανθοδέσμη ψηλά στην πίστα, κάτω από disco ball και ταινίες LED",
     "dj-taratsa-akropoli": "Στήσιμο DJ σε ταράτσα με θέα την Ακρόπολη: ηχεία, κονσόλα, laptop και μπαλόνια",
-    "dj-rane-nyxta": "Κονσόλα DJ Rane Four με φωτισμένα κουμπιά και laptop σε βραδινή εκδήλωση σε κήπο",
-    "dj-rane-taverna": "Κονσόλα DJ Rane με laptop σε ταβέρνα, έτοιμη για το γλέντι",
     "dj-paidiko": "Κονσόλα DJ Hercules με ακουστικά, στημένη για παιδικό πάρτι",
     "teleti-vivlio": "Ο ιερέας διαβάζει από το βιβλίο της τελετής",
     "xeria-ekklisaki": "Νεόνυμφοι κρατιούνται από το χέρι μπροστά σε λευκό νησιώτικο εκκλησάκι",
@@ -589,12 +578,27 @@ PHOTOS = {
     "xiros-pagos-aithousa": "Πρώτος χορός σε αίθουσα δεξίωσης μέσα σε καπνό ξηρού πάγου",
     "anthodesmi-mov": "Η νύφη σηκώνει την ανθοδέσμη στην πίστα με μοβ φωτισμό και disco ball",
     "nyfi-sikoma-disco": "Οι καλεσμένοι σηκώνουν τη νύφη στον αέρα κάτω από disco ball",
-    "sikoma-gampros": "Οι φίλοι σηκώνουν τον γαμπρό στους ώμους στο γλέντι κάτω από φωτάκια",
+    "sikoma-gampros": "Φίλοι αγκαλιασμένοι σε κύκλο γύρω από τη νύφη, κάτω από φωτάκια",
     "nyfi-omixli": "Η νύφη χορεύει μέσα σε μπλε ομίχλη και φωτορυθμικά",
     "protos-xoros-exo-spinthires": "Πρώτος χορός σε εξωτερικό χώρο με συντριβάνια ψυχρής φλόγας και φωτάκια",
     "spinthires-aspromavro": "Ασπρόμαυρη φωτογραφία: πρώτος χορός ανάμεσα σε συντριβάνια ψυχρής φλόγας",
     "pista-roz": "Η νύφη με την ανθοδέσμη ψηλά μέσα σε πίστα με ροζ φωτισμό",
     "anthodesmi-roz": "Η νύφη ετοιμάζεται να πετάξει την ανθοδέσμη στις φίλες της",
+    # 2026-12-28: high-resolution photos of the ΗΧΟΔΙΑΚΟΣΜΗΣΗ folder in place of the low-resolution ones (faces blurred)
+    "konsola-mple": "Κονσόλα DJ Pioneer με μπλε φωτισμένα κουμπιά και laptop σε βραδινή εκδήλωση",
+    "xoros-kipos-disco": "Καλεσμένοι χορεύουν σε υπαίθρια πίστα κάτω από μεγάλη disco ball",
+    "nyfi-xeria-disco": "Η νύφη με τα χέρια ψηλά πάνω από τους καλεσμένους, κάτω από disco ball",
+    "kefi-disco-kitrino": "Γεμάτη πίστα με disco ball, κίτρινη δέσμη φωτός και μπουρμπουλήθρες",
+    "kefi-disco-mov": "Νύφη και καλεσμένοι χορεύουν με μοβ φωτορυθμικά, disco ball και μπουρμπουλήθρες",
+    "nyfi-plati-disco": "Η νύφη από πίσω μπροστά στην πίστα, κάτω από disco ball με τιρκουάζ φως",
+    "kyklos-disco": "Καλεσμένοι χορεύουν σε κύκλο στον κήπο, κάτω από disco ball και φωτορυθμικά σε truss",
+    "kardia-fotini": "Φωτεινή αψίδα σε σχήμα καρδιάς με λαμπάκια σε υπαίθρια δεξίωση",
+    "just-married-grammata": "Φωτεινά γράμματα «Just Married» μπροστά στο τραπέζι των νεόνυμφων",
+    "skala-love": "Ξύλινα κουτιά, δαντέλα και πινακίδα LOVE στα σκαλιά του χώρου",
+    "karotsaki-efxon": "Λευκό ξύλινο καροτσάκι με δαντέλα και κουφέτα σε στολισμένο τραπέζι",
+    "trapezi-iliotropia": "Τραπέζι με ηλιοτρόπια, κεριά και λευκά λουλούδια",
+    "vaftisi-iliotropia": "Σταντ καλωσορίσματος βάπτισης με ηλιοτρόπια και πρασινάδα",
+    "trapezi-thalassa": "Στρωμένο τραπέζι με μπλε πετσέτες δίπλα στη θάλασσα",
 }
 try:
     from PIL import Image as _PIL
@@ -607,6 +611,9 @@ GAL_SIZES = "(max-width:640px) 100vw, (max-width:1100px) 50vw, 33vw"
 PHOTO_FOCUS = {  # landscape photos shown in portrait tiles: keep the subject in frame
     "xiros-pagos-aithousa": "74% 50%", "dj-taratsa-akropoli": "78% 50%", "sikoma-gampros": "38% 50%",
     "protos-xoros-spinthires": "60% 50%", "kyklikos-xoros": "45% 50%", "nyfi-pista-led": "52% 50%",
+    "anthodesmi-roz": "100% 50%", "nyfi-xoros-nyxta": "62% 50%", "kefi-disco-kitrino": "28% 50%", "kefi-disco-mov": "48% 50%",
+    "kyklos-disco": "44% 50%", "xoros-kipos-disco": "34% 50%", "enaeria-zevgari": "50% 30%", "led-tavani-anthodesmi": "50% 60%",
+    "just-married-grammata": "50% 85%", "karotsaki-efxon": "55% 50%", "trapezi-iliotropia": "50% 60%", "skala-love": "50% 85%",
 }
 def photo(n, sizes=GAL_SIZES, alt=None, wide_px=None):
     """<picture> for img/photos/<n>: WebP 600w + full size, JPG fallback, lazy, Greek alt, cache-busted URLs."""
@@ -615,17 +622,17 @@ def photo(n, sizes=GAL_SIZES, alt=None, wide_px=None):
     return (f'<picture><source type="image/webp" srcset="{ver(f"img/photos/{n}-600.webp")} 600w, {ver(f"img/photos/{n}.webp")} {wh[0]}w" sizes="{sizes}">'
             f'<img src="{ver(f"img/photos/{n}.jpg")}"{dim} alt="{esc(alt or PHOTOS[n])}" loading="lazy" decoding="async"{f' style="object-position:{PHOTO_FOCUS[n]}"' if n in PHOTO_FOCUS else ""}></picture>')
 PAGE_PHOTOS = {  # photo strip under the text of a page
-    "dj-ixitiki-kalypsi": ["pista-disco", "dj-rane-nyxta", "pista-kokkini", "dj-taratsa-akropoli"],
+    "dj-ixitiki-kalypsi": ["pista-disco", "dj-taratsa-akropoli", "kefi-disco-kitrino", "pista-kokkini"],
     "fotismos": ["anthodesmi-mov", "pista-disco", "nyfi-omixli", "protos-xoros-mov"],
     "pyrotexnimata": ["protos-xoros-exo-spinthires", "spinthires-aspromavro", "katarraktis-zevgari", "xiros-pagos-aithousa"],
     "enaeria-pyrotexnimata": ["enaeria-zevgari", "enaeria-mple", "enaeria-agkalia"],
     "gamos": ["kyklikos-xoros", "sikoma-gampros", "nyfi-xoros-nyxta", "anthodesmi-roz"],
     "parti": ["nyfi-sikoma-disco", "pista-roz", "dj-taratsa-akropoli", "pista-kokkini"],
-    "genethlia": ["dj-rane-nyxta", "led-tavani-anthodesmi", "protos-xoros-4-sintrivania"],
+    "genethlia": ["kefi-disco-mov", "konsola-mple", "led-tavani-anthodesmi"],
     "paidiko-parti": ["dj-paidiko"],
-    "vaftisi": ["sintrivania-tenta", "trapezi-gamou", "teleti-vivlio"],
+    "vaftisi": ["trapezi-iliotropia", "karotsaki-efxon", "trapezi-gamou", "teleti-vivlio"],
     "live-mousiki": ["pompi-nisi", "kyklikos-xoros"],
-    "outdoor-party": ["outdoor-kipos-trapezia", "outdoor-omprela", "outdoor-tourta-kipos", "dj-taratsa-akropoli"],
+    "outdoor-party": ["xoros-kipos-disco", "trapezi-thalassa", "kyklos-disco", "dj-taratsa-akropoli"],
 }
 def photo_strip(slug, h="Από τις εκδηλώσεις μας"):
     ns = PAGE_PHOTOS.get(slug)
@@ -636,12 +643,12 @@ def photo_strip(slug, h="Από τις εκδηλώσεις μας"):
 
 HERO_FOCUS = {  # object-position of the hero photo where the subject is off-centre
     "pyrotexnimata": "55% 50%", "enaeria-pyrotexnimata": "50% 40%", "gamos": "62% 50%",
-    "live-mousiki": "50% 35%", "dj-ixitiki-kalypsi": "50% 55%",
-    "ypiresies": "45% 55%", "genethlia": "60% 55%",
-    "fotografos": "70% 50%", "catering": "50% 40%", "mousika-paixnidia-karaoke": "60% 40%",
+    "live-mousiki": "50% 35%", "dj-ixitiki-kalypsi": "50% 60%",
+    "ypiresies": "50% 45%", "genethlia": "60% 55%",
+    "fotografos": "70% 50%", "catering": "50% 40%", "mousika-paixnidia-karaoke": "50% 55%",
     "diakosmisi": "45% 50%", "vaftisi": "55% 55%", "paketa": "62% 55%", "portfolio": "40% 62%", "photobooth": "60% 25%", "animater": "55% 45%",
     "provoli-projector-othones": "50% 45%", "etairikes-ekdiloseis": "50% 100%", "fotismos": "50% 40%", "parti": "45% 45%",
-    "epikoinonia": "50% 68%", "ekdiloseis-syllogon-sxoleion": "50% 55%", "epoxiaka": "50% 60%", "gender-reveal": "50% 40%",
+    "epikoinonia": "50% 45%", "outdoor-party": "50% 70%", "bar": "50% 50%", "ekdiloseis-syllogon-sxoleion": "50% 55%", "epoxiaka": "50% 60%", "gender-reveal": "50% 40%",
 }
 def _same_file(p, q):
     d = os.path.dirname(os.path.abspath(__file__))
@@ -685,7 +692,7 @@ def build():
 <figure class="slide on" aria-roledescription="slide" aria-label="1 από 5"><picture class="main"><source media="(max-width:900px)" type="image/webp" srcset="img/hero-banner-m-760.webp 760w, img/hero-banner-m.webp 900w" sizes="100vw"><source media="(max-width:900px)" srcset="img/hero-banner-m.jpg"><source type="image/webp" srcset="img/hero-banner.webp"><img src="img/hero-banner.jpg" width="1400" height="933" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events: DJ, φωτισμός, διακόσμηση και κόσμος που χορεύει" fetchpriority="high"></picture></figure>
 <figure class="slide" aria-roledescription="slide" aria-label="2 από 5"><picture><source media="(max-width:900px)" type="image/webp" data-srcset="{ver("img/hero-taratsa-m.webp")}"><source media="(max-width:900px)" data-srcset="{ver("img/hero-taratsa-m.jpg")}"><source type="image/webp" data-srcset="{ver("img/hero-taratsa.webp")}"><img data-src="{ver("img/hero-taratsa.jpg")}" width="1600" height="1066" alt="Στήσιμο DJ σε ταράτσα με θέα την Ακρόπολη, με ηχεία, κονσόλα και μπαλόνια" style="object-position:center 60%" loading="lazy"></picture></figure>
 <figure class="slide" aria-roledescription="slide" aria-label="3 από 5"><picture><source media="(max-width:900px)" type="image/webp" data-srcset="{ver("img/hero-protos-xoros-m.webp")}"><source media="(max-width:900px)" data-srcset="{ver("img/hero-protos-xoros-m.jpg")}"><source type="image/webp" data-srcset="{ver("img/hero-protos-xoros.webp")}"><img data-src="{ver("img/hero-protos-xoros.jpg")}" width="1600" height="1066" alt="Πρώτος χορός νεόνυμφων ανάμεσα σε συντριβάνια ψυχρής φλόγας, με μοβ φωτισμό και φωτάκια" style="object-position:62% 45%" loading="lazy"></picture></figure>
-<figure class="slide" aria-roledescription="slide" aria-label="4 από 5"><picture><source media="(max-width:900px)" type="image/webp" data-srcset="{ver("img/hero-katarraktis-m.webp")}"><source media="(max-width:900px)" data-srcset="{ver("img/hero-katarraktis-m.jpg")}"><source type="image/webp" data-srcset="{ver("img/hero-katarraktis.webp")}"><img data-src="{ver("img/hero-katarraktis.jpg")}" width="1600" height="1066" alt="Σιλουέτα ζευγαριού μπροστά σε καταρράκτη πυροτεχνημάτων" style="object-position:center 50%" loading="lazy"></picture></figure>
+<figure class="slide" aria-roledescription="slide" aria-label="4 από 5"><picture><source media="(max-width:900px)" type="image/webp" data-srcset="{ver("img/hero-kefi-m.webp")}"><source media="(max-width:900px)" data-srcset="{ver("img/hero-kefi-m.jpg")}"><source type="image/webp" data-srcset="{ver("img/hero-kefi.webp")}"><img data-src="{ver("img/hero-kefi.jpg")}" width="1600" height="1066" alt="Νύφη και καλεσμένοι χορεύουν με μοβ φωτορυθμικά, disco ball και μπουρμπουλήθρες" style="object-position:center 60%" loading="lazy"></picture></figure>
 <figure class="slide" aria-roledescription="slide" aria-label="5 από 5"><picture><source media="(max-width:900px)" type="image/webp" data-srcset="{ver("img/hero-sintrivania-m.webp")}"><source media="(max-width:900px)" data-srcset="{ver("img/hero-sintrivania-m.jpg")}"><source type="image/webp" data-srcset="{ver("img/hero-sintrivania.webp")}"><img data-src="{ver("img/hero-sintrivania.jpg")}" width="1600" height="1066" alt="Νεόνυμφοι περνούν ανάμεσα σε συντριβάνια ψυχρής φλόγας σε υπαίθρια δεξίωση" style="object-position:center 45%" loading="lazy"></picture></figure>
 </div><div class="shade"></div>
 <div class="car"><button type="button" data-car="prev" aria-label="Προηγούμενο">←</button><button type="button" class="dot" data-go="0" aria-current="true" aria-label="Εικόνα 1"></button><button type="button" class="dot" data-go="1" aria-label="Εικόνα 2"></button><button type="button" class="dot" data-go="2" aria-label="Εικόνα 3"></button><button type="button" class="dot" data-go="3" aria-label="Εικόνα 4"></button><button type="button" class="dot" data-go="4" aria-label="Εικόνα 5"></button><button type="button" data-car="next" aria-label="Επόμενο">→</button></div>
@@ -725,7 +732,7 @@ def build():
 <p style="margin-top:24px"><a class="btn btn-g" href="dj-ixitiki-kalypsi.html">{ic("head","")}Ήχος &amp; DJ</a></p></div></div></section>
 {steps_html()}
 <section class="band"><div class="wrap"><div class="head"><h2>Στιγμές που δημιουργήσαμε</h2><p class="mute">Πρώτοι χοροί, πυροτεχνήματα, ξηρός πάγος και πίστες που δεν άδειασαν. <a href="portfolio.html">Όλες οι δουλειές μας →</a></p></div>
-<div class="gal strip">{"".join(f'<figure>{photo(n)}</figure>' for n in ["xiros-pagos-sikoma","katarraktis-zevgari","dj-rane-nyxta","enaeria-mple"])}</div></div></section>
+<div class="gal strip">{"".join(f'<figure>{photo(n)}</figure>' for n in ["xiros-pagos-sikoma","katarraktis-zevgari","konsola-mple","enaeria-mple"])}</div></div></section>
 <section class="band"><div class="wrap"><div class="head"><h2>Έτοιμα πακέτα</h2><p class="mute">Ξεκινήστε από ένα πακέτο και προσαρμόστε το στην εκδήλωσή σας. <a href="paketa.html">Όλα τα πακέτα →</a></p></div>
 <div class="pk">{"".join(pk_card(p) for p in PACKAGES[:3])}</div></div></section>
 {faq_html(HOME_FAQ)}
@@ -875,59 +882,61 @@ def build():
 
     # PORTFOLIO
     cr = [("Αρχική",HOME),("Δουλειές μας","portfolio.html")]
-    # (category, photo in img/photos/ or "portfolio/<file>" for the older files, wide tile, caption)
-    shots = [("effects","protos-xoros-spinthires",True,"Πρώτος χορός με συντριβάνια ψυχρής φλόγας"),
-             ("effects","xiros-pagos-sikoma",False,"Χορός στα σύννεφα με ξηρό πάγο"),
-             ("effects","enaeria-mple",False,"Εναέρια πυροτεχνήματα στον πρώτο χορό"),
-             ("party","dj-taratsa-akropoli",True,"DJ σε ταράτσα με θέα την Ακρόπολη"),
-             ("wedding","protos-xoros-mov",False,"Ατμοσφαιρικός φωτισμός στον πρώτο χορό"),
-             ("party","dj-rane-nyxta",False,"Η κονσόλα μας, έτοιμη για τη βραδιά"),
-             ("effects","katarraktis-silouet",True,"Καταρράκτης πυροτεχνημάτων"),
-             ("wedding","enaeria-zevgari",False,"Πυροτεχνήματα στο γλέντι του γάμου"),
-             ("effects","xiros-pagos-agkalia",False,"Ξηρός πάγος σε αίθουσα δεξίωσης"),
-             ("effects","zevgari-sintrivania",True,"Είσοδος ζευγαριού με συντριβάνια"),
-             ("effects","katarraktis-zevgari",False,"Η νύφη μπροστά στον καταρράκτη"),
-             ("wedding","enaeria-nyfi",False,"Ο χορός της νύφης"),
-             ("party","led-tavani-anthodesmi",True,"Φωτορυθμικά και LED σε αίθουσα"),
-             ("effects","protos-xoros-spinthires-2",False,"Αγκαλιά μέσα στις σπίθες"),
-             ("party","dj-rane-taverna",False,"Στήσιμο για γλέντι σε ταβέρνα"),
-             ("effects","sintrivania-tenta",False,"Συντριβάνια κάτω από λευκή τέντα"),
-             ("wedding","teleti-vivlio",True,"Η ώρα της τελετής"),
-             ("wedding","xeria-ekklisaki",False,"Γάμος σε νησί"),
-             ("effects","protos-xoros-4-sintrivania",False,"Πρώτος χορός σε ταράτσα"),
-             ("wedding","trapezi-gamou",False,"Στρωμένο τραπέζι δεξίωσης"),
-             ("party","disco-tavani",True,"Disco ball και κινητά φωτιστικά"),
-             ("effects","protos-xoros-aithousa-truss",False,"Συντριβάνια σε αίθουσα"),
-             ("wedding","nyfi-xoros-kapnos",False,"Χορός μέσα στον καπνό"),
-             ("wedding","enaeria-agkalia",False,"Αγκαλιά κάτω από τα πυροτεχνήματα"),
-             ("party","dj-paidiko",False,"Κονσόλα για παιδικό πάρτι"),
-             ("wedding","kyklikos-xoros",True,"Κυκλικός χορός στον κήπο"),
-             ("party","pista-disco",False,"Γεμάτη πίστα κάτω από τη disco ball"),
-             ("effects","protos-xoros-exo-spinthires",False,"Πρώτος χορός με σπίθες στον κήπο"),
-             ("wedding","live-mousikoi-gamos",True,"Βιολί και λαούτο σε νησιώτικο γάμο"),
-             ("party","nyfi-sikoma-disco",False,"Η νύφη στον αέρα"),
-             ("party","anthodesmi-mov",False,"Η ώρα της ανθοδέσμης"),
-             ("party","nyfi-pista-led",True,"Πίστα με φωτισμό LED"),
-             ("effects","xiros-pagos-aithousa",False,"Ξηρός πάγος στον πρώτο χορό"),
-             ("wedding","sikoma-gampros",False,"Ο γαμπρός στους ώμους των φίλων"),
-             ("wedding","pompi-nisi",True,"Με τους μουσικούς στα στενά του νησιού"),
-             ("effects","spinthires-aspromavro",False,"Σπίθες σε ασπρόμαυρο"),
-             ("party","nyfi-omixli",False,"Χορός μέσα στην ομίχλη"),
-             ("party","pista-kokkini",True,"Η πίστα παίρνει φωτιά"),
-             ("wedding","nyfi-xoros-nyxta",False,"Η νύφη με τις φίλες της"),
-             ("party","pista-roz",False,"Ροζ φωτισμός στην πίστα"),
-             ("wedding","anthodesmi-roz",False,"Λίγο πριν την ανθοδέσμη"),
-             ("wedding","portfolio/mr-mrs",True,"Φωτεινά γράμματα MR & MRS"),
-             ("party","portfolio/parti-vila",False,"Πάρτι σε βίλα με πισίνα")]
-    OLD = {"portfolio/mr-mrs": (1280,800,"Φωτεινά γράμματα MR & MRS σε δεξίωση δίπλα στη θάλασσα στο ηλιοβασίλεμα"),
-           "portfolio/parti-vila": (800,1000,"Πάρτι δίπλα σε πισίνα με χρωματιστό φωτισμό και μπαλόνια")}
-    def tile(c, n, wd, t):
-        pic = photo(n, "(max-width:640px) 100vw, 66vw" if wd else GAL_SIZES) if n in PHOTOS else f'<img src="{ver(f"img/{n}.jpg")}" width="{OLD[n][0]}" height="{OLD[n][1]}" alt="{esc(OLD[n][2])}" loading="lazy" decoding="async">'
-        return f'<figure{" class=wide" if wd else ""} data-cat="{c}">{pic}</figure>'
+    # (category, photo in img/photos/, wide tile)
+    # 4 columns: every row = 1 wide + 2 normal tiles (last row 2 wide). Landscape photos only in wide tiles, never a crop of a portrait one.
+    shots = [("effects","protos-xoros-spinthires",True),
+             ("effects","xiros-pagos-sikoma",False),
+             ("effects","enaeria-mple",False),
+             ("party","dj-taratsa-akropoli",True),
+             ("wedding","protos-xoros-mov",False),
+             ("party","led-tavani-anthodesmi",False),
+             ("party","kefi-disco-kitrino",True),
+             ("wedding","enaeria-zevgari",False),
+             ("effects","xiros-pagos-agkalia",False),
+             ("effects","zevgari-sintrivania",True),
+             ("effects","katarraktis-zevgari",False),
+             ("wedding","enaeria-nyfi",False),
+             ("party","konsola-mple",True),
+             ("effects","protos-xoros-spinthires-2",False),
+             ("decor","vaftisi-iliotropia",False),
+             ("wedding","teleti-vivlio",True),
+             ("wedding","xeria-ekklisaki",False),
+             ("decor","trapezi-gamou",False),
+             ("party","nyfi-xeria-disco",True),
+             ("wedding","enaeria-agkalia",False),
+             ("party","dj-paidiko",False),
+             ("wedding","kyklikos-xoros",True),
+             ("party","pista-disco",False),
+             ("effects","protos-xoros-exo-spinthires",False),
+             ("decor","just-married-grammata",True),
+             ("decor","trapezi-thalassa",False),
+             ("wedding","sikoma-gampros",False),
+             ("wedding","live-mousikoi-gamos",True),
+             ("party","nyfi-sikoma-disco",False),
+             ("party","anthodesmi-mov",False),
+             ("party","kefi-disco-mov",True),
+             ("effects","xiros-pagos-aithousa",False),
+             ("party","pista-kokkini",False),
+             ("decor","trapezi-iliotropia",True),
+             ("party","nyfi-omixli",False),
+             ("effects","spinthires-aspromavro",False),
+             ("wedding","pompi-nisi",True),
+             ("party","pista-roz",False),
+             ("wedding","nyfi-xoros-nyxta",False),
+             ("decor","kardia-fotini",True),
+             ("decor","skala-love",False),
+             ("party","nyfi-plati-disco",False),
+             ("party","nyfi-pista-led",True),
+             ("decor","karafa-krasi",False),
+             ("decor","karotsaki-efxon",False),
+             ("wedding","anthodesmi-roz",True),
+             ("party","kyklos-disco",True)]
+    def tile(c, n, wd):
+        return f'<figure{" class=wide" if wd else ""} data-cat="{c}">{photo(n, "(max-width:640px) 100vw, 66vw" if wd else GAL_SIZES)}</figure>'
     gal = "".join(tile(*x) for x in shots)
     body = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Οι δουλειές μας</h1><p class="lead">Γάμοι, βαπτίσεις, πάρτι και εταιρικά events που ζωντανέψαμε με ήχο, φως και διακόσμηση. Περισσότερα καθημερινά στο <a href="{IG}">Instagram</a> και στο <a href="{TT}">TikTok</a>.</p></div><div class="ico">{ic("camera","")}</div></div></section>
 {PULSE}<section class="band" style="padding-top:24px"><div class="wrap">{draft("Χρειαζόμαστε 15 έως 30 φωτογραφίες από πραγματικές εκδηλώσεις του πελάτη (με άδεια των εικονιζόμενων). Τα πλαίσια είναι θέσεις φωτογραφιών.")}
-<div class="filters" role="group" aria-label="Φίλτρο"><button data-filter="all" aria-pressed="true">Όλα</button><button data-filter="wedding" aria-pressed="false">Γάμοι</button><button data-filter="effects" aria-pressed="false">Πυροτεχνήματα &amp; εφέ</button><button data-filter="party" aria-pressed="false">DJ &amp; πάρτι</button></div>
+<div class="filters" role="group" aria-label="Φίλτρο"><button data-filter="all" aria-pressed="true">Όλα</button><button data-filter="wedding" aria-pressed="false">Γάμοι</button><button data-filter="effects" aria-pressed="false">Πυροτεχνήματα &amp; εφέ</button><button data-filter="party" aria-pressed="false">DJ &amp; πάρτι</button><button data-filter="decor" aria-pressed="false">Διακόσμηση</button></div>
 <div class="gal">{gal}</div></div></section>
 {cta("Η επόμενη αξέχαστη εκδήλωση μπορεί να είναι η δική σας")}'''
     page("portfolio.html","Δουλειές μας: Βαφτίσεις, Γάμοι & Πάρτι | Ηχοδιακόσμηση",

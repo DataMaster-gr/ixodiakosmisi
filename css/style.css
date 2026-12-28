@@ -224,7 +224,7 @@ a.card:focus-visible h3{transform:translateY(-2px) scale(1.04);transform-origin:
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
 .gal figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--panel)}
 .gal figure.wide{aspect-ratio:8/5}
-@media(min-width:640px){.gal figure.wide{grid-column:span 2;aspect-ratio:auto;min-height:240px}.gal figure.wide img{position:absolute;inset:0}}
+@media(min-width:640px){.gal{grid-auto-flow:dense}.gal figure.wide{grid-column:span 2;aspect-ratio:1.65;justify-self:stretch;align-self:stretch}.gal figure.wide img{position:absolute;inset:0}}
 .gal figure.ph{display:grid;place-items:center;border:1px solid var(--line)}
 .gal figure.ph svg{width:40px;height:40px;color:var(--line2)}
 .gal img{width:100%;height:100%;object-fit:cover}
@@ -391,7 +391,9 @@ dm-contact .dmc-status{color:var(--mute)}
 .gal.strip{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:900px){.gal.strip{grid-template-columns:repeat(4,minmax(0,1fr))}.gal.strip.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.gal.strip.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.gal.strip.n1{grid-template-columns:minmax(0,420px)}}
 @media(max-width:899px){.gal.strip.n1{grid-template-columns:1fr}}
-@media(max-width:899px){.gal.strip.n3 figure:first-child{grid-column:span 2;aspect-ratio:8/5}}
+@media(max-width:639px){.gal.strip.n3 figure:first-child{grid-column:span 2;aspect-ratio:1}}
+@media(min-width:640px) and (max-width:899px){.gal.strip.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:901px){.hero.low .in h2{max-width:13ch}}
 /* Short screens in landscape (phones turned sideways): slimmer header with the call button in it instead of the bottom call bar,
    and heroes whose picture leaves room for the headline */
 @media(max-height:500px) and (orientation:landscape){.top .wrap{height:56px}.brand img{height:46px}.top .wrap>.btn{display:inline-flex;margin-left:auto;order:2}.top .wrap>.burger{margin-left:12px;order:3}.nav{max-height:calc(100svh - 57px)}.callbar{display:none!important}body{padding-bottom:0}.slides,.car{aspect-ratio:auto!important;height:50svh}.shade{padding-bottom:0!important;height:50svh}.hero h1,.hero.sub h1{font-size:30px;max-width:24ch}.hero .in{padding-top:6px}.hero.sub .crumbs{margin-bottom:10px}.lgm.js .lgm-copy{padding-bottom:12px}.lgm-copy h1{font-size:22px;margin-bottom:8px}.lgm-copy .ctas .btn{padding-block:9px}.lg3.js .lg3-hint{bottom:12px}}
