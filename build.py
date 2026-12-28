@@ -616,6 +616,19 @@ PHOTOS = {
     "karotsaki-efxon": "Λευκό ξύλινο καροτσάκι με δαντέλα και κουφέτα σε στολισμένο τραπέζι",
     "trapezi-iliotropia": "Τραπέζι με ηλιοτρόπια, κεριά και λευκά λουλούδια",
     "vaftisi-iliotropia": "Σταντ καλωσορίσματος βάπτισης με ηλιοτρόπια και πρασινάδα",
+    "parti-vila-mesa": "Πάρτι σε σαλόνι βίλας με μοβ φωτισμό, γεμάτη πίστα μπροστά στην κονσόλα του DJ",
+    "dj-rane-taverna": "Κονσόλα DJ Rane με laptop και ηχείο σε ταβέρνα, έτοιμη για το γλέντι",
+    "nyfika-papoutsia": "Τα νυφικά πέδιλα πάνω στο νυφικό, στην προετοιμασία της νύφης",
+    "trapezi-gamou-mpomponieres": "Στολισμένο τραπέζι γάμου με λεβάντες, βεντάλιες και χωνάκια ρυζιού πάνω σε δαντέλα",
+    "xonakia-ryzi": "Χάρτινα χωνάκια με ρύζι και λεβάντα, με την ευχή «Happy Wedding»",
+    "kalosorisma-gamou": "Ταμπέλα σε καβαλέτο: «Καλωσήρθατε στον γάμο μας»",
+    "trapezi-glykon-kipos": "Τραπέζι με τούρτες και cupcakes σε κήπο, με πολύχρωμα χάρτινα σημαιάκια",
+    "paidiko-kipos": "Παιδικό τραπέζι γενεθλίων στον κήπο, με ψάθινα καπέλα, σημαιάκια και τον αριθμό 6",
+    "zografiki-prosopou": "Ανιματέρ ζωγραφίζει το προσωπάκι ενός κοριτσιού, με μπαλόνια στο φόντο",
+    "gender-reveal-mpaloni": "Το ζευγάρι κρατά το μεγάλο μαύρο μπαλόνι «Boy? Girl?» μπροστά σε γιρλάντα από μπαλόνια",
+    "gender-reveal-mov": "Το ζευγάρι με το μπαλόνι «Boy? Girl?» κάτω από αψίδα μπαλονιών, με μοβ φωτισμό",
+    "sxoleio-dj-gymnastirio": "Γιορτή σχολείου σε γεμάτο γυμναστήριο, πίσω από το laptop και την κονσόλα του DJ",
+    "sxoleio-xristougenna": "Χριστουγεννιάτικη γιορτή σχολείου με τον Άγιο Βασίλη, δέντρο και κονσόλα DJ στη σκηνή",
     "trapezi-thalassa": "Στρωμένο τραπέζι με μπλε πετσέτες δίπλα στη θάλασσα",
 }
 try:
@@ -631,7 +644,7 @@ PHOTO_FOCUS = {  # landscape photos shown in portrait tiles: keep the subject in
     "protos-xoros-spinthires": "60% 50%", "kyklikos-xoros": "45% 50%", "nyfi-pista-led": "52% 50%",
     "anthodesmi-roz": "100% 50%", "nyfi-xoros-nyxta": "62% 50%", "kefi-disco-kitrino": "28% 50%", "kefi-disco-mov": "48% 50%",
     "kyklos-disco": "44% 50%", "xoros-kipos-disco": "34% 50%", "enaeria-zevgari": "50% 30%", "led-tavani-anthodesmi": "50% 60%",
-    "just-married-grammata": "50% 85%", "karotsaki-efxon": "55% 50%", "trapezi-iliotropia": "50% 60%", "skala-love": "50% 85%", "kyklos-gamos-disco": "46% 50%", "kyklos-nyfi": "52% 50%", "parea-pista": "50% 60%", "dj-aithousa-tourta": "72% 60%", "protos-xoros-aithousa-truss": "47% 50%", "komfeti-balonia": "40% 45%", "nyfi-konsola": "60% 50%", "parti-vila": "50% 85%", "mr-mrs": "50% 60%",
+    "just-married-grammata": "50% 85%", "karotsaki-efxon": "55% 50%", "trapezi-iliotropia": "50% 60%", "skala-love": "50% 85%", "kyklos-gamos-disco": "46% 50%", "kyklos-nyfi": "52% 50%", "parea-pista": "50% 60%", "paidiko-kipos": "72% 50%", "dj-aithousa-tourta": "72% 60%", "protos-xoros-aithousa-truss": "47% 50%", "komfeti-balonia": "40% 45%", "nyfi-konsola": "60% 50%", "parti-vila": "50% 85%", "mr-mrs": "50% 60%",
 }
 def photo(n, sizes=GAL_SIZES, alt=None, wide_px=None):
     """<picture> for img/photos/<n>: WebP 600w + full size, JPG fallback, lazy, Greek alt, cache-busted URLs."""
@@ -640,23 +653,25 @@ def photo(n, sizes=GAL_SIZES, alt=None, wide_px=None):
     return (f'<picture><source type="image/webp" srcset="{ver(f"img/photos/{n}-600.webp")} 600w, {ver(f"img/photos/{n}.webp")} {wh[0]}w" sizes="{sizes}">'
             f'<img src="{ver(f"img/photos/{n}.jpg")}"{dim} alt="{esc(alt or PHOTOS[n])}" loading="lazy" decoding="async"{f' style="object-position:{PHOTO_FOCUS[n]}"' if n in PHOTO_FOCUS else ""}></picture>')
 PAGE_PHOTOS = {  # photo strip under the text of a page
-    "dj-ixitiki-kalypsi": ["pista-disco", "dj-aithousa-tourta", "kefi-disco-kitrino", "pista-kokkini"],
-    "fotismos": ["anthodesmi-mov", "pista-disco", "nyfi-omixli", "protos-xoros-mov"],
+    "dj-ixitiki-kalypsi": ["dj-rane-taverna", "dj-aithousa-tourta", "kefi-disco-kitrino", "pista-disco"],
+    "fotismos": ["anthodesmi-mov", "pista-disco", "nyfi-omixli", "parti-vila-mesa"],
     "pyrotexnimata": ["protos-xoros-exo-spinthires", "spinthires-aspromavro", "katarraktis-zevgari", "xiros-pagos-aithousa"],
     "enaeria-pyrotexnimata": ["enaeria-zevgari", "enaeria-mple", "enaeria-agkalia"],
-    "gamos": ["katarraktis-silouet", "dj-aithousa-tourta", "kyklikos-xoros", "sikoma-gampros", "nyfi-xoros-nyxta", "anthodesmi-roz"],
-    "parti": ["parea-pista", "xoros-kipos-disco", "parti-vila", "proposi", "dj-taratsa-akropoli", "pista-kokkini"],
-    "genethlia": ["xoros-kipos-disco", "konsola-mple", "potiria-kokteil"],
-    "paidiko-parti": ["dj-paidiko"],
-    "vaftisi": ["trapezi-iliotropia", "karotsaki-efxon", "trapezi-gamou", "teleti-vivlio"],
-    "live-mousiki": ["pompi-nisi", "kyklos-gamos-disco", "kyklikos-xoros", "kyklos-nyfi"],
-    "diakosmisi": ["kardia-fotini", "trapezi-iliotropia", "vaftisi-iliotropia", "skala-love", "just-married-grammata", "mr-mrs"],
+    "gamos": ["katarraktis-silouet", "dj-aithousa-tourta", "kyklos-gamos-disco", "sikoma-gampros", "nyfi-xoros-nyxta", "anthodesmi-roz"],
+    "parti": ["parea-pista", "xoros-kipos-disco", "parti-vila", "parti-vila-mesa", "dj-taratsa-akropoli", "pista-kokkini"],
+    "genethlia": ["parti-vila-mesa", "xoros-kipos-disco", "proposi"],
+    "paidiko-parti": ["paidiko-kipos", "trapezi-glykon-kipos", "zografiki-prosopou", "dj-paidiko"],
+    "vaftisi": ["vaftisi-iliotropia", "trapezi-iliotropia", "koufeta", "teleti-vivlio"],
+    "live-mousiki": ["pompi-nisi", "live-mousikoi-gamos"],
+    "diakosmisi": ["kardia-fotini", "trapezi-iliotropia", "vaftisi-iliotropia", "skala-love", "just-married-grammata", "mr-mrs", "trapezi-gamou-mpomponieres", "kalosorisma-gamou"],
     "bar": ["potiria-aperitif", "karafa-krasi", "proposi"],
-    "catering": ["trapezi-thalassa", "karafa-krasi", "trapezi-iliotropia", "koufeta"],
-    "fotografos": ["xeria-ekklisaki", "katarraktis-zevgari", "enaeria-nyfi", "protos-xoros-spinthires-2"],
+    "catering": ["trapezi-glykon-kipos", "trapezi-thalassa", "karafa-krasi", "potiria-aperitif"],
+    "fotografos": ["xeria-ekklisaki", "nyfika-papoutsia", "katarraktis-zevgari", "enaeria-nyfi"],
     "outdoor-party": ["outdoor-kipos-trapezia", "outdoor-omprela", "outdoor-tourta-kipos", "trapezi-thalassa", "xoros-kipos-disco", "kyklos-disco"],
+    "ekdiloseis-syllogon-sxoleion": ["sxoleio-dj-gymnastirio", "sxoleio-xristougenna"],
+    "gender-reveal": ["gender-reveal-mov", "gender-reveal-mpaloni"],
 }
-STRIP_WIDE = {"outdoor-party": {"xoros-kipos-disco", "kyklos-disco"}, "diakosmisi": {"just-married-grammata", "mr-mrs"}, "gamos": {"katarraktis-silouet", "dj-aithousa-tourta"}, "parti": {"parea-pista", "xoros-kipos-disco"}}  # landscape photos over two columns, so the rows stay complete
+STRIP_WIDE = {"outdoor-party": {"xoros-kipos-disco", "kyklos-disco"}, "diakosmisi": {"just-married-grammata", "mr-mrs", "trapezi-gamou-mpomponieres", "kalosorisma-gamou"}, "gamos": {"katarraktis-silouet", "dj-aithousa-tourta"}, "parti": {"parea-pista", "xoros-kipos-disco"}}  # landscape photos over two columns, so the rows stay complete
 def photo_strip(slug, h="Από τις εκδηλώσεις μας"):
     ns = PAGE_PHOTOS.get(slug)
     if not ns: return ""
@@ -756,7 +771,7 @@ def build():
 <p style="margin-top:24px"><a class="btn btn-g" href="dj-ixitiki-kalypsi.html">{ic("head","")}Ήχος &amp; DJ</a></p></div></div></section>
 {steps_html()}
 <section class="band"><div class="wrap"><div class="head"><h2>Στιγμές που δημιουργήσαμε</h2><p class="mute">Πρώτοι χοροί, πυροτεχνήματα, ξηρός πάγος και πίστες που δεν άδειασαν. <a href="portfolio.html">Όλες οι δουλειές μας →</a></p></div>
-<div class="gal strip">{"".join(f'<figure>{photo(n)}</figure>' for n in ["xiros-pagos-sikoma","katarraktis-zevgari","konsola-mple","enaeria-mple"])}</div></div></section>
+<div class="gal strip">{"".join(f'<figure>{photo(n)}</figure>' for n in ["xiros-pagos-sikoma","vaftisi-iliotropia","konsola-mple","enaeria-mple"])}</div></div></section>
 <section class="band"><div class="wrap"><div class="head"><h2>Έτοιμα πακέτα</h2><p class="mute">Ξεκινήστε από ένα πακέτο και προσαρμόστε το στην εκδήλωσή σας. <a href="paketa.html">Όλα τα πακέτα →</a></p></div>
 <div class="pk">{"".join(pk_card(p) for p in PACKAGES[:3])}</div></div></section>
 {faq_html(HOME_FAQ)}
@@ -871,6 +886,7 @@ def build():
 <p>Στην ΗΧΟΔΙΑΚΟΣΜΗΣΗ events δεν παίζουμε απλά μουσική. Δημιουργούμε την εμπειρία: σωστό timing για κάθε στιγμή, καθαρό ήχο που απογειώνει το reveal και αναμνήσεις που μένουν ζωντανές.</p>
 <p class="quote" style="margin-top:28px">Κάνε το gender reveal του μωρού σου μια αξέχαστη εμπειρία, με ήχο και μπαλόνια που προκαλούν ενθουσιασμό.</p></div>
 <div><h2 style="font-size:28px">Το αποτέλεσμα</h2><ul class="feat" style="grid-template-columns:1fr"><li><b>Αντιδράσεις για πάντα</b><span>Οικογενειακές στιγμές που θα θυμάστε σε όλη σας τη ζωή.</span></li><li><b>Φωτογραφίες και stories</b><span>Γεμάτα ενέργεια, χρώμα και συναίσθημα.</span></li><li><b>Θέαμα και συναίσθημα</b><span>Μια ατμόσφαιρα που τα συνδυάζει και τα δύο.</span></li><li><b>Σωστό timing</b><span>Μουσική, μπαλόνια και εφέ τη στιγμή ακριβώς που πρέπει.</span></li></ul></div></div></section>
+{photo_strip("gender-reveal")}
 {faq_html(grfaq)}
 <section class="band alt"><div class="wrap"><div class="head"><h2>Συνδυάστε με</h2></div>{svc_cards([SERVICES[1],SERVICES[3],SERVICES[4]])}</div></section>
 {cta("Κλείσε το δικό σου reveal")}'''
@@ -914,10 +930,10 @@ def build():
              ("effects","katarraktis-silouet",True),
              ("party","dj-taratsa-akropoli",True),
              ("wedding","protos-xoros-mov",False),
-             ("party","led-tavani-anthodesmi",False),
+             ("wedding","nyfika-papoutsia",False),
              ("party","kefi-disco-kitrino",True),
              ("wedding","enaeria-zevgari",False),
-             ("effects","xiros-pagos-agkalia",False),
+             ("party","parti-vila-mesa",False),
              ("party","xoros-kipos-disco",True),
              ("party","parti-vila",False),
              ("party","komfeti-balonia",False),
@@ -927,12 +943,12 @@ def build():
              ("effects","katarraktis-zevgari",False),
              ("wedding","enaeria-nyfi",False),
              ("party","konsola-mple",True),
-             ("effects","protos-xoros-spinthires-2",False),
+             ("party","dj-rane-taverna",False),
              ("decor","vaftisi-iliotropia",False),
              ("wedding","teleti-vivlio",True),
              ("wedding","xeria-ekklisaki",False),
              ("decor","trapezi-gamou",False),
-             ("party","nyfi-xeria-disco",True),
+             ("party","parea-pista",True),
              ("wedding","enaeria-agkalia",False),
              ("party","dj-paidiko",False),
              ("wedding","kyklikos-xoros",True),
@@ -940,6 +956,8 @@ def build():
              ("effects","protos-xoros-exo-spinthires",False),
              ("decor","just-married-grammata",True),
              ("decor","trapezi-thalassa",False),
+             ("decor","trapezi-gamou-mpomponieres",True),
+             ("decor","xonakia-ryzi",False),
              ("wedding","sikoma-gampros",False),
              ("wedding","live-mousikoi-gamos",True),
              ("party","nyfi-sikoma-disco",False),
@@ -958,12 +976,15 @@ def build():
              ("effects","protos-xoros-aithousa-truss",False),
              ("decor","kardia-fotini",True),
              ("decor","skala-love",False),
+             ("decor","kalosorisma-gamou",True),
+             ("decor","koufeta",False),
+             ("wedding","kyklos-nyfi",True),
              ("party","nyfi-plati-disco",False),
              ("party","nyfi-pista-led",True),
-             ("decor","karafa-krasi",False),
-             ("decor","karotsaki-efxon",False),
              ("wedding","anthodesmi-roz",True),
-             ("party","kyklos-disco",True)]
+             ("party","kyklos-disco",True),
+             ("decor","karafa-krasi",False),
+             ("decor","karotsaki-efxon",False)]
     def tile(c, n, wd):
         return f'<figure{" class=wide" if wd else ""} data-cat="{c}">{photo(n, "(max-width:640px) 100vw, 66vw" if wd else GAL_SIZES)}</figure>'
     gal = "".join(tile(*x) for x in shots)
