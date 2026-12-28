@@ -597,6 +597,8 @@ PHOTOS = {
     "mr-mrs": "Φωτεινά γράμματα MR & MRS σε δεξίωση δίπλα στη θάλασσα, στο ηλιοβασίλεμα",
     "proposi": "Ασπρόμαυρη φωτογραφία από χαμηλά: παρέα τσουγκρίζει τα ποτήρια της σε κύκλο",
     "parti-vila": "Βραδινό πάρτι σε βίλα, δίπλα σε φωτισμένη πισίνα",
+    "potiria-aperitif": "Σειρές από ποτήρια με απεριτίφ πάνω στο bar, έτοιμα για το καλωσόρισμα των καλεσμένων",
+    "koufeta": "Λευκά κουφέτα σε γυάλινη μπομπονιέρα πάνω σε δαντέλα",
     "potiria-kokteil": "Σειρές από ποτήρια με δροσερό κοκτέιλ έτοιμα για τους καλεσμένους",
     "xoros-kipos-disco": "Καλεσμένοι χορεύουν σε υπαίθρια πίστα κάτω από μεγάλη disco ball",
     "nyfi-xeria-disco": "Η νύφη με τα χέρια ψηλά πάνω από τους καλεσμένους, κάτω από disco ball",
@@ -644,9 +646,13 @@ PAGE_PHOTOS = {  # photo strip under the text of a page
     "paidiko-parti": ["dj-paidiko"],
     "vaftisi": ["trapezi-iliotropia", "karotsaki-efxon", "trapezi-gamou", "teleti-vivlio"],
     "live-mousiki": ["pompi-nisi", "kyklikos-xoros"],
+    "diakosmisi": ["kardia-fotini", "trapezi-iliotropia", "vaftisi-iliotropia", "skala-love", "just-married-grammata", "mr-mrs"],
+    "bar": ["potiria-aperitif", "karafa-krasi", "proposi"],
+    "catering": ["trapezi-thalassa", "karafa-krasi", "trapezi-iliotropia", "koufeta"],
+    "fotografos": ["xeria-ekklisaki", "katarraktis-zevgari", "enaeria-nyfi", "protos-xoros-spinthires-2"],
     "outdoor-party": ["outdoor-kipos-trapezia", "outdoor-omprela", "outdoor-tourta-kipos", "trapezi-thalassa", "xoros-kipos-disco", "kyklos-disco"],
 }
-STRIP_WIDE = {"outdoor-party": {"xoros-kipos-disco", "kyklos-disco"}}  # landscape photos over two columns, so the rows stay complete
+STRIP_WIDE = {"outdoor-party": {"xoros-kipos-disco", "kyklos-disco"}, "diakosmisi": {"just-married-grammata", "mr-mrs"}}  # landscape photos over two columns, so the rows stay complete
 def photo_strip(slug, h="Από τις εκδηλώσεις μας"):
     ns = PAGE_PHOTOS.get(slug)
     if not ns: return ""
