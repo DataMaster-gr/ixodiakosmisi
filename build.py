@@ -599,6 +599,7 @@ PHOTOS = {
     "parti-vila": "Βραδινό πάρτι σε βίλα, δίπλα σε φωτισμένη πισίνα",
     "potiria-aperitif": "Σειρές από ποτήρια με απεριτίφ πάνω στο bar, έτοιμα για το καλωσόρισμα των καλεσμένων",
     "koufeta": "Λευκά κουφέτα σε γυάλινη μπομπονιέρα πάνω σε δαντέλα",
+    "dj-aithousa-tourta": "Κονσόλα DJ με laptop δίπλα στη γαμήλια τούρτα, σε στολισμένη αίθουσα δεξίωσης",
     "potiria-kokteil": "Σειρές από ποτήρια με δροσερό κοκτέιλ έτοιμα για τους καλεσμένους",
     "xoros-kipos-disco": "Καλεσμένοι χορεύουν σε υπαίθρια πίστα κάτω από μεγάλη disco ball",
     "nyfi-xeria-disco": "Η νύφη με τα χέρια ψηλά πάνω από τους καλεσμένους, κάτω από disco ball",
@@ -627,7 +628,7 @@ PHOTO_FOCUS = {  # landscape photos shown in portrait tiles: keep the subject in
     "protos-xoros-spinthires": "60% 50%", "kyklikos-xoros": "45% 50%", "nyfi-pista-led": "52% 50%",
     "anthodesmi-roz": "100% 50%", "nyfi-xoros-nyxta": "62% 50%", "kefi-disco-kitrino": "28% 50%", "kefi-disco-mov": "48% 50%",
     "kyklos-disco": "44% 50%", "xoros-kipos-disco": "34% 50%", "enaeria-zevgari": "50% 30%", "led-tavani-anthodesmi": "50% 60%",
-    "just-married-grammata": "50% 85%", "karotsaki-efxon": "55% 50%", "trapezi-iliotropia": "50% 60%", "skala-love": "50% 85%", "protos-xoros-aithousa-truss": "47% 50%", "komfeti-balonia": "40% 45%", "nyfi-konsola": "60% 50%", "parti-vila": "50% 85%", "mr-mrs": "50% 60%",
+    "just-married-grammata": "50% 85%", "karotsaki-efxon": "55% 50%", "trapezi-iliotropia": "50% 60%", "skala-love": "50% 85%", "dj-aithousa-tourta": "72% 60%", "protos-xoros-aithousa-truss": "47% 50%", "komfeti-balonia": "40% 45%", "nyfi-konsola": "60% 50%", "parti-vila": "50% 85%", "mr-mrs": "50% 60%",
 }
 def photo(n, sizes=GAL_SIZES, alt=None, wide_px=None):
     """<picture> for img/photos/<n>: WebP 600w + full size, JPG fallback, lazy, Greek alt, cache-busted URLs."""
@@ -636,11 +637,11 @@ def photo(n, sizes=GAL_SIZES, alt=None, wide_px=None):
     return (f'<picture><source type="image/webp" srcset="{ver(f"img/photos/{n}-600.webp")} 600w, {ver(f"img/photos/{n}.webp")} {wh[0]}w" sizes="{sizes}">'
             f'<img src="{ver(f"img/photos/{n}.jpg")}"{dim} alt="{esc(alt or PHOTOS[n])}" loading="lazy" decoding="async"{f' style="object-position:{PHOTO_FOCUS[n]}"' if n in PHOTO_FOCUS else ""}></picture>')
 PAGE_PHOTOS = {  # photo strip under the text of a page
-    "dj-ixitiki-kalypsi": ["pista-disco", "dj-taratsa-akropoli", "kefi-disco-kitrino", "pista-kokkini"],
+    "dj-ixitiki-kalypsi": ["pista-disco", "dj-aithousa-tourta", "kefi-disco-kitrino", "pista-kokkini"],
     "fotismos": ["anthodesmi-mov", "pista-disco", "nyfi-omixli", "protos-xoros-mov"],
     "pyrotexnimata": ["protos-xoros-exo-spinthires", "spinthires-aspromavro", "katarraktis-zevgari", "xiros-pagos-aithousa"],
     "enaeria-pyrotexnimata": ["enaeria-zevgari", "enaeria-mple", "enaeria-agkalia"],
-    "gamos": ["kyklikos-xoros", "sikoma-gampros", "nyfi-xoros-nyxta", "anthodesmi-roz"],
+    "gamos": ["katarraktis-silouet", "dj-aithousa-tourta", "kyklikos-xoros", "sikoma-gampros", "nyfi-xoros-nyxta", "anthodesmi-roz"],
     "parti": ["parti-vila", "proposi", "dj-taratsa-akropoli", "pista-kokkini"],
     "genethlia": ["xoros-kipos-disco", "konsola-mple", "potiria-kokteil"],
     "paidiko-parti": ["dj-paidiko"],
@@ -652,7 +653,7 @@ PAGE_PHOTOS = {  # photo strip under the text of a page
     "fotografos": ["xeria-ekklisaki", "katarraktis-zevgari", "enaeria-nyfi", "protos-xoros-spinthires-2"],
     "outdoor-party": ["outdoor-kipos-trapezia", "outdoor-omprela", "outdoor-tourta-kipos", "trapezi-thalassa", "xoros-kipos-disco", "kyklos-disco"],
 }
-STRIP_WIDE = {"outdoor-party": {"xoros-kipos-disco", "kyklos-disco"}, "diakosmisi": {"just-married-grammata", "mr-mrs"}}  # landscape photos over two columns, so the rows stay complete
+STRIP_WIDE = {"outdoor-party": {"xoros-kipos-disco", "kyklos-disco"}, "diakosmisi": {"just-married-grammata", "mr-mrs"}, "gamos": {"katarraktis-silouet", "dj-aithousa-tourta"}}  # landscape photos over two columns, so the rows stay complete
 def photo_strip(slug, h="Από τις εκδηλώσεις μας"):
     ns = PAGE_PHOTOS.get(slug)
     if not ns: return ""
