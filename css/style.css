@@ -391,7 +391,7 @@ dm-contact .dmc-status{color:var(--mute)}
 .gal.strip{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:900px){.gal.strip{grid-template-columns:repeat(4,minmax(0,1fr))}.gal.strip.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.gal.strip.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.gal.strip.n1{grid-template-columns:minmax(0,420px)}}
 @media(max-width:899px){.gal.strip.n1{grid-template-columns:1fr}}
-@media(max-width:639px){.gal.strip.n3 figure:first-child{grid-column:span 2;aspect-ratio:1}}
+@media(max-width:639px){.gal.strip.n3 figure:first-child{grid-column:span 2;aspect-ratio:1}.gal.strip figure.wide{grid-column:span 2}}
 @media(min-width:640px) and (max-width:899px){.gal.strip.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:901px){.hero.low .in h2{max-width:13ch}}
 /* Short screens in landscape (phones turned sideways): slimmer header with the call button in it instead of the bottom call bar,

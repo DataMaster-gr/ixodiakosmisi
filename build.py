@@ -586,6 +586,10 @@ PHOTOS = {
     "anthodesmi-roz": "Η νύφη ετοιμάζεται να πετάξει την ανθοδέσμη στις φίλες της",
     # 2026-12-28: high-resolution photos of the ΗΧΟΔΙΑΚΟΣΜΗΣΗ folder in place of the low-resolution ones (faces blurred)
     "konsola-mple": "Κονσόλα DJ Pioneer με μπλε φωτισμένα κουμπιά και laptop σε βραδινή εκδήλωση",
+    "outdoor-kipos-trapezia": "Στρωμένα στρογγυλά τραπέζια με λευκές καρέκλες σε κήπο με γρασίδι και πολύχρωμα γιρλάντες",
+    "outdoor-omprela": "Ξύλινο τραπεζάκι με ριγέ ομπρέλα και ψάθινα καπέλα σε καταπράσινο κήπο",
+    "outdoor-tourta-kipos": "Λευκή τούρτα με λουλούδια στο τραπέζι γλυκών, με μοβ χάρτινη μπάλα και κήπο στο φόντο",
+    "potiria-kokteil": "Σειρές από ποτήρια με δροσερό κοκτέιλ έτοιμα για τους καλεσμένους",
     "xoros-kipos-disco": "Καλεσμένοι χορεύουν σε υπαίθρια πίστα κάτω από μεγάλη disco ball",
     "nyfi-xeria-disco": "Η νύφη με τα χέρια ψηλά πάνω από τους καλεσμένους, κάτω από disco ball",
     "kefi-disco-kitrino": "Γεμάτη πίστα με disco ball, κίτρινη δέσμη φωτός και μπουρμπουλήθρες",
@@ -628,16 +632,17 @@ PAGE_PHOTOS = {  # photo strip under the text of a page
     "enaeria-pyrotexnimata": ["enaeria-zevgari", "enaeria-mple", "enaeria-agkalia"],
     "gamos": ["kyklikos-xoros", "sikoma-gampros", "nyfi-xoros-nyxta", "anthodesmi-roz"],
     "parti": ["nyfi-sikoma-disco", "pista-roz", "dj-taratsa-akropoli", "pista-kokkini"],
-    "genethlia": ["kefi-disco-mov", "konsola-mple", "led-tavani-anthodesmi"],
+    "genethlia": ["xoros-kipos-disco", "konsola-mple", "potiria-kokteil"],
     "paidiko-parti": ["dj-paidiko"],
     "vaftisi": ["trapezi-iliotropia", "karotsaki-efxon", "trapezi-gamou", "teleti-vivlio"],
     "live-mousiki": ["pompi-nisi", "kyklikos-xoros"],
-    "outdoor-party": ["xoros-kipos-disco", "trapezi-thalassa", "kyklos-disco", "dj-taratsa-akropoli"],
+    "outdoor-party": ["outdoor-kipos-trapezia", "outdoor-omprela", "outdoor-tourta-kipos", "trapezi-thalassa", "xoros-kipos-disco", "kyklos-disco"],
 }
+STRIP_WIDE = {"outdoor-party": {"xoros-kipos-disco", "kyklos-disco"}}  # landscape photos over two columns, so the rows stay complete
 def photo_strip(slug, h="Από τις εκδηλώσεις μας"):
     ns = PAGE_PHOTOS.get(slug)
     if not ns: return ""
-    figs = "".join(f'<figure>{photo(n)}</figure>' for n in ns)
+    figs = "".join(f'<figure{" class=\"wide\"" if n in STRIP_WIDE.get(slug, ()) else ""}>{photo(n, "(max-width:640px) 100vw, 50vw") if n in STRIP_WIDE.get(slug, ()) else photo(n)}</figure>' for n in ns)
     return f'<section class="band"><div class="wrap"><div class="head"><h2>{h}</h2><p class="mute"><a href="portfolio.html">Δείτε όλες τις δουλειές μας →</a></p></div><div class="gal strip n{len(ns)}">{figs}</div></div></section>'
 
 
