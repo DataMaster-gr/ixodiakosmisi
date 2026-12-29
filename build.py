@@ -118,10 +118,16 @@ SERVICES = [
   body="""<p>Δημιουργούμε το ιδανικό αισθητικό σκηνικό που αντικατοπτρίζει το προσωπικό σας γούστο και το θέμα της εκδήλωσής σας. Από εντυπωσιακές συνθέσεις μπαλονιών, φωτεινά γράμματα και θεματικά stands, μέχρι ξεχωριστά props και photo booth, επιμελούμαστε κάθε οπτική λεπτομέρεια στον χώρο — δίνοντας χρώμα, στυλ και χαρακτήρα σε γάμους, βαπτίσεις, πάρτι και εταιρικά events.</p>
 <p>Η μοναδική διακόσμηση σε συνδυασμό με ηχητική και φωτορυθμική κάλυψη είναι ο συνδυασμός για το απόλυτο αποτέλεσμα. Επειδή αναλαμβάνουμε και τα τρία, ήχο, φως και διακόσμηση, όλα δένουν σε μία ενιαία αισθητική χωρίς να χρειάζεται να συντονίσετε διαφορετικούς συνεργάτες.</p>
 <p>Ξεκινάμε από τη δική σας ιδέα: το θέμα, τα χρώματα, το ύφος της γιορτής. Πάνω σε αυτό προτείνουμε συνθέσεις που ταιριάζουν στον χώρο και στην περίσταση, είτε πρόκειται για έναν κομψό <a href="gamos.html">γάμο</a>, έναν θεματικό <a href="vaftisi.html">στολισμό βάφτισης</a> είτε για ένα <a href="paidiko-parti.html">παιδικό πάρτι</a> γεμάτο χρώμα.</p>
-<h2>Φωτεινά γράμματα</h2><p>Ονόματα, αρχικά ή λέξεις όπως «LOVE» και «BABY» που φωτίζουν τον χώρο και γίνονται το φόντο των πιο όμορφων φωτογραφιών της βραδιάς.</p>
 <h2>Διακόσμηση με μπαλόνια</h2><p>Αψίδες, γιρλάντες και συνθέσεις μπαλονιών στα χρώματα και στο θέμα της γιορτής, από διακριτικές λεπτομέρειες μέχρι εντυπωσιακές εισόδους. Ιδανικές και για <a href="gender-reveal.html">gender reveal</a>.</p>
 <h2>Θεματικά setups και λουλούδια</h2><p>Ολοκληρωμένα σκηνικά για βαφτίσεις, γενέθλια και πάρτι με συγκεκριμένο θέμα, με floral λεπτομέρειες για τραπέζια, εισόδους και γωνιές φωτογράφισης, όπου μπορεί να σταθεί και ένα <a href="photobooth.html">photobooth</a>.</p>""",
   rel=["fotismos","photobooth","dj-ixitiki-kalypsi"],
+  sections=[
+   dict(h="Φωτεινά γράμματα",
+    p="Ονόματα, αρχικά ή λέξεις όπως «LOVE» και «BABY» που φωτίζουν τον χώρο και γίνονται το φόντο των πιο όμορφων φωτογραφιών της βραδιάς.",
+    items=[("Λέξεις και φράσεις","«Just Married», «MR &amp; MRS» ή η λέξη που ταιριάζει στη γιορτή σας, σε μεγάλα γράμματα που ξεχωρίζουν μπροστά στο τραπέζι ή δίπλα στη θέα.",["just-married-grammata", "mr-mrs"]),
+     ("Αρχικά και καρδιές","Τα αρχικά σας με μια φωτεινή καρδιά ανάμεσα, και μια μεγάλη αψίδα σε σχήμα καρδιάς για την είσοδο και τις φωτογραφίες με τους καλεσμένους.",["arxika-kardia", "arxika-kardia-konta", "kardia-fotini"]),
+     ("Στον πρώτο χορό","Τα γράμματα μένουν αναμμένα πίσω από την πίστα και δένουν με την disco ball και τον <a href=\"fotismos.html\">φωτισμό</a>, ώστε ο πρώτος χορός να έχει το δικό του σκηνικό.",["just-married-protos-xoros", "just-married-agkalia"])]),
+  ],
   quote="Μπορεί να έχεις τα καλύτερα πιάτα, αλλά αν ο χώρος σου δεν μιλάει στη διάθεση του κόσμου, κανείς δεν θα καθίσει.",
   feats=[("Φωτεινά γράμματα","Ονόματα, αρχικά και λέξεις που φωτίζουν τον χώρο και τις φωτογραφίες σας."),("Μπαλόνια","Συνθέσεις μπαλονιών στα χρώματα και στο θέμα της εκδήλωσης."),("Λουλούδια","Floral λεπτομέρειες για τραπέζια, εισόδους και γωνιές φωτογράφισης."),("Θεματικά setups","Ολοκληρωμένα σκηνικά για βαπτίσεις, γενέθλια και πάρτι με συγκεκριμένο θέμα."),("Διακοσμητικός φωτισμός","Φως που αναδεικνύει τη διακόσμηση και δημιουργεί ατμόσφαιρα."),("Ενιαία αισθητική","Διακόσμηση, ήχος και φως σχεδιασμένα μαζί από την ίδια ομάδα.")],
   faq=[("Μπορούμε να διαλέξουμε θέμα και χρώματα;","Ναι, και το ενθαρρύνουμε. Μας λέτε την ιδέα σας ή μας δείχνετε φωτογραφίες που σας αρέσουν και εμείς προτείνουμε πώς θα γίνει πραγματικότητα στον δικό σας χώρο."),("Αναλαμβάνετε διακόσμηση χωρίς ήχο;","Ναι. Η διακόσμηση είναι αυτόνομη υπηρεσία, αν και ο συνδυασμός με ήχο και φωτισμό δίνει το πιο ολοκληρωμένο αποτέλεσμα."),("Πότε γίνεται το στήσιμο;","Πριν την έναρξη της εκδήλωσης, σε συνεννόηση με τον χώρο, ώστε όλα να είναι έτοιμα όταν φτάσουν οι πρώτοι καλεσμένοι.")]),
@@ -639,6 +645,10 @@ PHOTOS = {
     "kyklos-disco": "Καλεσμένοι χορεύουν σε κύκλο στον κήπο, κάτω από disco ball και φωτορυθμικά σε truss",
     "kardia-fotini": "Φωτεινή αψίδα σε σχήμα καρδιάς με λαμπάκια σε υπαίθρια δεξίωση",
     "just-married-grammata": "Φωτεινά γράμματα «Just Married» μπροστά στο τραπέζι των νεόνυμφων",
+    "arxika-kardia": "Φωτεινά γράμματα με τα αρχικά του ζευγαριού και φωτεινή καρδιά σε κήπο, μπροστά σε κουρτίνα από φωτάκια",
+    "arxika-kardia-konta": "Φωτεινά αρχικά και καρδιά στη σειρά, με τη φωτεινή αψίδα στο βάθος",
+    "just-married-protos-xoros": "Πρώτος χορός κάτω από disco ball, δίπλα στα φωτεινά γράμματα «Just Married»",
+    "just-married-agkalia": "Οι νεόνυμφοι χορεύουν αγκαλιά μπροστά στα φωτεινά γράμματα «Just Married»",
     "skala-love": "Ξύλινα κουτιά, δαντέλα και πινακίδα LOVE στα σκαλιά του χώρου",
     "karotsaki-efxon": "Λευκό ξύλινο καροτσάκι με δαντέλα και κουφέτα σε στολισμένο τραπέζι",
     "trapezi-iliotropia": "Τραπέζι με ηλιοτρόπια, κεριά και λευκά λουλούδια",
@@ -704,7 +714,7 @@ PAGE_PHOTOS = {  # photo strip under the text of a page
     "paidiko-parti": ["paidiko-kipos", "trapezi-glykon-kipos", "zografiki-prosopou", "dj-paidiko"],
     "vaftisi": ["vaftisi-iliotropia", "trapezi-iliotropia", "koufeta", "teleti-vivlio"],
     "live-mousiki": ["pompi-nisi", "live-mousikoi-gamos"],
-    "diakosmisi": ["kardia-fotini", "trapezi-iliotropia", "vaftisi-iliotropia", "skala-love", "just-married-grammata", "mr-mrs", "trapezi-gamou-mpomponieres", "kalosorisma-gamou"],
+    "diakosmisi": ["trapezi-iliotropia", "vaftisi-iliotropia", "skala-love", "trapezi-gamou-mpomponieres", "kalosorisma-gamou"],
     "bar": ["potiria-aperitif", "karafa-krasi", "proposi"],
     "catering": ["trapezi-glykon-kipos", "trapezi-thalassa", "karafa-krasi", "potiria-aperitif"],
     "fotografos": ["xeria-ekklisaki", "nyfika-papoutsia", "katarraktis-zevgari", "enaeria-nyfi"],
@@ -712,7 +722,7 @@ PAGE_PHOTOS = {  # photo strip under the text of a page
     "ekdiloseis-syllogon-sxoleion": ["sxoleio-dj-gymnastirio", "sxoleio-xristougenna"],
     "gender-reveal": ["gender-reveal-mov", "gender-reveal-mpaloni"],
 }
-STRIP_WIDE = {"outdoor-party": {"xoros-kipos-disco", "kyklos-disco"}, "diakosmisi": {"just-married-grammata", "mr-mrs", "trapezi-gamou-mpomponieres", "kalosorisma-gamou"}, "gamos": {"katarraktis-silouet", "dj-aithousa-tourta"}, "parti": {"parea-pista", "xoros-kipos-disco"}}  # landscape photos over two columns, so the rows stay complete
+STRIP_WIDE = {"outdoor-party": {"xoros-kipos-disco", "kyklos-disco"}, "diakosmisi": {"trapezi-iliotropia", "trapezi-gamou-mpomponieres", "kalosorisma-gamou"}, "gamos": {"katarraktis-silouet", "dj-aithousa-tourta"}, "parti": {"parea-pista", "xoros-kipos-disco"}}  # landscape photos over two columns, so the rows stay complete
 def photo_strip(slug, h="Από τις εκδηλώσεις μας"):
     ns = PAGE_PHOTOS.get(slug)
     if not ns: return ""
