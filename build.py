@@ -466,8 +466,9 @@ def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots
     if petrol: body = body.replace(PULSE, PETROL_DIVIDER)
     # Pages with a text-only header (.phero: packages, safety, portfolio, contact, booking, privacy, 404) get the same header as
     # the service pages, with the new logo in the place of the photo (Kostas 2026-12-14: one header style on every page).
-    # A page with its own photo (img/<page>.jpg, e.g. paketa, asfaleia, portfolio) shows it there instead of the logo.
+    # A page with its own photo (img/<page>.jpg, e.g. portfolio) shows it there instead of the logo, unless it is in TAG_LOGO_PAGES.
     if petrol: body = PHERO_RE.sub(lambda m: f'<section class="hero sub"><div class="slides">{hero_fig(fn[:-5], None)}</div><div class="shade"></div>\n<div class="in">{m.group(1)}</div></section>', body, count=1)
+    if petrol and fn[:-5] in TAG_LOGO_PAGES: head += TAG_LOGO_CSS
     fonts = '<link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>\n' if petrol else FONT_PRELOAD
     css = f'<link rel="stylesheet" href="{ver("css/style.css")}">' + (f'<link rel="stylesheet" href="{ver("css/petrol.css")}">' if petrol else "")
     doc = f'''<!doctype html>
@@ -717,6 +718,8 @@ def ideal_html(s):
     if not s.get("ideal"): return ""
     return '<ul class="feat" style="margin-bottom:32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))">' + "".join(f"<li><b>{b}</b><span>{t}</span></li>" for b, t in s["ideal"]) + '</ul>'
 
+# Pages whose header shows the logo with the tagline instead of a photo (Kostas 2026-12-29), even if img/<page>.jpg exists.
+TAG_LOGO_PAGES = {"kratisi", "kratisi2", "asfaleia", "epikoinonia", "paketa"}
 # On phones the taller logo with the tagline gets more height, so it stays as wide (and the tagline as readable) as the plain one.
 TAG_LOGO_CSS = "<style>@media(max-width:900px){html.petrol .hero.sub .slide.pbrand.tag img{height:76%}}</style>\n"
 def sections_html(s):
@@ -735,8 +738,8 @@ def hero_fig(slug, alt):
     """The hero picture of a page: img/<slug>.jpg (+ .webp, -m.webp). Replace the file to change the photo.
     Pages without a photo of their own (no file, or still a copy of the old logo banner) show the new logo instead."""
     logo = f'<figure class="slide on pbrand"><img src="{ver("img/brand/logo-stacked.svg")}" width="476" height="267" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" fetchpriority="high"></figure>'
-    if slug in ("kratisi", "kratisi2"):  # booking: logo with the tagline
-        logo = f'<figure class="slide on pbrand tag"><img src="{ver("img/brand/logo-stacked-tagline.svg")}" width="476" height="327" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events. Styled to wow, tuned to move" fetchpriority="high"></figure>'
+    if slug in TAG_LOGO_PAGES:
+        return f'<figure class="slide on pbrand tag"><img src="{ver("img/brand/logo-stacked-tagline.svg")}" width="476" height="327" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events. Styled to wow, tuned to move" fetchpriority="high"></figure>'
     d = os.path.dirname(os.path.abspath(__file__))
     if not os.path.exists(os.path.join(d, f"img/{slug}.jpg")) or _same_file(f"img/{slug}.jpg", "img/hero-banner.jpg"): return logo
     a = esc(alt or HERO_ALT.get(slug) or "")
@@ -1095,7 +1098,7 @@ def build():
 </form></div></section>'''
     page("kratisi.html","Κράτηση Online για DJ, Ήχο & Διακόσμηση Εκδήλωσης | Ηχοδιακόσμηση",
          "Κλείστε online την ημερομηνία της εκδήλωσής σας. Συμπληρώστε χώρο, ώρες, πακέτο και υπηρεσίες και θα σας καλέσουμε για επιβεβαίωση. Αθήνα και όλη η Αττική.",
-         body, [BUSINESS, crumbs_ld(cr)], "kratisi", head=TAG_LOGO_CSS)
+         body, [BUSINESS, crumbs_ld(cr)], "kratisi")
 
     # BOOKING, TEST VARIATION (kratisi2.html): same page, but the form is Kostas's Data Master widget (<dm-contact>), whose
     # fields are edited in the Data Master form builder. Out of nav and sitemap, noindex, canonical to kratisi.html. kratisi.html is untouched.
@@ -1109,7 +1112,7 @@ def build():
 </div></section>'''
     page("kratisi2.html","Δοκιμή: Κράτηση Online (Data Master) | Ηχοδιακόσμηση",
          "Δοκιμαστική σελίδα κράτησης με τη φόρμα Data Master.",
-         body2, [BUSINESS, crumbs_ld(cr)], "kratisi", canon_fn="kratisi.html", robots="noindex", sitemap=False, head=TAG_LOGO_CSS,
+         body2, [BUSINESS, crumbs_ld(cr)], "kratisi", canon_fn="kratisi.html", robots="noindex", sitemap=False,
          extra='<script src="https://booking.datamaster.gr/widget/v1/widget.js" defer></script>')
 
     # PRIVACY
