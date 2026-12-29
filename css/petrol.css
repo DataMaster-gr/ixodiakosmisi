@@ -106,6 +106,19 @@ html.petrol dm-contact .dmc-button,html.petrol dm-contact .dmc-link{border-radiu
 html.petrol .filters button{border-radius:999px}
 @media(min-width:901px){html.petrol .hero.sub .slides:has(.pbrand){-webkit-mask-image:none;mask-image:none}html.petrol .hero.sub .slide.pbrand img{right:8%;width:min(58%,480px)}}
 @media(max-width:900px){html.petrol .hero.sub .slide.pbrand img{height:62%;top:50%}}
+/* Header with the logo + tagline (booking, contact, safety, packages): same logo size and place as on the home page (.i2-slot),
+   so its right edge lines up with the call button of the navbar (Kostas 2026-12-29). */
+@media(min-width:901px){
+  html.petrol .hero.sub .slides:has(.pbrand.tag){width:100%}
+  html.petrol .hero.sub:has(.pbrand.tag) .lead{max-width:min(50ch,(100% - 5vw) * .55)}
+  html.petrol .hero.sub .slide.pbrand.tag img{right:max(5%,(100% - var(--max)) / 2);width:calc((min(90%,var(--max)) - 5%) * .45)}
+}
+@media(max-width:900px){
+  html.petrol .hero.sub .slides:has(.pbrand.tag){aspect-ratio:auto}
+  html.petrol .hero.sub .slide.pbrand.tag{position:relative}
+  html.petrol .hero.sub .slide.pbrand.tag img{position:static;transform:none;display:block;width:min(86vw,400px);height:auto;margin:20px auto 0}
+}
+@media(max-height:500px) and (orientation:landscape){html.petrol .hero.sub .slide.pbrand.tag img{height:calc(50svh - 24px);width:auto;margin-top:12px}}
 
 /* Logo intro (test page index-intro.html, Kostas 2026-12-15): the light of the cardiogram draws the logo. SVG = img/brand/logo-intro.svg
    (generator img/brand/source/intro.py); per-part start times sit in --t. The page adds "run" to start it; without "run"

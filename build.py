@@ -468,7 +468,6 @@ def page(fn, title, desc, body, ld=(), cur=None, extra="", canon_fn=None, robots
     # the service pages, with the new logo in the place of the photo (Kostas 2026-12-14: one header style on every page).
     # A page with its own photo (img/<page>.jpg, e.g. portfolio) shows it there instead of the logo, unless it is in TAG_LOGO_PAGES.
     if petrol: body = PHERO_RE.sub(lambda m: f'<section class="hero sub"><div class="slides">{hero_fig(fn[:-5], None)}</div><div class="shade"></div>\n<div class="in">{m.group(1)}</div></section>', body, count=1)
-    if petrol and fn[:-5] in TAG_LOGO_PAGES: head += TAG_LOGO_CSS
     fonts = '<link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>\n' if petrol else FONT_PRELOAD
     css = f'<link rel="stylesheet" href="{ver("css/style.css")}">' + (f'<link rel="stylesheet" href="{ver("css/petrol.css")}">' if petrol else "")
     doc = f'''<!doctype html>
@@ -728,8 +727,7 @@ def ideal_html(s):
 
 # Pages whose header shows the logo with the tagline instead of a photo (Kostas 2026-12-29), even if img/<page>.jpg exists.
 TAG_LOGO_PAGES = {"kratisi", "kratisi2", "asfaleia", "epikoinonia", "paketa"}
-# On phones the taller logo with the tagline gets more height, so it stays as wide (and the tagline as readable) as the plain one.
-TAG_LOGO_CSS = "<style>@media(max-width:900px){html.petrol .hero.sub .slide.pbrand.tag img{height:76%}}</style>\n"
+# Its size and position are the home page's: ".pbrand.tag" in css/petrol.css.
 def fx_photos(names):
     """Photos of one service, uncropped: photos in a row share the same height (flex-grow = aspect ratio)."""
     figs = ""
