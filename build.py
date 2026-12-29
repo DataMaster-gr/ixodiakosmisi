@@ -168,6 +168,14 @@ SERVICES = [
 <p>Ταιριάζουν ιδιαίτερα στον πρώτο χορό ενός <a href="gamos.html">γάμου</a>, στην τούρτα μιας <a href="vaftisi.html">βάφτισης</a> και στη μεγάλη στιγμή ενός <a href="gender-reveal.html">gender reveal</a>. Για υπαίθριες εκδηλώσεις και ένα φινάλε ψηλά στον ουρανό, δείτε τα <a href="enaeria-pyrotexnimata.html">εναέρια πυροτεχνήματα</a>.</p>
 <h2>Ξηρός πάγος και χαμηλός καπνός</h2><p>Χαρίστε μια παραμυθένια αίσθηση στον πρώτο σας χορό, δημιουργώντας το εντυπωσιακό εφέ «χορός στα σύννεφα». Χρησιμοποιούμε επαγγελματικές μηχανές ξηρού πάγου που παράγουν πυκνό, λευκό καπνό χαμηλού ύψους — άοσμο, ακίνδυνο και ιδανικό για μοναδικές φωτογραφίες και βίντεο, χωρίς να αφήνει υπολείμματα στον χώρο.</p>""",
   rel=["enaeria-pyrotexnimata","fotismos","dj-ixitiki-kalypsi"],
+  sections=[
+   dict(h="Συντριβάνια δαπέδου για κάθε μεγάλη στιγμή",
+    p="Τα συντριβάνια ψυχρής φλόγας τοποθετούνται στο έδαφος, δεξιά και αριστερά από το ζευγάρι ή γύρω από την πίστα, και ανάβουν την ώρα που πρέπει.",
+    items=[("Η είσοδος του ζευγαριού","Δύο σειρές από συντριβάνια σχηματίζουν έναν φωτεινό διάδρομο στην είσοδο του χώρου. Το ζευγάρι περνά ανάμεσά τους ή στέκεται κάτω από μια φωτεινή αψίδα, και η δεξίωση ξεκινά με την πιο εντυπωσιακή εικόνα.",["zevgari-sintrivania", "kardia-sintrivania"]),
+     ("Ο πρώτος χορός","Τα συντριβάνια στήνονται περιμετρικά στην πίστα και πλαισιώνουν το ζευγάρι σε όλη τη διάρκεια της κορύφωσης του τραγουδιού, για φωτογραφίες και βίντεο γεμάτα λάμψη.",["protos-xoros-spinthires", "protos-xoros-exo-spinthires", "protos-xoros-spinthires-2", "spitha-protos-xoros"]),
+     ("Μαζί με τον φωτισμό και τη διακόσμηση","Οι σπίθες δένουν με τα φωτορυθμικά, την disco ball και τα <a href=\"diakosmisi.html\">φωτεινά γράμματα</a>, ώστε όλη η πίστα να γίνεται ένα ενιαίο σκηνικό.",["just-married-sintrivania", "spinthires-aspromavro"]),
+     ("Λάμψη και από την παρέα","Στις ευχές και στο φινάλε, οι σπίθες περνούν στα χέρια των καλεσμένων και όλη η παρέα γίνεται μέρος της εικόνας.",["vegalika-kalesmenoi", "fiales-vegalika"])]),
+  ],
   feats=[("Νόμιμες προϋποθέσεις","Τηρούμε όλο το απαιτούμενο πλαίσιο για κάθε χρήση."),("Επαγγελματικό αποτέλεσμα","Εφέ σχεδιασμένα για τη συγκεκριμένη στιγμή και τον συγκεκριμένο χώρο."),("Εμπειρίες χωρίς ρίσκο","Αποστάσεις ασφαλείας και έλεγχος χώρου πριν από κάθε χρήση."),("Συγχρονισμός με ήχο και φως","Το εφέ ξεκινά ακριβώς στη νότα που πρέπει.")],
   faq=[("Μπορούν να χρησιμοποιηθούν σε κάθε χώρο;","Η καταλληλότητα εξαρτάται από τον χώρο και τους κανόνες του. Ελέγχουμε μαζί σας και με τον χώρο της εκδήλωσης όλες τις προϋποθέσεις πριν επιβεβαιώσουμε."),("Σε ποιες στιγμές ταιριάζουν;","Συνήθως στον πρώτο χορό, στην είσοδο, στην τούρτα, σε gender reveal και σε εορταστικά φινάλε. Σας προτείνουμε τι ταιριάζει στη δική σας εκδήλωση.")]),
  dict(slug="enaeria-pyrotexnimata", icon="fire", name="Εναέρια πυροτεχνήματα", short="Υπαίθρια show πυροτεχνημάτων στον ουρανό, για το μεγάλο φινάλε της βραδιάς.",
@@ -657,6 +665,12 @@ PHOTOS = {
     "fouskes-kapnou-pista": "Καλεσμένοι χορεύουν ανάμεσα σε λευκές φούσκες καπνού, κάτω από disco ball",
     "fouskes-kapnou-parea": "Μπουρμπουλήθρες πάνω από την πίστα, δίπλα στα φωτεινά γράμματα Just Married",
     "kefi-disco-magenta": "Γεμάτη πίστα με disco ball και φούξια δέσμη φωτός πάνω από τους καλεσμένους",
+    # 2026-12-29: page «Πυροτεχνήματα εδάφους», folder «συντριβανια επιδαπεδια χωρου εισοδου» (faces blurred)
+    "kardia-sintrivania": "Νεόνυμφοι κάτω από φωτεινή αψίδα σε σχήμα καρδιάς, ανάμεσα σε τέσσερα συντριβάνια ψυχρής φλόγας",
+    "just-married-sintrivania": "Η νύφη στην πίστα ανάμεσα σε δύο συντριβάνια ψυχρής φλόγας, με φωτεινά γράμματα Just Married και disco ball",
+    "spitha-protos-xoros": "Κοντινό σε σπίθα από συντριβάνι ψυχρής φλόγας, με το ζευγάρι να χορεύει θολό στο φόντο",
+    "vegalika-kalesmenoi": "Το ζευγάρι φιλιέται ανάμεσα σε καλεσμένους που κρατούν αναμμένα βεγγαλικά",
+    "fiales-vegalika": "Φιάλες σαμπάνιας με αναμμένα βεγγαλικά ψηλά στα χέρια της παρέας",
     "trapezi-thalassa": "Στρωμένο τραπέζι με μπλε πετσέτες δίπλα στη θάλασσα",
 }
 try:
@@ -682,7 +696,7 @@ def photo(n, sizes=GAL_SIZES, alt=None, wide_px=None):
             f'<img src="{ver(f"img/photos/{n}.jpg")}"{dim} alt="{esc(alt or PHOTOS[n])}" loading="lazy" decoding="async"{f' style="object-position:{PHOTO_FOCUS[n]}"' if n in PHOTO_FOCUS else ""}></picture>')
 PAGE_PHOTOS = {  # photo strip under the text of a page
     "dj-ixitiki-kalypsi": ["dj-rane-taverna", "dj-aithousa-tourta", "kefi-disco-kitrino", "pista-disco"],
-    "pyrotexnimata": ["protos-xoros-exo-spinthires", "spinthires-aspromavro", "katarraktis-zevgari", "xiros-pagos-aithousa"],
+    "pyrotexnimata": ["protos-xoros-aithousa-truss", "protos-xoros-4-sintrivania", "katarraktis-zevgari", "xiros-pagos-aithousa"],
     "enaeria-pyrotexnimata": ["enaeria-zevgari", "enaeria-mple", "enaeria-agkalia"],
     "gamos": ["katarraktis-silouet", "dj-aithousa-tourta", "kyklos-gamos-disco", "sikoma-gampros", "nyfi-xoros-nyxta", "anthodesmi-roz"],
     "parti": ["parea-pista", "xoros-kipos-disco", "parti-vila", "parti-vila-mesa", "dj-taratsa-akropoli", "pista-kokkini"],
