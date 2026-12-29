@@ -139,20 +139,20 @@ SERVICES = [
   sections=[
    dict(h="Υπηρεσίες επαγγελματικού φωτισμού",
     p="Αναλαμβάνουμε την πλήρη φωτιστική κάλυψη και την οπτική αναβάθμιση της εκδήλωσής σας, προσαρμόζοντας τον εξοπλισμό μας στις απαιτήσεις κάθε χώρου και περίστασης.",
-    items=[("Ατμοσφαιρικός & αρχιτεκτονικός φωτισμός (Uplighting)","Μεταμορφώνουμε την αισθητική της αίθουσας ή του εξωτερικού χώρου χρησιμοποιώντας προβολείς LED PAR και Blacklight (UV). «Ντύνουμε» αρχιτεκτονικά στοιχεία, τοίχους και δέντρα με σταθερά ή εναλλασσόμενα χρώματα που ταιριάζουν απόλυτα στο θέμα της εκδήλωσής σας."),
-     ("Laser & Disco Ball Show","Φέρνουμε την απόλυτη αίσθηση πάρτι και ρετρό-μοντέρνας διασκέδασης στην πίστα, συνδυάζοντας εντυπωσιακές δέσμες Laser με περιστρεφόμενες ντισκομπάλες (Mirror & LED Balls) που γεμίζουν τον χώρο με χιλιάδες φωτεινές αντανακλάσεις."),
-     ("Φωτορυθμικά (LED Lighting)","Δίνουμε ζωντάνια στον χώρο του πάρτι με σύγχρονες φωτιστικές μπάρες και moonflowers που προβάλλουν κινούμενα μοτίβα, συγχρονισμένα απόλυτα με τον ρυθμό της μουσικής."),
-     ("Κινούμενες κεφαλές (Moving Heads)","Δημιουργούμε δυναμικές, κινούμενες δέσμες φωτός και εναλλαγές χρωμάτων, καλύπτοντας μεγάλους χώρους και δίνοντας συναυλιακή αίσθηση στην πίστα χορού."),
+    items=[("Ατμοσφαιρικός & αρχιτεκτονικός φωτισμός (Uplighting)","Μεταμορφώνουμε την αισθητική της αίθουσας ή του εξωτερικού χώρου χρησιμοποιώντας προβολείς LED PAR και Blacklight (UV). «Ντύνουμε» αρχιτεκτονικά στοιχεία, τοίχους και δέντρα με σταθερά ή εναλλασσόμενα χρώματα που ταιριάζουν απόλυτα στο θέμα της εκδήλωσής σας.",["anthodesmi-mov", "led-tavani-anthodesmi"]),
+     ("Laser & Disco Ball Show","Φέρνουμε την απόλυτη αίσθηση πάρτι και ρετρό-μοντέρνας διασκέδασης στην πίστα, συνδυάζοντας εντυπωσιακές δέσμες Laser με περιστρεφόμενες ντισκομπάλες (Mirror & LED Balls) που γεμίζουν τον χώρο με χιλιάδες φωτεινές αντανακλάσεις.",["pista-disco", "kyklos-disco"]),
+     ("Φωτορυθμικά (LED Lighting)","Δίνουμε ζωντάνια στον χώρο του πάρτι με σύγχρονες φωτιστικές μπάρες και moonflowers που προβάλλουν κινούμενα μοτίβα, συγχρονισμένα απόλυτα με τον ρυθμό της μουσικής.",["kefi-disco-kitrino", "kefi-disco-magenta"]),
+     ("Κινούμενες κεφαλές (Moving Heads)","Δημιουργούμε δυναμικές, κινούμενες δέσμες φωτός και εναλλαγές χρωμάτων, καλύπτοντας μεγάλους χώρους και δίνοντας συναυλιακή αίσθηση στην πίστα χορού.",["nyfi-konsola", "kefi-disco-mov"]),
      ("Επαγγελματικός έλεγχος & συγχρονισμός (DMX)","Όλος ο εξοπλισμός ελέγχεται κεντρικά μέσω κονσολών και λογισμικού DMX512 από εξειδικευμένο τεχνικό, εξασφαλίζοντας απόλυτη αρμονία σε κινήσεις και χρώματα καθ' όλη τη διάρκεια της εκδήλωσης."),
      ("Για εσωτερικούς & εξωτερικούς χώρους","Ο εξοπλισμός προσαρμόζεται σε κάθε χώρο, με πιστοποιημένα αδιάβροχα φωτιστικά όπου απαιτείται, και καλύπτει τις ενεργειακές ανάγκες του χώρου με ασφάλεια.")]),
    dict(h="Υπηρεσίες ειδικών εφέ (Special Effects)",
     p="Δημιουργήστε μοναδικές, κινηματογραφικές στιγμές που θα μείνουν αξέχαστες στους καλεσμένους σας και θα απογειώσουν τις φωτογραφίες, τα βίντεο και τον φωτισμό της εκδήλωσής σας.",
-    items=[("Κλασικός καπνός & ομίχλη (Fog & Haze)","Ατμοσφαιρικός καπνός που γεμίζει διακριτικά ή δυναμικά τον χώρο. Είναι απαραίτητος για να αναδείξει στον αέρα τις δέσμες από τα Laser και τις κινούμενες κεφαλές, δίνοντας συναυλιακή και club αίσθηση στην πίστα χορού."),
-     ("Χαμηλός καπνός / ξηρός πάγος (Dry Ice / Low Fog)","Δημιουργούμε ένα πυκνό, λευκό σύννεφο που αγκαλιάζει χαμηλά το πάτωμα, προσφέροντας την αίσθηση ότι «χορεύετε στα σύννεφα». Ιδανικό για τον πρώτο χορό του ζευγαριού ή την είσοδο, χωρίς να ανεβαίνει ψηλά και να ενοχλεί τους καλεσμένους."),
-     ("Φούσκες καπνού (Smoke Bubbles)","Ένα εντυπωσιακό και πρωτότυπο εφέ που συνδυάζει σαπουνόφουσκες γεμάτες με λευκό καπνό. Όταν οι φούσκες σπάνε στον αέρα ή στο άγγιγμα, απελευθερώνουν μικρά σύννεφα καπνού, προσφέροντας ένα μαγικό θέαμα για μικρούς και μεγάλους."),
+    items=[("Κλασικός καπνός & ομίχλη (Fog & Haze)","Ατμοσφαιρικός καπνός που γεμίζει διακριτικά ή δυναμικά τον χώρο. Είναι απαραίτητος για να αναδείξει στον αέρα τις δέσμες από τα Laser και τις κινούμενες κεφαλές, δίνοντας συναυλιακή και club αίσθηση στην πίστα χορού.",["nyfi-plati-disco", "nyfi-omixli"]),
+     ("Χαμηλός καπνός / ξηρός πάγος (Dry Ice / Low Fog)","Δημιουργούμε ένα πυκνό, λευκό σύννεφο που αγκαλιάζει χαμηλά το πάτωμα, προσφέροντας την αίσθηση ότι «χορεύετε στα σύννεφα». Ιδανικό για τον πρώτο χορό του ζευγαριού ή την είσοδο, χωρίς να ανεβαίνει ψηλά και να ενοχλεί τους καλεσμένους.",["xiros-pagos-aithousa-hd", "xiros-pagos-agkalia", "xiros-pagos-sikoma", "xiros-pagos-sikoma-2"]),
+     ("Φούσκες καπνού (Smoke Bubbles)","Ένα εντυπωσιακό και πρωτότυπο εφέ που συνδυάζει σαπουνόφουσκες γεμάτες με λευκό καπνό. Όταν οι φούσκες σπάνε στον αέρα ή στο άγγιγμα, απελευθερώνουν μικρά σύννεφα καπνού, προσφέροντας ένα μαγικό θέαμα για μικρούς και μεγάλους.",["fouskes-kapnou-nyfi", "fouskes-kapnou-pista", "fouskes-kapnou-nyfi-2", "fouskes-kapnou-parea"]),
      ("Μπουρμπουλήθρες (Bubble Show)","Γεμίζουμε τον χώρο με χιλιάδες ανάλαφρες, ιριδίζουσες σαπουνόφουσκες με επαγγελματικές μηχανές υψηλής απόδοσης. Αποτελεί την τέλεια επιλογή για βαπτίσεις, παιδικά πάρτι, εξωτερικούς χώρους και ρομαντικές εξόδους από την εκκλησία.")],
     note="Για εφέ καπνού σε κλειστές αίθουσες χρειάζεται συνεννόηση με τον υπεύθυνο του χώρου, λόγω των ανιχνευτών πυρασφάλειας."),
-   dict(h="Ο απόλυτος συνδυασμός: όταν το φως συναντά τα εφέ",
+   dict(h="Ο απόλυτος συνδυασμός: όταν το φως συναντά τα εφέ", photo="xiros-pagos-sintrivania",
     p="""Ο επαγγελματικός φωτισμός και τα ειδικά εφέ δεν λειτουργούν απλώς παράλληλα, αλληλοσυμπληρώνονται και απογειώνουν το ένα το άλλο. Ο καπνός και η ομίχλη ζωντανεύουν στον αέρα τις δέσμες από τα Laser και τις κινούμενες κεφαλές, ενώ ο ατμοσφαιρικός φωτισμός «ντύνει» με χρώμα τον χαμηλό καπνό, τις μπουρμπουλήθρες και τις φούσκες, δημιουργώντας ένα ενιαίο, κινηματογραφικό θέαμα.</p><p>Μαζί, συνθέτουν το τέλειο οπτικό αποτέλεσμα, μετατρέποντας κάθε στιγμή της εκδήλωσής σας σε μια αξέχαστη εμπειρία για εσάς και τους καλεσμένους σας."""),
   ],
   feats=[("Φωτορυθμικά πίστας","Φως που ακολουθεί τον ρυθμό και ξεσηκώνει την πίστα."),("Ατμοσφαιρικός φωτισμός","Χρώμα και ένταση προσαρμοσμένα σε κάθε φάση της εκδήλωσης."),("Φως για τις μεγάλες στιγμές","Είσοδος, πρώτος χορός, τούρτα, reveal: η στιγμή στο κέντρο της προσοχής."),("Συντονισμός με τη μουσική","Ήχος και φως από την ίδια ομάδα, σε απόλυτο συγχρονισμό."),("Ασφαλής τοποθέτηση","Σταθερές βάσεις και καλώδια που δεν φαίνονται και δεν ενοχλούν.")],
@@ -649,6 +649,15 @@ PHOTOS = {
     "gender-reveal-mov": "Το ζευγάρι με το μπαλόνι «Boy? Girl?» κάτω από αψίδα μπαλονιών, με μοβ φωτισμό",
     "sxoleio-dj-gymnastirio": "Γιορτή σχολείου σε γεμάτο γυμναστήριο, πίσω από το laptop και την κονσόλα του DJ",
     "sxoleio-xristougenna": "Χριστουγεννιάτικη γιορτή σχολείου με τον Άγιο Βασίλη, δέντρο και κονσόλα DJ στη σκηνή",
+    # 2026-12-29: page «Φωτισμός & εφέ» (faces blurred)
+    "xiros-pagos-sintrivania": "Πρώτος χορός σε αίθουσα πάνω σε χαμηλό λευκό καπνό, ανάμεσα σε δύο συντριβάνια ψυχρής φλόγας",
+    "xiros-pagos-sikoma-2": "Ο γαμπρός σηκώνει τη νύφη ψηλά πάνω από τον χαμηλό καπνό ξηρού πάγου",
+    "xiros-pagos-aithousa-hd": "Πρώτος χορός σε αίθουσα δεξίωσης, με τον καπνό ξηρού πάγου να καλύπτει όλη την πίστα",
+    "fouskes-kapnou-nyfi": "Η νύφη με το χέρι ψηλά μέσα σε φούσκες καπνού, με μπλε φωτισμό και φωτεινά γράμματα",
+    "fouskes-kapnou-nyfi-2": "Φούσκες καπνού σκάνε γύρω από τη νύφη και αφήνουν μικρά σύννεφα",
+    "fouskes-kapnou-pista": "Καλεσμένοι χορεύουν ανάμεσα σε λευκές φούσκες καπνού, κάτω από disco ball",
+    "fouskes-kapnou-parea": "Φούσκες καπνού πάνω από την πίστα, δίπλα στα φωτεινά γράμματα Just Married",
+    "kefi-disco-magenta": "Γεμάτη πίστα με disco ball και φούξια δέσμη φωτός πάνω από τους καλεσμένους",
     "trapezi-thalassa": "Στρωμένο τραπέζι με μπλε πετσέτες δίπλα στη θάλασσα",
 }
 try:
@@ -674,7 +683,6 @@ def photo(n, sizes=GAL_SIZES, alt=None, wide_px=None):
             f'<img src="{ver(f"img/photos/{n}.jpg")}"{dim} alt="{esc(alt or PHOTOS[n])}" loading="lazy" decoding="async"{f' style="object-position:{PHOTO_FOCUS[n]}"' if n in PHOTO_FOCUS else ""}></picture>')
 PAGE_PHOTOS = {  # photo strip under the text of a page
     "dj-ixitiki-kalypsi": ["dj-rane-taverna", "dj-aithousa-tourta", "kefi-disco-kitrino", "pista-disco"],
-    "fotismos": ["anthodesmi-mov", "pista-disco", "nyfi-omixli", "parti-vila-mesa"],
     "pyrotexnimata": ["protos-xoros-exo-spinthires", "spinthires-aspromavro", "katarraktis-zevgari", "xiros-pagos-aithousa"],
     "enaeria-pyrotexnimata": ["enaeria-zevgari", "enaeria-mple", "enaeria-agkalia"],
     "gamos": ["katarraktis-silouet", "dj-aithousa-tourta", "kyklos-gamos-disco", "sikoma-gampros", "nyfi-xoros-nyxta", "anthodesmi-roz"],
@@ -722,14 +730,28 @@ def ideal_html(s):
 TAG_LOGO_PAGES = {"kratisi", "kratisi2", "asfaleia", "epikoinonia", "paketa"}
 # On phones the taller logo with the tagline gets more height, so it stays as wide (and the tagline as readable) as the plain one.
 TAG_LOGO_CSS = "<style>@media(max-width:900px){html.petrol .hero.sub .slide.pbrand.tag img{height:76%}}</style>\n"
+def fx_photos(names):
+    """Photos of one service, uncropped: photos in a row share the same height (flex-grow = aspect ratio)."""
+    figs = ""
+    for n in names:
+        w, h = img_wh(f"img/photos/{n}.jpg") or (3, 2)
+        land = w > h
+        figs += f'<figure{" class=land" if land else ""} style="--ar:{w/h:.3f}">{photo(n, "(max-width:640px) 100vw, 50vw" if land else "(max-width:640px) 50vw, 33vw")}</figure>'
+    n_land = sum(1 for n in names if (lambda d: d[0] > d[1])(img_wh(f"img/photos/{n}.jpg") or (3, 2)))
+    return f'<div class="fxg{" first" if n_land == 1 and len(names) > 2 else ""}{" pairs" if n_land > 2 else ""}{" mix" if n_land == 1 and len(names) == 2 else ""}">{figs}</div>'
 def sections_html(s):
     # optional extra sections of a service page (e.g. fotismos): heading, intro, list of services, small note
     out = ""
     for x in s.get("sections", []):
         if x.get("items"):
-            items = '<ul class="feat" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))">' + "".join(f"<li><b>{b}</b><span>{t}</span></li>" for b, t in x["items"]) + "</ul>"
+            # items with photos become rows (text beside its own photos), the rest stay a plain list under them
+            rows = "".join(f'<div class="fx"><div><h3>{i[0]}</h3><p>{i[1]}</p></div>{fx_photos(i[2])}</div>' for i in x["items"] if len(i) > 2)
+            rest = [i for i in x["items"] if len(i) == 2]
+            items = rows + '<ul class="feat" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))">' + "".join(f"<li><b>{b}</b><span>{t}</span></li>" for b, t in rest) + "</ul>"
             note = f'<p class="mute" style="margin-top:24px">{x["note"]}</p>' if x.get("note") else ""
             out += f'<section class="band"><div class="wrap"><div class="head"><h2>{x["h"]}</h2><p>{x["p"]}</p></div>{items}{note}</div></section>\n'
+        elif x.get("photo"):
+            out += f'<section class="band"><div class="wrap two">{fx_photos([x["photo"]])}<div class="prose"><h2 style="margin-top:0">{x["h"]}</h2><p>{x["p"]}</p><p><a href="portfolio.html">Δείτε όλες τις δουλειές μας →</a></p></div></div></section>\n'
         else:
             out += f'<section class="band"><div class="wrap two" style="align-items:start"><h2 style="margin:0">{x["h"]}</h2><div class="prose"><p style="margin-top:0">{x["p"]}</p></div></div></section>\n'
     return out
