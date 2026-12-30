@@ -555,7 +555,7 @@ HERO_ALT = {
     "diakosmisi": "Αίθουσα δεξίωσης με καμάρες LED, disco ball και φωτορυθμικά την ώρα της ανθοδέσμης",
     "fotismos": "Η νύφη χορεύει με τους καλεσμένους σε πίστα με φωτισμό LED και χρωματιστά φώτα",
     "parti": "Οι φίλοι σηκώνουν τον γαμπρό στους ώμους σε βραδινό πάρτι κάτω από φωτάκια",
-    "genethlia": "Παρέα χορεύει με τα χέρια ψηλά ανάμεσα σε μπαλόνια και κομφετί",
+    "genethlia": "Στήσιμο DJ με ηχεία, κονσόλα και φωτιστικά σε βεράντα με θέα την πόλη",
     "vaftisi": "Συντριβάνια ψυχρής φλόγας στην πίστα αίθουσας, με το σταντ του DJ στο πλάι",
     "ypiresies": "Γεμάτη πίστα σε υπαίθρια δεξίωση, με disco ball, φωτορυθμικά σε truss και μπουρμπουλήθρες",
     "fotografos": "Πρώτος χορός σε αίθουσα δεξίωσης μέσα σε καπνό ξηρού πάγου",
@@ -781,7 +781,7 @@ PAGE_PHOTOS = {  # photo strip under the text of a page
     "enaeria-pyrotexnimata": [["enaeria-ekrixi", "enaeria-polyxroma"], ["enaeria-mple", "enaeria-zevgari", "enaeria-agkalia", "katarraktis-zevgari"]],
     "gamos": ["xeria-ekklisaki", "koufeta", "kalosorisma-gamou", "nyfika-papoutsia"],
     "parti": ["parti-vila", "parti-vila-mesa", "konsola-nyxta"],
-    "genethlia": ["parti-vila-mesa", "xoros-kipos-disco", "proposi"],
+    "genethlia": ["dj-taratsa-akropoli", "parti-vila-mesa", "xoros-kipos-disco", "proposi"],
     "paidiko-parti": ["paidotopos-fota", "paidotopos-mpalonia"],
     "vaftisi": ["trapezi-iliotropia", "vaftisi-iliotropia", "dj-rane-taverna"],
     "etairikes-ekdiloseis": ["proposi", "dj-paidiko"],
@@ -806,10 +806,10 @@ STRIP_WIDE = {}  # {page: {landscape photos over two columns}}, for the strips t
 # Pages with the photos the customer sent (folders "ekdiloseis" and "ypiresies", 2026-12-30): shown uncropped, in one row on computers.
 # A list of lists in PAGE_PHOTOS = several rows.
 STRIP_ALT = {("etairikes-ekdiloseis", "dj-paidiko"): "Κονσόλα DJ με πικάπ και ακουστικά, έτοιμη για εταιρική εκδήλωση"}
-STRIP_FIT = {"gamos", "vaftisi", "paidiko-parti", "etairikes-ekdiloseis", "parti", "gender-reveal",
+STRIP_FIT = {"gamos", "genethlia", "vaftisi", "paidiko-parti", "etairikes-ekdiloseis", "parti", "gender-reveal",
              "dj-ixitiki-kalypsi", "enaeria-pyrotexnimata", "live-mousiki", "diakosmisi", "bar", "catering", "outdoor-party", "animater", "photobooth", "mousika-paixnidia-karaoke", "provoli-projector-othones"}
 # Service pages with a new header photo of the customer (same date): a taller header on very big screens, like the event pages.
-TALL = STRIP_FIT - {"dj-ixitiki-kalypsi"} | {"genethlia", "pyrotexnimata", "fotismos"}
+TALL = STRIP_FIT - {"dj-ixitiki-kalypsi"} | {"pyrotexnimata", "fotismos"}
 def photo_strip(slug, h="Από τις εκδηλώσεις μας"):
     title = h
     ns = PAGE_PHOTOS.get(slug)
@@ -832,7 +832,7 @@ def photo_strip(slug, h="Από τις εκδηλώσεις μας"):
 HERO_FOCUS = {  # object-position of the hero photo where the subject is off-centre
     "pyrotexnimata": "50% 51%", "enaeria-pyrotexnimata": "50% 40%", "gamos": "50% 75%",
     "live-mousiki": "50% 35%", "dj-ixitiki-kalypsi": "50% 60%",
-    "ypiresies": "50% 45%", "genethlia": "50% 35%",
+    "ypiresies": "50% 45%", "genethlia": "50% 78%",
     "fotografos": "70% 50%", "catering": "50% 48%", "mousika-paixnidia-karaoke": "50% 30%",
     "diakosmisi": "50% 85%", "vaftisi": "50% 60%", "paketa": "62% 55%", "portfolio": "40% 62%", "photobooth": "50% 47%", "animater": "55% 45%",
     "provoli-projector-othones": "50% 78%", "etairikes-ekdiloseis": "60% 70%", "fotismos": "50% 30%", "parti": "70% 45%",
