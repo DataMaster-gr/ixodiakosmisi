@@ -455,5 +455,7 @@ dm-contact .dmc-status{color:var(--mute)}
 .fxg.row{max-width:calc(var(--sum)*560px)}
 @media(min-width:641px){.fxg.row{flex-wrap:nowrap}}
 @media(max-width:640px){.fxg.row figure:not(.land){flex:1 1 40%;aspect-ratio:3/4;order:1}}
+.fxg.row+.fxg.row{margin-top:12px}
+@media(max-width:640px){.fxg.row figure.solo:not(.land){flex-basis:100%;aspect-ratio:4/5}}
 /* their headers grow on very big screens, so that the subject of the photo is not cut */
 @media(min-width:2000px){.hero.sub.tall{min-height:clamp(580px,58svh,1100px)}}
