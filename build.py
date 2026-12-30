@@ -466,7 +466,9 @@ HERO_PRELOAD = ('<link rel="preload" as="image" type="image/webp" imagesrcset="i
                 '<link rel="preload" as="image" type="image/webp" href="img/hero-banner.webp" media="(min-width:901px)" fetchpriority="high">\n')
 
 # Favicon set of the new brand (favicon.ico, img/icon-192.png, img/apple-touch-icon.png were replaced with it on 2026-12-14).
-ICONS = '<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="img/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">'
+# The ?v= hash changes the URL whenever an icon changes, so browsers fetch the new one instead of a saved copy.
+ICONS = (f'<link rel="icon" href="{ver("favicon.ico")}" sizes="48x48"><link rel="icon" href="{ver("img/brand/favicon.svg")}" type="image/svg+xml">'
+         f'<link rel="icon" href="{ver("img/icon-192.png")}" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="{ver("img/apple-touch-icon.png")}">')
 
 PHERO_RE = __import__("re").compile(r'<section class="phero"><div class="wrap"><div>(.*?)</div>(?:<div class="ico">.*?</div>)?</div></section>', __import__("re").S)
 
