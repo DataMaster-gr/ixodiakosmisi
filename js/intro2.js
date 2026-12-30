@@ -1,4 +1,4 @@
-// Scroll intro of the new brand (home page index2.html and test page index-intro2.html, Kostas 2026-12-15). The section is three screens tall and its
+// Scroll intro of the new brand (home page, Kostas 2026-12-15). The section is three screens tall and its
 // stage stays pinned, so the visitor scrolls two screens through it: p = 0 at the top, 0.5 after the first screen, 1 after the second.
 //   0 -> 0.5  WELCOME / Καλώς ήλθατε crumbles into dust (as on index-logo3) while the light of the cardiogram draws the logo in
 //             the middle of the screen: the CSS animations of img/brand/logo-intro.svg are paused and scrubbed by p.

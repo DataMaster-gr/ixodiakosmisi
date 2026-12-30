@@ -1,4 +1,5 @@
-/* Cookie consent banner for Google consent mode v2. Self-contained (own styles), used on every page. */
+/* Cookie consent banner for Google consent mode v2. Self-contained (own styles), used on every page.
+   Google Tag Manager is loaded only after an acceptance: ixoGtm() is in the <head> (build.py, ANALYTICS). */
 (function () {
   var KEY = 'ixo-consent', MAX = 180 * 864e5;
   function read() { try { var c = JSON.parse(localStorage.getItem(KEY)); return c && Date.now() - c.t < MAX ? c : null; } catch (e) { return null; } }
@@ -9,10 +10,20 @@
     gtag('consent', 'update', { analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m });
     if (fire) dataLayer.push({ event: 'consent_update', consent_analytics: a, consent_ads: m });
   }
+  // when a consent is taken back, remove the cookies Google had set (Analytics _ga*, Ads _gcl*)
+  function clean(a, m) {
+    var h = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').forEach(function (x) {
+      var n = x.split('=')[0].trim();
+      if ((!a && /^_(ga|gid|gat)/.test(n)) || (!m && /^_gcl/.test(n)))
+        ['', ';domain=' + h, ';domain=.' + h].forEach(function (d) { document.cookie = n + '=;max-age=0;path=/' + d; });
+    });
+  }
   function save(a, m) {
     var c = { a: a ? 1 : 0, m: m ? 1 : 0, t: Date.now() };
     try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
-    apply(c, true); close();
+    if (window.ixoGtm) ixoGtm(c.a, c.m);
+    apply(c, true); clean(c.a, c.m); close();
   }
   var box;
   function close() { if (box) { box.remove(); box = null; } }
@@ -52,10 +63,13 @@
     });
   }
   window.ixoConsent = { open: open };
+  // Analytics events: generate_lead = booking sent (main.js), phone_tap = tap on a phone link. Dropped, not queued, before consent.
+  window.ixoEvent = function (name, params) { if (window.ixoGtmOn && window.gtag) gtag('event', name, params || {}); };
   function init() {
     document.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('[data-cookie-settings]');
       if (t) { e.preventDefault(); open(); }
+      if (e.target.closest && e.target.closest('a[href^="tel:"]')) ixoEvent('phone_tap');
     });
     if (!read()) open();
   }
