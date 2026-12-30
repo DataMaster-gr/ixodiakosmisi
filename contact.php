@@ -151,10 +151,10 @@ $date  = DateTimeImmutable::createFromFormat('!Y-m-d', $str($in['event_date'] ??
 $today = new DateTimeImmutable('today', new DateTimeZone('Europe/Athens'));
 
 $fields = [];
-if (mb_strlen($name) < 2 || preg_match('/[\x00-\x1F\x7F<>]/u', $name)) {
+if (mb_strlen($name) < 2 || mb_strlen($name) > 100 || preg_match('/[\x00-\x1F\x7F<>]/u', $name)) {
     $fields['client_name'] = 'Συμπληρώστε το ονοματεπώνυμό σας.';
 }
-if (!preg_match('/^[0-9+()\-.\/\s]{6,30}$/', $phone)) {
+if (!preg_match('/^[0-9+()\-.,\/\s]{8,40}$/', $phone) || preg_match_all('/\d/', $phone) < 8) {
     $fields['phone'] = 'Συμπληρώστε ένα έγκυρο τηλέφωνο.';
 }
 if ($email !== '' && (strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL))) {
@@ -285,6 +285,14 @@ function enc_name(string $s): string
 
 $subject  = "Νέα κράτηση: {$type}, {$rows['Ημερομηνία']}, {$name}";
 $fromName = (string) ($cfg['from_name'] ?? 'Φόρμα κράτησης');
+$sentAt   = (new DateTimeImmutable('now', new DateTimeZone('Europe/Athens')))->format('d/m/Y H:i');
+$sentNote = "Στάλθηκε {$sentAt} από τη φόρμα του ixodiakosmisi.gr, με αποδοχή της πολιτικής απορρήτου.";
+$replyNote = $email !== ''
+    ? 'Με «Απάντηση» γράφετε απευθείας στον πελάτη.'
+    : "Ο πελάτης δεν έδωσε email. Καλέστε στο {$phone}.";
+$empty = array_keys(array_filter($rows + $texts, static fn (string $v): bool => $v === ''));   // so nobody wonders if a field got lost
+
+/* Plain text version, for mail programs that do not show HTML */
 $text = "ΑΙΤΗΜΑ ΚΡΑΤΗΣΗΣ από το ixodiakosmisi.gr\n\n";
 foreach ($rows as $label => $v) {
     if ($v !== '') {
@@ -296,11 +304,73 @@ foreach ($texts as $label => $v) {
         $text .= "\n{$label}:\n{$v}\n";
     }
 }
-$text .= "\n--\nΣτάλθηκε " . (new DateTimeImmutable('now', new DateTimeZone('Europe/Athens')))->format('d/m/Y H:i')
-      . ", με αποδοχή της πολιτικής απορρήτου.\n"
-      . ($email !== ''
-          ? "Με «Απάντηση» γράφετε απευθείας στον πελάτη.\n"
-          : "Ο πελάτης δεν έδωσε email. Καλέστε στο {$phone}.\n");
+if ($empty) {
+    $text .= "\nΔεν συμπληρώθηκαν: " . implode(', ', $empty) . "\n";
+}
+$text .= "\n--\n{$sentNote}\n{$replyNote}\n";
+
+/* HTML version: tables and inline styles only, because mail programs ignore most CSS */
+$h = static fn (string $v): string => htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+$link = static fn (string $href, string $label): string =>
+    '<a href="' . $h($href) . '" style="color:#0C6B78;text-decoration:underline">' . $h($label) . '</a>';
+$rich = static function (string $v) use ($h, $link): string {   // escaped text, with web addresses as links and line breaks kept
+    $out = '';
+    foreach (preg_split('~(https?://[^\s<>"]+)~i', $v, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [] as $i => $part) {
+        $out .= $i % 2 ? $link($part, $part) : nl2br($h($part), false);
+    }
+    return $out;
+};
+$sections = [
+    'Στοιχεία επικοινωνίας' => ['Ονοματεπώνυμο', 'Τηλέφωνο', 'Email'],
+    'Στοιχεία εκδήλωσης'    => ['Είδος εκδήλωσης', 'Ημερομηνία', 'Χώρος', 'Διεύθυνση χώρου', 'Περιοχή', 'Καλεσμένοι', 'Ηλικίες', 'Ώρα έναρξης', 'Ώρα λήξης', 'Στήσιμο από'],
+    'Πακέτο και υπηρεσίες'  => ['Πακέτο', 'Υπηρεσίες'],
+    'Μουσική και σημειώσεις' => ['Μουσικές προτιμήσεις', 'Σημειώσεις'],
+];
+$all = $rows + $texts;
+$table = '';
+foreach ($sections as $title => $labels) {
+    $labels = array_filter($labels, static fn (string $l): bool => $all[$l] !== '');
+    if (!$labels) {
+        continue;
+    }
+    $table .= '<tr><td colspan="2" style="padding:26px 0 8px;font-size:15px;font-weight:bold;color:#0C4B55;border-bottom:2px solid #3FD0C0">' . $h($title) . '</td></tr>';
+    foreach ($labels as $l) {
+        $v = match ($l) {
+            'Τηλέφωνο'  => preg_match('/^[+\d][\d\s().\-]*$/', $all[$l]) ? $link('tel:' . preg_replace('/[^\d+]/', '', $all[$l]), $all[$l]) : $h($all[$l]),
+            'Email'     => $link('mailto:' . $all[$l], $all[$l]),
+            'Υπηρεσίες' => implode('<br>', array_map($h, $services)),
+            default     => $rich($all[$l]),
+        };
+        $table .= '<tr><td width="36%" valign="top" style="padding:11px 14px 11px 0;font-size:14px;line-height:21px;color:#56707A;border-bottom:1px solid #DDE8E8">' . $h($l) . '</td>'
+            . '<td valign="top" style="padding:11px 0;font-size:15px;line-height:21px;color:#0B2A31;border-bottom:1px solid #DDE8E8;word-break:break-word">' . $v . '</td></tr>';
+    }
+}
+$logo = @file_get_contents(__DIR__ . '/img/brand/logo-email.png') ?: '';   // travels inside the e-mail, so it shows without «load images»
+$html = '<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' . $h($subject) . '</title></head>'
+    . '<body style="margin:0;padding:0;background:#EAF1F1">'
+    . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EAF1F1"><tr><td align="center" style="padding:24px 12px">'
+    . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;background:#FFFFFF;font-family:Arial,Helvetica,sans-serif;text-align:left">'
+    . '<tr><td align="center" bgcolor="#0C4B55" style="padding:22px 24px;background:#0C4B55;color:#F1FBF9;font-size:20px;font-weight:bold">'
+    . ($logo !== '' ? '<img src="cid:logo@ixodiakosmisi.gr" width="300" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" style="display:block;width:300px;max-width:100%;height:auto;border:0">' : 'ΗΧΟΔΙΑΚΟΣΜΗΣΗ events')
+    . '</td></tr><tr><td style="padding:28px 28px 30px">'
+    . '<h1 style="margin:0;font-size:22px;line-height:29px;color:#0B2A31">Νέο αίτημα κράτησης</h1>'
+    . '<p style="margin:6px 0 0;font-size:16px;line-height:23px;color:#0B2A31">' . $h("{$type}, {$rows['Ημερομηνία']}, {$place}") . '</p>'
+    . '<table width="100%" cellpadding="0" cellspacing="0" border="0">' . $table . '</table>'
+    . ($empty ? '<p style="margin:18px 0 0;font-size:13px;line-height:20px;color:#56707A">Δεν συμπληρώθηκαν: ' . $h(implode(', ', $empty)) . '</p>' : '')
+    . '<p style="margin:22px 0 0;font-size:15px;line-height:22px;color:#0B2A31"><b>' . $h($replyNote) . '</b></p>'
+    . '</td></tr><tr><td style="padding:16px 28px;background:#F3F8F8;font-size:12px;line-height:18px;color:#56707A">' . $h($sentNote) . '</td></tr>'
+    . '</table></td></tr></table></body></html>';
+
+/* text + (HTML + logo): each mail program shows the best version it can */
+$bAlt = 'alt-' . bin2hex(random_bytes(12));
+$bRel = 'rel-' . bin2hex(random_bytes(12));
+$part = static fn (string $type, string $body, string $extra = ''): string =>
+    "Content-Type: {$type}\r\nContent-Transfer-Encoding: base64\r\n{$extra}\r\n" . chunk_split(base64_encode($body), 76, "\r\n");
+$body = "--{$bAlt}\r\n" . $part('text/plain; charset=UTF-8', $text)
+    . "--{$bAlt}\r\nContent-Type: multipart/related; type=\"text/html\"; boundary=\"{$bRel}\"\r\n\r\n"
+    . "--{$bRel}\r\n" . $part('text/html; charset=UTF-8', $html)
+    . ($logo !== '' ? "--{$bRel}\r\n" . $part('image/png; name="logo.png"', $logo, "Content-ID: <logo@ixodiakosmisi.gr>\r\nContent-Disposition: inline; filename=\"logo.png\"\r\n") : '')
+    . "--{$bRel}--\r\n--{$bAlt}--\r\n";
 
 $fromDomain = substr(strrchr((string) $cfg['from_email'], '@') ?: '@localhost', 1);
 $headers = [
@@ -310,15 +380,14 @@ $headers = [
     'Subject: ' . enc_header($subject),
     'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . $fromDomain . '>',
     'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: base64',
+    "Content-Type: multipart/alternative; boundary=\"{$bAlt}\"",
     'Auto-Submitted: auto-generated',
     'X-Mailer: ixodiakosmisi-booking',
 ];
 if ($email !== '') {
     $headers[] = 'Reply-To: ' . enc_name($name) . ' <' . $email . '>';
 }
-$data = implode("\r\n", $headers) . "\r\n\r\n" . chunk_split(base64_encode($text), 76, "\r\n");
+$data = implode("\r\n", $headers) . "\r\n\r\n" . $body;
 
 /* ---------- Minimal SMTP client: SSL (465) or STARTTLS (587), AUTH LOGIN ---------- */
 final class Smtp
