@@ -222,3 +222,12 @@ html.petrol .rv-btn .gl{width:18px;height:18px}
 
 /* Folded phones (280 to 319px): smaller logo, tighter bottom bar and buttons that may wrap, so nothing runs off the right edge */
 @media(max-width:319px){html.petrol .brand img{height:27px}html.petrol .callbar{gap:6px;padding-inline:6px;grid-template-columns:1fr 1fr}html.petrol .callbar a{font-size:14px;gap:6px;padding-inline:6px;min-width:0}html.petrol .btn{white-space:normal;text-align:center}}
+/* Phone turned sideways: photo at the right in full height next to the text (it was a thin strip above it that cut the subject). Kostas 2026-12-30 */
+@media(min-width:640px) and (max-height:500px) and (orientation:landscape){
+  html.petrol .hero.sub:not(:has(.pbrand)){min-height:calc(100svh - 57px);display:grid;align-items:center}
+  html.petrol .hero.sub:not(:has(.pbrand)) .slides{position:absolute;inset:0 0 auto auto;width:48%;height:calc(100svh - 57px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
+  html.petrol .hero.sub:not(:has(.pbrand)) .shade{inset:0 0 auto auto;width:48%;height:calc(100svh - 57px);background:linear-gradient(180deg,rgba(4,29,34,0) 78%,var(--bg) 100%)}
+  html.petrol .hero.sub:not(:has(.pbrand)) .in{padding:18px calc(48% + 10px) 22px max(5vw,16px)}
+  html.petrol .hero.sub:not(:has(.pbrand)) h1{font-size:26px}
+  html.petrol .hero.sub:not(:has(.pbrand)) .lead{font-size:16px;line-height:1.55}
+}
