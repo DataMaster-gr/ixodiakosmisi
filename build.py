@@ -1186,17 +1186,16 @@ def build():
              ("decor","mr-mrs",True),
              ("effects","protos-xoros-4-sintrivania",False),
              ("effects","protos-xoros-aithousa-truss",False),
-             ("decor","kardia-fotini",True),
              ("decor","skala-love",False),
              ("decor","kalosorisma-gamou",True),
-             ("decor","koufeta",False),
+             ("decor","koufeta",True),
              ("wedding","kyklos-nyfi",True),
              ("party","nyfi-plati-disco",False),
              ("party","nyfi-pista-led",True),
              ("wedding","anthodesmi-roz",True),
              ("party","kyklos-disco",True),
              ("decor","karafa-krasi",False),
-             ("decor","karotsaki-efxon",False)]
+             ("decor","karotsaki-efxon",True)]
     def tile(c, n, wd):
         return f'<figure{" class=wide" if wd else ""} data-cat="{c}">{photo(n, "(max-width:640px) 100vw, 66vw" if wd else GAL_SIZES)}</figure>'
     gal = "".join(tile(*x) for x in shots)
