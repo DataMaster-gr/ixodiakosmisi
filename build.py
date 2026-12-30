@@ -4,7 +4,7 @@ import json, sys, os, html, re
 from datetime import date
 
 OUT = sys.argv[1]
-BASE = "https://www.ixodiakosmisi.gr"   # TODO: final domain
+BASE = "https://ixodiakosmisi.gr"   # without www: the server redirects www to this address
 # COMING_SOON = True: index.html is a simple "coming soon" page and the full home page is built as index2.html.
 # Set to False (and rebuild) to launch: the full home page goes back to index.html.
 COMING_SOON = True
@@ -343,8 +343,9 @@ SVC_GROUPS = [("Ήχος, φωτισμός & εφέ", ["dj-ixitiki-kalypsi","out
 
 # LAUNCH FLAG: while True, EVERY page (coming soon, 404 and test variants included) gets
 # <meta name="robots" content="noindex">, as Kostas asked on 2026-12-03 for the draft period.
-# Set to False at launch, so pages go back to their own robots setting (indexable unless a page sets one).
-NOINDEX_ALL = True
+# False = each page follows its own robots setting: indexable, except 404, the test copies (kratisi2, index-intro,
+# index-intro2, index-petrol) and index2.html while COMING_SOON is True.
+NOINDEX_ALL = False
 GTM_ID = "GTM-KVFW3SVX"
 ANALYTICS = """<script>
   window.dataLayer = window.dataLayer || [];
@@ -1297,7 +1298,7 @@ def build():
 <h2>Cookies και στατιστικά</h2><p>Ο ιστότοπος λειτουργεί κανονικά χωρίς cookies. Μόνο εφόσον το αποδεχτείτε στο σχετικό μήνυμα, χρησιμοποιούμε μέσω του Google Tag Manager cookies στατιστικών (Google Analytics) για τη μέτρηση της επισκεψιμότητας και cookies διαφήμισης (Google Ads) για τη μέτρηση των αποτελεσμάτων και την εξατομίκευση των διαφημίσεών μας. Η επιλογή σας αποθηκεύεται στον browser σας για έως έξι μήνες και μπορείτε να την αλλάξετε όποτε θέλετε από τις <a href="#" data-cookie-settings>Ρυθμίσεις cookies</a>.</p>
 <h2>Πόσο τα κρατάμε</h2><p>Για όσο χρειάζεται για την εξυπηρέτηση του αιτήματός σας και την εκτέλεση της εκδήλωσης, εκτός αν ο νόμος προβλέπει διαφορετικά.</p>
 <h2>Τα δικαιώματά σας</h2><p>Έχετε δικαίωμα πρόσβασης, διόρθωσης και διαγραφής των στοιχείων σας, σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (ΓΚΠΔ). Επικοινωνήστε μαζί μας στο <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div></section>'''
-    page("politiki-aporritou.html","Πολιτική Απορρήτου | Ηχοδιακόσμηση","Πώς χρησιμοποιούμε και προστατεύουμε τα στοιχεία που μας δίνετε μέσω του ιστότοπου.", body, [crumbs_ld(cr)], robots="noindex, follow", sitemap=False)
+    page("politiki-aporritou.html","Πολιτική Απορρήτου | Ηχοδιακόσμηση","Πώς χρησιμοποιούμε και προστατεύουμε τα στοιχεία που μας δίνετε μέσω του ιστότοπου.", body, [crumbs_ld(cr)], sitemap=False)
 
     build_events()
     build_404()
