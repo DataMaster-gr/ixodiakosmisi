@@ -570,7 +570,7 @@ HERO_ALT = {
     "portfolio": "Πρώτος χορός δίπλα στα φωτεινά γράμματα Just Married, κάτω από disco ball και φωτορυθμικά",
     "animater": "Ανιματέρ ζωγραφίζει το προσωπάκι ενός κοριτσιού σε παιδικό πάρτι με μπαλόνια",
     "photobooth": "Νύφη, γαμπρός και φίλοι με γυαλιά-καρδιές και πινακίδες «Just Married» και «Let's party!» μπροστά στο photobooth",
-    "provoli-projector-othones": "Τραπέζι νεόνυμφων με οθόνη προβολής, φωτορυθμικά σε truss και φωτεινά γράμματα Just Married",
+    "provoli-projector-othones": "Ζευγάρι αγκαλιά το βράδυ σε υπαίθριο γάμο, δίπλα σε πανί όπου προβάλλεται η φωτογραφία του",
     "etairikes-ekdiloseis": "Σειρά από ποτήρια με κρασί και χυμό σε δεξίωση",
     "fotismos": "Γεμάτη πίστα κάτω από disco ball, μωβ δέσμη φωτός και φωτορυθμικά σε truss",
     "parti": "Καλεσμένοι χορεύουν μέσα σε μπουρμπουλήθρες καπνού κάτω από disco ball",
@@ -716,6 +716,9 @@ PHOTOS = {
     "karaoke-mikrofona": "Τέσσερα χέρια ενώνουν τα μικρόφωνά τους πριν από το καραόκε",
     "karaoke-othoni": "Παρέα τραγουδά καραόκε με μικρόφωνα μπροστά σε οθόνη με τους στίχους",
     "karaoke-mikrofona-xromata": "Τέσσερα μικρόφωνα μαζί κάτω από ροζ και μπλε φωτισμό",
+    "provoli-just-married": "Προβολή «Just Married» σε κουρτίνα πάνω από καλεσμένους που χορεύουν",
+    "provoli-trapezi": "Φωτογραφία του ζευγαριού προβάλλεται σε κουρτίνα πίσω από το τραπέζι των νεόνυμφων",
+    "provoleas-desmi": "Προτζέκτορας σε σκοτεινό χώρο με φωτεινή δέσμη από τον φακό",
     "mousikes-karekles": "Παιδιά παίζουν μουσικές καρέκλες σε αυλή και σε υπαίθρια γιορτή",
     "dielkystinda": "Παιδιά τραβούν το σχοινί στη διελκυστίνδα, πάνω στο γρασίδι",
     "limbo-kipos": "Παρέα με χαβανέζικα πουκάμισα παίζει λίμπο σε κήπο",
@@ -793,6 +796,7 @@ PAGE_PHOTOS = {  # photo strip under the text of a page
     "animater": ["limbo-uv", "mpourmpoulithres-pistoles"],
     "photobooth": ["photobooth-parea", "video-360-xryso", "video-360-aithousa", "video-360-mpalonia"],
     "mousika-paixnidia-karaoke": [["karaoke-mikrofona", "karaoke-othoni", "karaoke-mikrofona-xromata"], ["mousikes-karekles", "dielkystinda", "limbo-kipos"]],
+    "provoli-projector-othones": ["provoli-just-married", "provoli-trapezi", "provoleas-desmi"],
     "fotografos": ["xeria-ekklisaki", "nyfika-papoutsia", "katarraktis-zevgari", "enaeria-nyfi"],
     "outdoor-party": ["outdoor-tourta-kipos", "outdoor-kipos-trapezia", "outdoor-omprela"],
     "ekdiloseis-syllogon-sxoleion": ["sxoleio-dj-gymnastirio", "sxoleio-xristougenna"],
@@ -803,7 +807,7 @@ STRIP_WIDE = {}  # {page: {landscape photos over two columns}}, for the strips t
 # A list of lists in PAGE_PHOTOS = several rows.
 STRIP_ALT = {("etairikes-ekdiloseis", "dj-paidiko"): "Κονσόλα DJ με πικάπ και ακουστικά, έτοιμη για εταιρική εκδήλωση"}
 STRIP_FIT = {"gamos", "vaftisi", "paidiko-parti", "etairikes-ekdiloseis", "parti", "gender-reveal",
-             "dj-ixitiki-kalypsi", "enaeria-pyrotexnimata", "live-mousiki", "diakosmisi", "bar", "catering", "outdoor-party", "animater", "photobooth", "mousika-paixnidia-karaoke"}
+             "dj-ixitiki-kalypsi", "enaeria-pyrotexnimata", "live-mousiki", "diakosmisi", "bar", "catering", "outdoor-party", "animater", "photobooth", "mousika-paixnidia-karaoke", "provoli-projector-othones"}
 # Service pages with a new header photo of the customer (same date): a taller header on very big screens, like the event pages.
 TALL = STRIP_FIT - {"dj-ixitiki-kalypsi"} | {"genethlia", "pyrotexnimata", "fotismos"}
 def photo_strip(slug, h="Από τις εκδηλώσεις μας"):
@@ -831,7 +835,7 @@ HERO_FOCUS = {  # object-position of the hero photo where the subject is off-cen
     "ypiresies": "50% 45%", "genethlia": "50% 35%",
     "fotografos": "70% 50%", "catering": "50% 48%", "mousika-paixnidia-karaoke": "50% 30%",
     "diakosmisi": "50% 85%", "vaftisi": "50% 60%", "paketa": "62% 55%", "portfolio": "40% 62%", "photobooth": "50% 47%", "animater": "55% 45%",
-    "provoli-projector-othones": "50% 45%", "etairikes-ekdiloseis": "60% 70%", "fotismos": "50% 30%", "parti": "70% 45%",
+    "provoli-projector-othones": "50% 78%", "etairikes-ekdiloseis": "60% 70%", "fotismos": "50% 30%", "parti": "70% 45%",
     "epikoinonia": "50% 45%", "outdoor-party": "50% 75%", "bar": "50% 40%", "ekdiloseis-syllogon-sxoleion": "50% 55%", "epoxiaka": "50% 60%", "gender-reveal": "50% 32%", "paidiko-parti": "60% 60%",
 }
 def _same_file(p, q):
