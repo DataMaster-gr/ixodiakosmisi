@@ -805,6 +805,35 @@ def svc_hero(slug, cr, h1, lead, quote_href="kratisi.html", alt=None):
 <div class="in">{crumbs_html(cr)}<h1>{h1}</h1><p class="lead">{lead}</p>
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="{quote_href}">Κράτηση online</a></div></div></section>'''
 
+# Home carousel: the 9 photos Kostas chose (2026-12-30), in this order. img/car-<name>: 1600 and 2560 px for computers and TVs, -m for
+# phones and tablets (its own 900:536 crop, tight on the subject). Third value = object-position on computers, fourth = on phones (matters only held sideways); the images are made by
+# /mnt/project-files/carousel-2026-12-30/mkcarousel.py (project files), which also blurs the faces.
+CAR = [("protos-xoros-spithes", "Πρώτος χορός νεόνυμφων ανάμεσα σε συντριβάνια ψυχρής φλόγας, με φωτάκια και μοβ φωτισμό", "50% 60%", "50% 12%"),
+       ("nyfi-disco", "Νύφη με γυαλιά ηλίου σηκώνει τα χέρια πάνω από την παρέα της, κάτω από disco ball και φωτορυθμικά", "50% 40%", "50% 45%"),
+       ("just-married", "Νεόνυμφοι χορεύουν αγκαλιά δίπλα σε φωτεινά γράμματα Just Married, με disco ball και κινούμενες κεφαλές", "0% 70%", "50% 60%"),
+       ("patinada", "Μουσικοί με λαούτο και βιολί οδηγούν τους καλεσμένους σε γαμήλια πατινάδα σε σοκάκι νησιού", "50% 62%", "50% 8%"),
+       ("vila-pisina", "Βραδινό πάρτι σε βίλα με φωτισμένη πισίνα, μοβ φωτισμό και μπαλόνια", "50% 70%", "50% 75%"),
+       ("nyfi-palamakia", "Η νύφη χορεύει στο κέντρο της πίστας και οι καλεσμένοι χτυπούν παλαμάκια, με μπλε και κόκκινο φωτισμό", "60% 35%", "50% 5%"),
+       ("paidiko-parti", "Παιδικό πάρτι γενεθλίων με μπαλόνια, στολισμένο τραπέζι και χρωματιστά φωτορυθμικά", "30% 30%", "50% 25%"),
+       ("xoros-nyfi", "Η νύφη και οι καλεσμένοι χορεύουν σε κύκλο κάτω από disco ball", "50% 70%", "50% 65%"),
+       ("agkalia-fotakia", "Ασπρόμαυρη στιγμή: ο γαμπρός σηκώνει τη νύφη αγκαλιά στον πρώτο χορό", "50% 40%", "50% 12%")]
+CAR_N = len(CAR) + 1  # + the logo slide of the older home variants
+
+def car_slides():
+    from PIL import Image
+    out = []
+    for n, (name, alt, pos, mob) in enumerate(CAR, 2):
+        p = "img/car-" + name
+        root = os.path.dirname(os.path.abspath(__file__))
+        w, h = Image.open(os.path.join(root, p + ".jpg")).size
+        big = f', {ver(p + "-2560.webp")} {min(2560, Image.open(os.path.join(root, p + "-2560.webp")).width)}w' if os.path.exists(os.path.join(root, p + "-2560.webp")) else ""
+        out.append(f'<figure class="slide" aria-roledescription="slide" aria-label="{n} από {CAR_N}"><picture><source media="(max-width:900px)" type="image/webp" data-srcset="{ver(p + "-m.webp")}"><source media="(max-width:900px)" data-srcset="{ver(p + "-m.jpg")}">'
+                   f'<source type="image/webp" data-srcset="{ver(p + ".webp")} {w}w{big}" sizes="64vw"><img data-src="{ver(p + ".jpg")}" width="{w}" height="{h}" alt="{alt}" style="--pos:{pos};--pos-m:{mob}" loading="lazy"></picture></figure>')
+    return "\n".join(out)
+
+def car_dots():
+    return "".join(f'<button type="button" class="dot" data-go="{k}"{" aria-current=" + chr(34) + "true" + chr(34) if k == 0 else ""} aria-label="Εικόνα {k+1}"></button>' for k in range(CAR_N))
+
 def build():
     os.makedirs(OUT, exist_ok=True)
     # HOME
@@ -814,14 +843,10 @@ def build():
            ("Φίλους, όχι απλώς πελάτες","Κάθε event το αντιμετωπίζουμε σαν να ήταν δικό μας, με πάθος, δημιουργικότητα και επαγγελματισμό.","star")]
     body = f'''<section class="hero" aria-roledescription="carousel" aria-label="Στιγμές από τις εκδηλώσεις μας">
 <div class="slides" id="slides">
-<figure class="slide on" aria-roledescription="slide" aria-label="1 από 6"><picture class="main"><source media="(max-width:900px)" type="image/webp" srcset="img/hero-banner-m-760.webp 760w, img/hero-banner-m.webp 900w" sizes="100vw"><source media="(max-width:900px)" srcset="img/hero-banner-m.jpg"><source type="image/webp" srcset="img/hero-banner.webp"><img src="img/hero-banner.jpg" width="1400" height="933" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events: DJ, φωτισμός, διακόσμηση και κόσμος που χορεύει" fetchpriority="high"></picture></figure>
-<figure class="slide" aria-roledescription="slide" aria-label="2 από 6"><picture><source media="(max-width:900px)" type="image/webp" data-srcset="{ver("img/hero-katarraktis-m.webp")}"><source media="(max-width:900px)" data-srcset="{ver("img/hero-katarraktis-m.jpg")}"><source type="image/webp" data-srcset="{ver("img/hero-katarraktis.webp")}"><img data-src="{ver("img/hero-katarraktis.jpg")}" width="1600" height="1066" alt="Σιλουέτα ζευγαριού μπροστά σε καταρράκτη πυροτεχνημάτων" style="object-position:center 50%" loading="lazy"></picture></figure>
-<figure class="slide" aria-roledescription="slide" aria-label="3 από 6"><picture><source media="(max-width:900px)" type="image/webp" data-srcset="{ver("img/hero-taratsa-m.webp")}"><source media="(max-width:900px)" data-srcset="{ver("img/hero-taratsa-m.jpg")}"><source type="image/webp" data-srcset="{ver("img/hero-taratsa.webp")}"><img data-src="{ver("img/hero-taratsa.jpg")}" width="1600" height="1066" alt="Στήσιμο DJ σε ταράτσα με θέα την Ακρόπολη, με ηχεία, κονσόλα και μπαλόνια" style="object-position:center 60%" loading="lazy"></picture></figure>
-<figure class="slide" aria-roledescription="slide" aria-label="4 από 6"><picture><source media="(max-width:900px)" type="image/webp" data-srcset="{ver("img/hero-protos-xoros-m.webp")}"><source media="(max-width:900px)" data-srcset="{ver("img/hero-protos-xoros-m.jpg")}"><source type="image/webp" data-srcset="{ver("img/hero-protos-xoros.webp")}"><img data-src="{ver("img/hero-protos-xoros.jpg")}" width="1600" height="1066" alt="Πρώτος χορός νεόνυμφων ανάμεσα σε συντριβάνια ψυχρής φλόγας, με μοβ φωτισμό και φωτάκια" style="object-position:62% 45%" loading="lazy"></picture></figure>
-<figure class="slide" aria-roledescription="slide" aria-label="5 από 6"><picture><source media="(max-width:900px)" type="image/webp" data-srcset="{ver("img/hero-kefi-m.webp")}"><source media="(max-width:900px)" data-srcset="{ver("img/hero-kefi-m.jpg")}"><source type="image/webp" data-srcset="{ver("img/hero-kefi.webp")}"><img data-src="{ver("img/hero-kefi.jpg")}" width="1600" height="1066" alt="Νύφη και καλεσμένοι χορεύουν με μοβ φωτορυθμικά, disco ball και μπουρμπουλήθρες" style="object-position:center 60%" loading="lazy"></picture></figure>
-<figure class="slide" aria-roledescription="slide" aria-label="6 από 6"><picture><source media="(max-width:900px)" type="image/webp" data-srcset="{ver("img/hero-sintrivania-m.webp")}"><source media="(max-width:900px)" data-srcset="{ver("img/hero-sintrivania-m.jpg")}"><source type="image/webp" data-srcset="{ver("img/hero-sintrivania.webp")}"><img data-src="{ver("img/hero-sintrivania.jpg")}" width="1600" height="1066" alt="Νεόνυμφοι περνούν ανάμεσα σε συντριβάνια ψυχρής φλόγας σε υπαίθρια δεξίωση" style="object-position:center 45%" loading="lazy"></picture></figure>
+<figure class="slide on" aria-roledescription="slide" aria-label="1 από {CAR_N}"><picture class="main"><source media="(max-width:900px)" type="image/webp" srcset="img/hero-banner-m-760.webp 760w, img/hero-banner-m.webp 900w" sizes="100vw"><source media="(max-width:900px)" srcset="img/hero-banner-m.jpg"><source type="image/webp" srcset="img/hero-banner.webp"><img src="img/hero-banner.jpg" width="1400" height="933" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events: DJ, φωτισμός, διακόσμηση και κόσμος που χορεύει" fetchpriority="high"></picture></figure>
+{car_slides()}
 </div><div class="shade"></div>
-<div class="car"><button type="button" data-car="prev" aria-label="Προηγούμενο">←</button><button type="button" class="dot" data-go="0" aria-current="true" aria-label="Εικόνα 1"></button><button type="button" class="dot" data-go="1" aria-label="Εικόνα 2"></button><button type="button" class="dot" data-go="2" aria-label="Εικόνα 3"></button><button type="button" class="dot" data-go="3" aria-label="Εικόνα 4"></button><button type="button" class="dot" data-go="4" aria-label="Εικόνα 5"></button><button type="button" class="dot" data-go="5" aria-label="Εικόνα 6"></button><button type="button" data-car="next" aria-label="Επόμενο">→</button></div>
+<div class="car"><button type="button" data-car="prev" aria-label="Προηγούμενο">←</button>{car_dots()}<button type="button" data-car="next" aria-label="Επόμενο">→</button></div>
 <div class="in"><h1>DJ, ήχος, φως και διακόσμηση εκδηλώσεων στην Αθήνα</h1>
 <p class="lead">DJ, ηχητική κάλυψη, φωτορυθμικά και διακόσμηση για βαφτίσεις, γάμους, παιδικά πάρτι και εταιρικά events σε Αθήνα και Αττική. Ήχος, φως και διακόσμηση για τις στιγμές σας.</p>
 <div class="row"><div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="kratisi.html">Κράτηση online</a></div>
@@ -879,8 +904,8 @@ def build():
     # old test variants below are cut from it; `pet` swaps its first carousel slide (old logo banner) for the new logo on the plain
     # background. The divider swap happens in page() for every petrol page. index-petrol.html = the same page under the name of
     # the first prototype (noindex), so links already sent keep working.
-    a0, a1 = body.index('<figure class="slide on"'), body.index('<figure class="slide" aria-roledescription="slide" aria-label="2 από 6">')
-    pet = body[:a0] + f'<figure class="slide on pbrand" aria-roledescription="slide" aria-label="1 από 6"><img src="{ver("img/brand/logo-stacked-tagline.svg")}" width="476" height="327" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events. Styled to wow, tuned to move" fetchpriority="high"></figure>\n' + body[a1:]
+    a0, a1 = body.index('<figure class="slide on"'), body.index(f'<figure class="slide" aria-roledescription="slide" aria-label="2 από {CAR_N}">')
+    pet = body[:a0] + f'<figure class="slide on pbrand" aria-roledescription="slide" aria-label="1 από {CAR_N}"><img src="{ver("img/brand/logo-stacked-tagline.svg")}" width="476" height="327" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events. Styled to wow, tuned to move" fetchpriority="high"></figure>\n' + body[a1:]
     # HOME, TEST VARIATION "LOGO INTRO" (index-intro.html, Kostas 2026-12-15, idea 1 "heartbeat draws the logo"): the home page with
     # the first carousel slide drawn by the light of the cardiogram (img/brand/logo-intro.svg, motion in the ".lgi" block of
     # css/petrol.css). Plays on every visit in this test, with a "replay" button; the carousel waits until it has finished.
@@ -889,7 +914,7 @@ def build():
     lgi_js = ("<script>(function(){var s=document.currentScript.previousElementSibling;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
               "s.classList.add('run');var b=document.querySelector('.lgi-again');if(b)b.addEventListener('click',function(){s.classList.remove('run');void s.getBoundingClientRect();s.classList.add('run');});})();</script>")
     a0 = pet.index('<figure class="slide on pbrand"'); a1 = pet.index('</figure>', a0) + len('</figure>')
-    intro = pet[:a0] + f'<figure class="slide on pbrand" aria-roledescription="slide" aria-label="1 από 6">{lgi}{lgi_js}</figure>' + pet[a1:]
+    intro = pet[:a0] + f'<figure class="slide on pbrand" aria-roledescription="slide" aria-label="1 από {CAR_N}">{lgi}{lgi_js}</figure>' + pet[a1:]
     intro = intro.replace('<div class="shade"></div>', '<div class="shade"></div><button type="button" class="lgi-again">↻ Ξανά</button>', 1).replace('<section class="hero" ', '<section class="hero" data-first="9000" ', 1)
     page("index-intro.html", "Δοκιμή: εισαγωγή λογότυπου | Ηχοδιακόσμηση", "Δοκιμαστική αρχική: το λογότυπο σχηματίζεται από το καρδιογράφημα.",
          intro, [], "index", canon_fn="index.html", robots="noindex", sitemap=False)
@@ -902,7 +927,7 @@ def build():
     # page (photos only). js/intro2.js, ".i2" block in css/petrol.css. Without JavaScript or with reduced motion: the final hero.
     car2 = re.sub(r'<figure class="slide on".*?</figure>\n?', '', car, count=1, flags=re.S).replace('<figure class="slide" ', '<figure class="slide on" ', 1)
     car2 = re.sub(r'<button type="button" class="dot" data-go="0"[^>]*></button>', '', car2, count=1)
-    for k in range(1, 6): car2 = car2.replace(f'data-go="{k}"', f'data-go="{k-1}"').replace(f'aria-label="Εικόνα {k+1}"', f'aria-label="Εικόνα {k}"').replace(f'aria-label="{k+1} από 6"', f'aria-label="{k} από 5"')
+    for k in range(1, CAR_N): car2 = car2.replace(f'data-go="{k}"', f'data-go="{k-1}"').replace(f'aria-label="Εικόνα {k+1}"', f'aria-label="Εικόνα {k}"').replace(f'aria-label="{k+1} από {CAR_N}"', f'aria-label="{k} από {CAR_N-1}"')
     car2 = car2.replace('class="dot" data-go="0"', 'class="dot" data-go="0" aria-current="true"', 1)
     # No flash of the finished page before the intro (Kostas 2026-12-19): intro2.js is deferred, so the browser could paint the
     # final hero for an instant before the script switched to the intro. This inline script in <head> runs before the first paint,
