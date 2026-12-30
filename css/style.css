@@ -1,43 +1,18 @@
-/* Self-hosted Google Fonts (Inter Tight, Noto Serif Display): latin + greek subsets, same unicode ranges as fonts.googleapis.com */
-@font-face {font-family:'Inter Tight';font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/inter-tight-greek-ext.woff2) format('woff2');unicode-range:U+1F00-1FFF}
-@font-face {font-family:'Inter Tight';font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/inter-tight-greek.woff2) format('woff2');unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
-@font-face {font-family:'Inter Tight';font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/inter-tight-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face {font-family:'Inter Tight';font-style:normal;font-weight:300;font-display:swap;src:url(../fonts/inter-tight-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face {font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-tight-greek-ext.woff2) format('woff2');unicode-range:U+1F00-1FFF}
-@font-face {font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-tight-greek.woff2) format('woff2');unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
-@font-face {font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-tight-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face {font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-tight-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face {font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/inter-tight-greek-ext.woff2) format('woff2');unicode-range:U+1F00-1FFF}
-@font-face {font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/inter-tight-greek.woff2) format('woff2');unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
-@font-face {font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/inter-tight-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face {font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/inter-tight-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face {font-family:'Noto Serif Display';font-style:italic;font-weight:300;font-stretch:100%;font-display:swap;src:url(../fonts/noto-serif-display-italic-greek-ext.woff2) format('woff2');unicode-range:U+1F00-1FFF}
-@font-face {font-family:'Noto Serif Display';font-style:italic;font-weight:300;font-stretch:100%;font-display:swap;src:url(../fonts/noto-serif-display-italic-greek.woff2) format('woff2');unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
-@font-face {font-family:'Noto Serif Display';font-style:italic;font-weight:300;font-stretch:100%;font-display:swap;src:url(../fonts/noto-serif-display-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face {font-family:'Noto Serif Display';font-style:italic;font-weight:300;font-stretch:100%;font-display:swap;src:url(../fonts/noto-serif-display-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face {font-family:'Noto Serif Display';font-style:normal;font-weight:300;font-stretch:100%;font-display:swap;src:url(../fonts/noto-serif-display-greek-ext.woff2) format('woff2');unicode-range:U+1F00-1FFF}
-@font-face {font-family:'Noto Serif Display';font-style:normal;font-weight:300;font-stretch:100%;font-display:swap;src:url(../fonts/noto-serif-display-greek.woff2) format('woff2');unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
-@font-face {font-family:'Noto Serif Display';font-style:normal;font-weight:300;font-stretch:100%;font-display:swap;src:url(../fonts/noto-serif-display-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face {font-family:'Noto Serif Display';font-style:normal;font-weight:300;font-stretch:100%;font-display:swap;src:url(../fonts/noto-serif-display-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face {font-family:'Noto Serif Display';font-style:normal;font-weight:400;font-stretch:100%;font-display:swap;src:url(../fonts/noto-serif-display-greek-ext.woff2) format('woff2');unicode-range:U+1F00-1FFF}
-@font-face {font-family:'Noto Serif Display';font-style:normal;font-weight:400;font-stretch:100%;font-display:swap;src:url(../fonts/noto-serif-display-greek.woff2) format('woff2');unicode-range:U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF}
-@font-face {font-family:'Noto Serif Display';font-style:normal;font-weight:400;font-stretch:100%;font-display:swap;src:url(../fonts/noto-serif-display-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face {font-family:'Noto Serif Display';font-style:normal;font-weight:400;font-stretch:100%;font-display:swap;src:url(../fonts/noto-serif-display-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* VOICE occasion, premium and restrained: a high-end events house, not a tech product
    IDEA the printed programme of an evening event: black card stock, ivory type, fine rules
    PICTURE the client's neon logo shown as a framed plate, the only colour on the page
    COLOUR charcoal black ground, warm ivory ink, champagne hairline accent; no gradients, no glow
-   TYPE Noto Serif Display (light, high contrast) + Inter Tight
+   TYPE Manrope (css/petrol.css)
    LAYOUT editorial split hero (type left, logo plate right); ruled lists and columns below; phone stacks plate first */
 :root{color-scheme:dark;--bg:#0a0c13;--bg2:#0e1220;--panel:#141a2d;--line:rgba(222,230,255,.11);--line2:rgba(222,230,255,.22);--ink:#f3f2ee;--mute:#a4a9bb;--gold:#93b8ff;--pulse:#78b8ff;--logo:#2a1670;--navy:#121a3e;--max:1240px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Manrope",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--ink);text-decoration-color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
 @media(hover:hover){a:hover{color:var(--gold)}}
-h1,h2,h3{font-family:"Noto Serif Display",Georgia,serif;font-weight:300;line-height:1.08;letter-spacing:-.015em;margin:0 0 .45em}
+h1,h2,h3{font-family:"Manrope",sans-serif;font-weight:300;line-height:1.08;letter-spacing:-.015em;margin:0 0 .45em}
 h1{font-size:clamp(40px,5.6vw,76px)}
 h2{font-size:clamp(32px,3.8vw,52px)}
 h3{font-size:clamp(22px,1.9vw,27px);font-weight:400}
@@ -59,7 +34,7 @@ p{margin:0 0 1em}
 .brand img{height:74px;width:auto;flex:none}
 @media(max-width:480px){.brand img{height:70px}}
 .nav{display:flex;gap:2px;margin-left:auto;align-items:center}
-.nav a,.nav button{color:var(--mute);text-decoration:none;font:400 15px "Inter Tight",sans-serif;padding:10px 12px;white-space:nowrap;background:none;border:0;cursor:pointer}
+.nav a,.nav button{color:var(--mute);text-decoration:none;font:400 15px "Manrope",sans-serif;padding:10px 12px;white-space:nowrap;background:none;border:0;cursor:pointer}
 .nav a[aria-current=page]{color:var(--ink)}@media(hover:hover){.nav a:hover,.nav button:hover{color:var(--ink)}}
 .nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--gold)}
 .dd{position:relative}
@@ -67,7 +42,7 @@ p{margin:0 0 1em}
 .dd-menu{position:absolute;top:100%;left:0;min-width:220px;width:max-content;max-width:min(420px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);padding:10px 0;display:none}
 .dd:hover .dd-menu,.dd:focus-within .dd-menu{display:grid}
 .dd-menu a{padding:9px 20px;white-space:normal;overflow-wrap:anywhere}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:500 15px "Inter Tight",sans-serif;letter-spacing:.02em;text-decoration:none;padding:15px 26px;border:1px solid transparent;border-radius:2px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:500 15px "Manrope",sans-serif;letter-spacing:.02em;text-decoration:none;padding:15px 26px;border:1px solid transparent;border-radius:2px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
 .btn svg{width:18px;height:18px;flex:none}
 .btn-p{background:var(--ink);color:#0c0c0d}
 @media(hover:hover){.btn-p:hover{background:#cfe0ff;color:#0a0c13}}
@@ -85,19 +60,14 @@ p{margin:0 0 1em}
 .slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s ease}
 .slide.on{opacity:1}
 .slide img,.slide picture{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
-.slide .main,.slide .main img{inset:auto;top:50%;right:-2%;left:auto;transform:translateY(-50%);width:min(62%,960px);height:auto;object-fit:fill}
-.slide .main img{position:static;transform:none;width:100%;-webkit-mask-image:radial-gradient(ellipse 52% 54% at 50% 48%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 52% 54% at 50% 48%,#000 62%,transparent 100%)}
-.slide .blur{filter:blur(28px) saturate(1.2);transform:scale(1.15);opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent 25%,#000 70%);mask-image:linear-gradient(90deg,transparent 25%,#000 70%)}
-.slide .fit{object-fit:contain;object-position:center;height:86%;top:7%;left:auto;right:10%;width:36%}
-.slide.ph{background:radial-gradient(45% 60% at 72% 50%,#3b2aa0 0%,var(--logo) 40%,transparent 100%)}
-.slide.ph span{position:absolute;top:48%;left:52%;right:4%;text-align:center;color:rgba(255,255,255,.55);font-size:14px}
+
 .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,12,19,.94) 0%,rgba(10,12,19,.82) 32%,rgba(18,14,60,.35) 58%,rgba(18,14,60,.05) 80%),linear-gradient(180deg,rgba(10,12,19,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 70%,var(--bg) 100%)}
 .hero .in{width:100%;max-width:calc(var(--max) + 10vw);margin:0 auto;padding:clamp(40px,5vw,64px) max(5vw,16px)}
 .hero h1{max-width:13ch;font-size:clamp(40px,4.2vw,60px)}
 .hero .lead{max-width:44ch}
-.hero .row{max-width:620px}
+
 .hero .lead{color:#d6daea}
-.hero .row{display:flex;flex-direction:column;align-items:flex-start;gap:26px}
+
 /* carousel controls sit on the picture itself, so picture and controls are always seen together */
 .car{position:absolute;z-index:2;right:max(5vw,16px);bottom:26px;display:flex;align-items:center;gap:8px}
 .car button{background:rgba(10,12,19,.6);border:1px solid rgba(255,255,255,.38);color:#fff;width:44px;height:44px;border-radius:2px;cursor:pointer;font-size:18px;line-height:1;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -109,33 +79,15 @@ p{margin:0 0 1em}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .facts li{padding:22px 16px 0 0;font-size:15px;color:var(--mute);line-height:1.4}
-.facts b{display:block;font:300 clamp(30px,3vw,44px)/1.1 "Noto Serif Display",serif;color:var(--ink);margin-bottom:6px}
-@media(max-width:900px){.hero{min-height:0;display:block;background:var(--bg)}.slides{position:relative;aspect-ratio:900/536}.slide .main,.slide .main img{top:0;left:0;right:auto;transform:none;width:100%;height:100%;object-fit:cover;-webkit-mask-image:none;mask-image:none}.slide .fit{right:auto;left:25%;width:50%}.slide.ph span{left:0;right:0;top:45%}.hero .row{max-width:none}.slide .fit{height:88%}.shade{bottom:auto;height:0;padding-bottom:calc(100% * 536 / 900);background:linear-gradient(180deg,rgba(42,22,112,0) 55%,var(--bg) 100%)}.hero .in{padding-block:8px 40px}.hero .in{padding-top:8px}.car{top:0;left:0;right:0;bottom:auto;aspect-ratio:900/536;justify-content:center;align-items:flex-end;gap:0;padding-bottom:2px;pointer-events:none}.car button{pointer-events:auto}.car [data-car]{position:absolute;top:50%;transform:translateY(-50%)}.car [data-car=prev]{left:10px}.car [data-car=next]{right:10px}.car .dot{width:30px}}
+.facts b{display:block;font:300 clamp(30px,3vw,44px)/1.1 "Manrope",sans-serif;color:var(--ink);margin-bottom:6px}
+@media(max-width:900px){.hero{min-height:0;display:block;background:var(--bg)}.slides{position:relative;aspect-ratio:900/536}.shade{bottom:auto;height:0;padding-bottom:calc(100% * 536 / 900);background:linear-gradient(180deg,rgba(42,22,112,0) 55%,var(--bg) 100%)}.hero .in{padding-block:8px 40px}.hero .in{padding-top:8px}.car{top:0;left:0;right:0;bottom:auto;aspect-ratio:900/536;justify-content:center;align-items:flex-end;gap:0;padding-bottom:2px;pointer-events:none}.car button{pointer-events:auto}.car [data-car]{position:absolute;top:50%;transform:translateY(-50%)}.car [data-car=prev]{left:10px}.car [data-car=next]{right:10px}.car .dot{width:30px}}
 
-/* LED divider (variation C) */
-.leds{height:170px;margin:0;padding:0 max(2vw,8px)}
-.leds canvas{display:block;width:100%;height:100%}
-.ecg{height:150px;margin:0;padding:0 max(2vw,8px)}
-.ecg canvas{display:block;width:100%;height:100%}
-@media(max-width:700px){.ecg{height:110px}}
-@media(max-width:700px){.leds{height:120px}}
-/* spectrum divider (variation B) */
-.spec{height:140px;margin:0}
-.spec canvas{display:block;width:100%;height:100%}
-@media(max-width:700px){.spec{height:100px}}
-/* equalizer divider: colours via --pulse */
-.eq{display:flex;align-items:center;gap:3px;height:84px;padding:0 max(2vw,8px);margin:8px 0;overflow:hidden}
-.eq span{flex:1 1 0;height:100%;background:var(--pulse);border-radius:2px;opacity:.85;transform:scaleY(calc(var(--h) * .35));animation:eq var(--d) ease-in-out var(--dl) infinite alternate}
-.eq span:nth-child(3n){opacity:.55}
-@keyframes eq{0%{transform:scaleY(.06)}55%{transform:scaleY(calc(var(--h) * .6))}100%{transform:scaleY(var(--h))}}
-@media(max-width:700px){.eq{height:64px;gap:2px}.eq span:nth-child(even){display:none}}
-@media(prefers-reduced-motion:reduce){.eq span{animation:none}.slide{transition:none}.card *,.card::before,.pk article,.pk article *,.pk article::before{transition:none!important}}
 
-/* page hero */
-.phero{padding:clamp(48px,7vw,96px) max(5vw,16px) clamp(40px,5vw,72px);background:radial-gradient(90% 120% at 80% -20%,#2a1670 0%,#151c45 38%,var(--bg) 78%)}
-.phero .wrap{display:block}
-.phero h1{max-width:22ch}
-.phero .ico{display:none}
+
+
+@media(prefers-reduced-motion:reduce){.slide{transition:none}.card *,.card::before,.pk article,.pk article *,.pk article::before{transition:none!important}}
+
+
 .crumbs{font-size:14px;color:var(--mute);margin-bottom:28px}
 .crumbs a{color:var(--mute);text-decoration:none}
 @media(hover:hover){.crumbs a:hover{color:var(--ink)}}
@@ -170,26 +122,24 @@ a.card:focus-visible h3{transform:translateY(-2px) scale(1.04);transform-origin:
 .prose h2{margin-top:1.2em;font-size:clamp(28px,3vw,38px)}
 .feat{list-style:none;padding:0;margin:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));column-gap:48px}
 .feat li{padding:22px 0;border-bottom:1px solid var(--line)}
-.feat b{display:block;font:400 22px/1.25 "Noto Serif Display",serif;margin-bottom:6px}
+.feat b{display:block;font:400 22px/1.25 "Manrope",sans-serif;margin-bottom:6px}
 .feat span{color:var(--mute);font-size:16px}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));column-gap:28px;padding:0;margin:0;list-style:none;border-top:1px solid var(--line)}
 .chips li{border-bottom:1px solid var(--line)}
-.chips a,.chips li>span{display:block;padding:20px 20px 20px 0;color:var(--ink);text-decoration:none;font:300 clamp(21px,2vw,26px) "Noto Serif Display",serif}
+.chips a{display:block;padding:20px 20px 20px 0;color:var(--ink);text-decoration:none;font:300 clamp(21px,2vw,26px) "Manrope",sans-serif}
 .chips a::after{content:" →";color:var(--gold)}
 @media(hover:hover){.chips a:hover{color:var(--gold)}}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.filters button{font:400 15px "Inter Tight",sans-serif;color:var(--mute);background:none;border:1px solid var(--line);padding:10px 18px;border-radius:2px;cursor:pointer}
+.filters button{font:400 15px "Manrope",sans-serif;color:var(--mute);background:none;border:1px solid var(--line);padding:10px 18px;border-radius:2px;cursor:pointer}
 .filters button[aria-pressed=true]{color:#0c0c0d;background:var(--ink);border-color:var(--ink)}@media(hover:hover){.filters button:hover{color:#0c0c0d;background:var(--ink);border-color:var(--ink)}}
-.quote{font:italic 300 clamp(28px,3.2vw,44px)/1.2 "Noto Serif Display",serif;margin:0;color:var(--ink)}
-.quote small{display:block;font:400 15px "Inter Tight",sans-serif;font-style:normal;color:var(--mute);margin-top:18px}
-.stage{border:1px solid var(--line2);padding:10px}
-.stage img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.quote{font:italic 300 clamp(28px,3.2vw,44px)/1.2 "Manrope",sans-serif;margin:0;color:var(--ink)}
+.quote small{display:block;font:400 15px "Manrope",sans-serif;font-style:normal;color:var(--mute);margin-top:18px}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 36px;counter-reset:s;padding:0;margin:0;list-style:none}
 .steps li{padding:22px 0 0;border-top:1px solid var(--line2)}
-.steps li::before{counter-increment:s;content:counter(s);display:block;font:300 44px/1 "Noto Serif Display",serif;color:var(--gold);margin-bottom:20px}
-.steps b{display:block;font:400 22px "Noto Serif Display",serif;margin-bottom:8px}
+.steps li::before{counter-increment:s;content:counter(s);display:block;font:300 44px/1 "Manrope",sans-serif;color:var(--gold);margin-bottom:20px}
+.steps b{display:block;font:400 22px "Manrope",sans-serif;margin-bottom:8px}
 .steps span{color:var(--mute);font-size:16px}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
@@ -225,20 +175,18 @@ a.card:focus-visible h3{transform:translateY(-2px) scale(1.04);transform-origin:
 .gal figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--panel)}
 .gal figure.wide{aspect-ratio:8/5}
 @media(min-width:640px){.gal{grid-auto-flow:dense}.gal figure.wide{grid-column:span 2;aspect-ratio:1.65;justify-self:stretch;align-self:stretch}.gal figure.wide img{position:absolute;inset:0}}
-.gal figure.ph{display:grid;place-items:center;border:1px solid var(--line)}
-.gal figure.ph svg{width:40px;height:40px;color:var(--line2)}
+
 .gal img{width:100%;height:100%;object-fit:cover}
 .gal picture{display:block;width:100%;height:100%}
 @media(min-width:640px){.gal figure.wide picture{position:absolute;inset:0}}
 .gal.strip{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;font-size:14px;color:var(--mute);background:linear-gradient(transparent,rgba(0,0,0,.75))}
 
 /* faq */
 .faqgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,6vw,96px);align-items:start}
 @media(max-width:860px){.faqgrid{grid-template-columns:1fr}}
 .faq{border-top:1px solid var(--line2)}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;font:400 20px/1.35 "Noto Serif Display",serif;padding:22px 44px 22px 0;position:relative}
+.faq summary{cursor:pointer;list-style:none;font:400 20px/1.35 "Manrope",sans-serif;padding:22px 44px 22px 0;position:relative}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";position:absolute;right:6px;top:32px;width:12px;height:12px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:rotate(45deg);transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(-135deg);top:36px}
@@ -253,7 +201,7 @@ a.card:focus-visible h3{transform:translateY(-2px) scale(1.04);transform-origin:
 .way small{color:var(--mute);font-size:14px;overflow-wrap:anywhere}
 .way.multi{flex-wrap:wrap;align-items:center}
 @media(min-width:900px){.ways{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.way.multi .num{font:300 26px/1.1 "Noto Serif Display",serif;color:var(--ink);text-decoration:none;display:block;margin-top:2px}
+.way.multi .num{font:300 26px/1.1 "Manrope",sans-serif;color:var(--ink);text-decoration:none;display:block;margin-top:2px}
 .way.multi .opts{display:flex;flex-wrap:wrap;gap:8px;width:100%;padding-left:40px}
 .way.multi .opts a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-size:14px}
 @media(hover:hover){.way.multi .opts a:hover{border-color:var(--ink);background:var(--bg)}}
@@ -262,7 +210,7 @@ a.card:focus-visible h3{transform:translateY(-2px) scale(1.04);transform-origin:
 form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
 .f .full{grid-column:1/-1}
 .f label{display:grid;gap:8px;font-size:14px;color:var(--mute)}
-.f input,.f select,.f textarea{font:16px "Inter Tight",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line2);border-radius:0;padding:10px 0;width:100%}
+.f input,.f select,.f textarea{font:16px "Manrope",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line2);border-radius:0;padding:10px 0;width:100%}
 .f select option{background:#161617}
 .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-bottom-color:var(--gold)}
 .f textarea{border:1px solid var(--line2);padding:12px}
@@ -285,7 +233,7 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
 /* footer */
 .foot{background:#07080d;color:var(--mute);font-size:15px;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 .foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
-.foot h4{color:var(--ink);font:500 14px "Inter Tight",sans-serif;letter-spacing:.04em;margin:0 0 16px}
+.foot h4{color:var(--ink);font:500 14px "Manrope",sans-serif;letter-spacing:.04em;margin:0 0 16px}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .foot a{color:var(--mute);text-decoration:none}
 @media(hover:hover){.foot a:hover{color:var(--ink)}}
@@ -305,10 +253,9 @@ form.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}
 
 /* mobile call bar */
 .callbar{display:none}
-@media(max-width:700px){.callbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(10,12,19,.96);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));gap:8px}.callbar a{display:flex;align-items:center;justify-content:center;gap:8px;font:500 14px "Inter Tight",sans-serif;color:var(--ink);text-decoration:none;padding:12px 6px;border:1px solid var(--line)}.callbar a:first-child{background:var(--ink);color:#0a0c13;border-color:var(--ink)}.callbar svg{width:18px;height:18px}body{padding-bottom:76px}}
+@media(max-width:700px){.callbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(10,12,19,.96);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));gap:8px}.callbar a{display:flex;align-items:center;justify-content:center;gap:8px;font:500 14px "Manrope",sans-serif;color:var(--ink);text-decoration:none;padding:12px 6px;border:1px solid var(--line)}.callbar a:first-child{background:var(--ink);color:#0a0c13;border-color:var(--ink)}.callbar svg{width:18px;height:18px}body{padding-bottom:76px}}
 
-/* draft notes: remove before launch */
-.draft{border-left:2px solid #d98b3a;color:#e0a463;padding:6px 0 6px 14px;font-size:14px;margin:18px 0}
+
 /* service pages: same hero as the home page, one photo (img/<slug>.jpg), no carousel */
 .hero.sub{min-height:clamp(440px,58svh,580px)}
 .hero.sub h1{max-width:19ch;font-size:clamp(34px,3.5vw,50px)}
@@ -362,7 +309,7 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 @media(min-width:901px){.hero.low .in h2{max-width:13ch}}
 /* Short screens in landscape (phones turned sideways): slimmer header with the call button in it instead of the bottom call bar,
    and heroes whose picture leaves room for the headline */
-@media(max-height:500px) and (orientation:landscape){.top .wrap{height:56px}.brand img{height:46px}.top .wrap>.btn{display:inline-flex;margin-left:auto;order:2}.top .wrap>.burger{margin-left:12px;order:3}.nav{max-height:calc(100svh - 57px)}.callbar{display:none!important}body{padding-bottom:0}.slides,.car{aspect-ratio:auto!important;height:50svh}.shade{padding-bottom:0!important;height:50svh}.hero h1,.hero.sub h1{font-size:30px;max-width:24ch}.hero .in{padding-top:6px}.hero.sub .crumbs{margin-bottom:10px}.lgm.js .lgm-copy{padding-bottom:12px}.lgm-copy h1{font-size:22px;margin-bottom:8px}.lgm-copy .ctas .btn{padding-block:9px}.lg3.js .lg3-hint{bottom:12px}}
+@media(max-height:500px) and (orientation:landscape){.top .wrap{height:56px}.brand img{height:46px}.top .wrap>.btn{display:inline-flex;margin-left:auto;order:2}.top .wrap>.burger{margin-left:12px;order:3}.nav{max-height:calc(100svh - 57px)}.callbar{display:none!important}body{padding-bottom:0}.slides,.car{aspect-ratio:auto!important;height:50svh}.shade{padding-bottom:0!important;height:50svh}.hero h1,.hero.sub h1{font-size:30px;max-width:24ch}.hero .in{padding-top:6px}.hero.sub .crumbs{margin-bottom:10px}}
 @media(max-width:1260px){.nav .dd>button{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;padding:12px 12px;font-size:16px;color:var(--ink)}.nav>a{padding:12px 12px;font-size:16px}.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd-menu{display:none}.dd.open .dd-menu{display:grid;padding-bottom:8px}.dd.open>button{color:var(--gold)}.nav .dd+.dd,.nav .dd+a,.nav>a+a,.nav>a+.dd{border-top:1px solid var(--line)}body.nav-open .callbar{display:none}}
 /* screen-size fixes (audit 2026-12-09) */
 @media(max-width:400px){.facts{grid-template-columns:1fr}.facts li{display:flex;align-items:baseline;gap:16px;padding:14px 0 0}.facts b{flex:none;min-width:58px;margin:0}}
@@ -370,8 +317,7 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 @media(min-width:1100px){.grid:has(>:nth-child(4):last-child),.grid:has(>:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:700px){.pk:not(.pk5):has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:640px) and (max-width:899px){.pk.pk5 article:last-child{grid-column:1/-1}}
-@media(min-width:1921px){.hero:not(.sub) .slide .main{right:calc((100% - 1800px) / 2)}.hero:not(.sub) .slide .fit{right:calc((100% - 1800px) / 2 + 4%)}}
-@media(max-width:700px){.leds{height:84px}.ecg{height:90px}}
+
 .legal a{display:inline-block;padding:8px 0}.legal-l{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}.legal .credit{align-self:center;opacity:.8}.crumbs a{display:inline-block;padding:4px 0}
 @media(min-width:1921px){.hero:not(.sub) .car{right:calc((100% - 1800px) / 2 + 2%)}}
 .callbar{grid-template-columns:3fr 2fr}.callbar a{font-size:16px;font-weight:600;padding-block:14px}
@@ -384,7 +330,6 @@ svg.brand{fill:currentColor!important;stroke:none!important}
 @media(min-width:1261px){.nav>*{flex:none}}
 .burger{flex:none}
 @media(pointer:coarse){.crumbs a{padding:10px 0}.way.multi .num{padding:6px 0}}
-
 
 /* touch screens: the box nearest the middle of the screen gets the hover look (.hot, set by main.js) */
 .card.hot::before{transform:scaleX(1)}.card.hot::after{opacity:1}

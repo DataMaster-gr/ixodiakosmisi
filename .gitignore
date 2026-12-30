@@ -2,3 +2,5 @@
 ixodiakosmisi-config.php
 # Rate-limit counters of contact.php
 .ixodiakosmisi-rl/
+# Python cache
+__pycache__/

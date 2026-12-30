@@ -44,24 +44,6 @@
     document.querySelectorAll('.gal figure').forEach(fig => { fig.hidden = f !== 'all' && fig.dataset.cat !== f; });
   }));
 
-  // contact form: prefill package, handle submit
-  const form = document.getElementById('contact-form');
-  if (form) {
-    try {
-      const p = new URLSearchParams(location.search).get('paketo');
-      if (p) { const t = form.querySelector('#msg'); t.value = 'Ενδιαφέρομαι για το πακέτο «' + p + '». '; }
-    } catch (e) {}
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      const endpoint = form.dataset.endpoint;
-      const done = msg => { let ok = form.querySelector('.ok'); if (!ok) { ok = document.createElement('p'); ok.className = 'ok'; form.appendChild(ok); } ok.textContent = msg; };
-      if (!endpoint) { done('Προεπισκόπηση: η φόρμα θα συνδεθεί με το email της επιχείρησης στην τελική έκδοση. Μέχρι τότε καλέστε στο 6945 303 729.'); return; }
-      fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-        .then(r => { if (!r.ok) throw 0; form.reset(); done('Ευχαριστούμε! Λάβαμε το μήνυμά σας και θα σας καλέσουμε σύντομα.'); })
-        .catch(() => done('Κάτι δεν πήγε καλά. Καλέστε μας στο 6945 303 729 ή στείλτε email στο events@ixodiakosmisi.gr.'));
-    });
-  }
   // online booking form (kratisi.html): one «Αποστολή» button. It posts to contact.php (data-endpoint), which checks the fields
   // and e-mails the booking. Where PHP does not run (GitHub Pages, previews) the visitor sees the phone number instead.
   const bk = document.getElementById('booking-form');
@@ -125,127 +107,33 @@
     h.addEventListener('touchcancel', play, { passive: true });
     if (first && !still) t = setTimeout(() => { go(i + 1); play(); }, first); else play();
   }
-  // spectrum divider (variation B): coloured bar clusters + flowing waves. Palette is easy to change below.
-  const SPEC_HUES = [160, 190, 222, 268, 318, 345, 22, 48]; // green, cyan, blue, violet, magenta, red, orange, yellow
-  const hueAt = x => { const p = x * (SPEC_HUES.length - 1), i = Math.floor(p), f = p - i; const a = SPEC_HUES[i], b = SPEC_HUES[Math.min(i + 1, SPEC_HUES.length - 1)]; let d = b - a; if (d < -180) d += 360; return (a + d * f + 360) % 360; };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.spec canvas').forEach(cv => {
-    const ctx = cv.getContext('2d'); let W = 0, H = 0, vis = true, raf = 0;
-    const bumps = [{c: .14, w: .075, f: 1.3, p: 0}, {c: .38, w: .07, f: 1.7, p: 1.4}, {c: .62, w: .08, f: 1.1, p: 2.6}, {c: .86, w: .07, f: 1.5, p: 4.1}];
-    let seeds = [];
-    const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); const n = Math.floor(W / (W < 600 ? 7 : 9)); seeds = Array.from({length: n}, (_, i) => ({f: 2 + ((i * 7919) % 97) / 18, p: ((i * 104729) % 360) / 57})); };
-    const env = (x, t) => bumps.reduce((s, b) => s + (0.72 + 0.28 * Math.sin(t * b.f + b.p)) * Math.exp(-((x - b.c) ** 2) / (2 * b.w * b.w)), 0);
-    const draw = t => {
-      ctx.clearRect(0, 0, W, H); const mid = H / 2, n = seeds.length, step = W / n, bw = Math.max(2, step * .55);
-      ctx.globalCompositeOperation = 'lighter';
-      for (let i = 0; i < n; i++) {
-        const x = (i + .5) / n, e = Math.min(1.1, env(x, t)), j = 0.6 + 0.4 * Math.sin(t * seeds[i].f + seeds[i].p);
-        const h = Math.max(4, H * .48 * e * j), hue = hueAt(x), X = i * step + (step - bw) / 2;
-        const g = ctx.createLinearGradient(0, mid - h, 0, mid + h);
-        g.addColorStop(0, `hsla(${hue},95%,60%,0)`); g.addColorStop(.42, `hsla(${hue},95%,62%,.85)`); g.addColorStop(.5, `hsla(${hue},90%,85%,1)`); g.addColorStop(.58, `hsla(${hue},95%,62%,.85)`); g.addColorStop(1, `hsla(${hue},95%,60%,0)`);
-        ctx.fillStyle = g; ctx.fillRect(X, mid - h, bw, h * 2);
-        if (e > .25) { ctx.fillStyle = `hsla(${hue},95%,60%,${.12 * e})`; ctx.fillRect(X - bw * .6, mid - h * .8, bw * 2.2, h * 1.6); }
-      }
-      const lg = ctx.createLinearGradient(0, 0, W, 0); SPEC_HUES.forEach((h, k) => lg.addColorStop(k / (SPEC_HUES.length - 1), `hsla(${h},90%,75%,.55)`));
-      ctx.strokeStyle = lg; ctx.lineWidth = 1;
-      for (let k = 0; k < 9; k++) {
-        ctx.beginPath();
-        for (let px = 0; px <= W; px += 4) { const x = px / W, a = H * .2 * (0.35 + Math.min(1, env(x, t * .8))); const y = mid + a * Math.sin(x * 11 + t * 1.6 + k * .33) * (0.75 + .25 * Math.sin(t + k)); px ? ctx.lineTo(px, y) : ctx.moveTo(px, y); }
-        ctx.stroke();
-      }
-      ctx.globalCompositeOperation = 'source-over';
-    };
-    const loop = ms => { draw(ms / 1000); if (vis && !still) raf = requestAnimationFrame(loop); };
-    size(); draw(1.2);
-    new ResizeObserver(() => { size(); draw(performance.now() / 1000); }).observe(cv);
-    if (!still) new IntersectionObserver(es => { vis = es[0].isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(loop); }).observe(cv);
-  });
-  // LED equalizer divider (variation C): segmented columns, cyan→blue→violet→magenta, with reflection and peak ghosts
-  const LED_HUES = [188, 205, 222, 250, 275, 300, 292, 278];
-  const ledHue = x => { const p = x * (LED_HUES.length - 1), i = Math.floor(p), f = p - i; return LED_HUES[i] + ((LED_HUES[Math.min(i + 1, LED_HUES.length - 1)] - LED_HUES[i]) * f); };
-  document.querySelectorAll('.leds canvas').forEach(cv => {
-    const ctx = cv.getContext('2d'); let W = 0, H = 0, cols = [], vis = true, raf = 0, last = 0;
-    const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); const n = Math.max(10, Math.floor(W / (W < 600 ? 22 : 34))); cols = Array.from({length: n}, (_, i) => ({f: 1.1 + ((i * 7919) % 89) / 40, p: ((i * 104729) % 360) / 57, v: .3, pk: .3})); };
-    const draw = (t, dt) => {
-      ctx.clearRect(0, 0, W, H);
-      const n = cols.length, gap = W < 600 ? 4 : 6, cw = (W - gap * (n - 1)) / n, seg = W < 600 ? 4 : 5, sg = W < 600 ? 3 : 4, stp = seg + sg;
-      const base = Math.round(H * .64), up = base - 4, maxSeg = Math.floor(up / stp), refl = Math.floor((H - base) / stp);
-      for (let i = 0; i < n; i++) {
-        const c = cols[i], x = i / (n - 1);
-        const wave = .5 + .5 * Math.sin(x * 6.5 - t * 1.9), beat = .5 + .5 * Math.sin(t * c.f * 2.2 + c.p);
-        const target = Math.min(1, .12 + .55 * wave * (.5 + .5 * beat) + .33 * beat * beat);
-        c.v += (target - c.v) * Math.min(1, dt * 9);
-        c.pk = Math.max(c.v, c.pk - dt * .35);
-        const lit = Math.max(1, Math.round(c.v * maxSeg)), peak = Math.round(c.pk * maxSeg) + 3, hue = ledHue(x), X = i * (cw + gap);
-        for (let s = 0; s < maxSeg; s++) {
-          const y = up - (s + 1) * stp + sg;
-          if (s < lit) { const l = 52 + 18 * (s / maxSeg); ctx.fillStyle = `hsl(${hue},92%,${l}%)`; }
-          else if (s < peak) ctx.fillStyle = `hsla(${hue},80%,70%,.09)`;
-          else continue;
-          ctx.fillRect(X, y, cw, seg);
-        }
-        ctx.fillStyle = `hsl(${hue},95%,62%)`; ctx.fillRect(X - gap / 2, base - 3, cw + gap, 3);
-        const rl = Math.min(refl, Math.round(lit * .7));
-        for (let s = 0; s < rl; s++) { ctx.fillStyle = `hsla(${hue},90%,68%,${.38 * (1 - s / Math.max(refl, 1))})`; ctx.fillRect(X, base + 3 + s * stp + sg, cw, seg); }
-      }
-    };
-    const loop = ms => { const t = ms / 1000, dt = Math.min(.05, t - (last || t)); last = t; draw(t, dt); if (vis && !still) raf = requestAnimationFrame(loop); };
-    size(); for (let k = 0; k < 40; k++) draw(1 + k * .03, .03);
-    new ResizeObserver(() => { size(); draw(performance.now() / 1000, .5); }).observe(cv);
-    if (!still) new IntersectionObserver(es => { vis = es[0].isIntersecting; cancelAnimationFrame(raf); last = 0; if (vis) raf = requestAnimationFrame(loop); }).observe(cv);
-  });
-  // heartbeat divider (variation D): an electric heart-pulse signal. A fixed (invisible) cardiogram runs across the whole
-  // width and a short bright neon section of it is "written" along the line, like a monitor trace: the head travels
-  // along the path at a steady speed, so it climbs and drops through every spike instead of revealing it at once.
-  // After a pass the line stays dark for a moment, then it repeats. The same pulse runs behind the headphones of the logo intro
-  // (canvas.ecg-pulse, index-logo3.html), set up by data- attributes: beats = R-peak x positions (fraction of the width) : height,
-  // spf = beat width (fraction of the width), amp = height (fraction of the canvas), y = baseline, x0/x1 = where the line starts and
-  // ends, gap = dark pause in seconds, lw=auto = line widths scaled to the canvas width.
-  // look=flat (the divider of the new brand, .pdiv): peaks in the style of the logo's cardiogram (a small bump, or a sharp spike
-  // up and down) run across the whole width, with random heights, directions and spacing, and a new random line for every pass.
-  // The line itself is not shown (Kostas: no track ahead of the light); the lit section is a plain ivory stroke, with no pen
-  // point and no glow, as in the flat logo. data-speed = seconds the lit section takes to pass a point.
-  const BEAT = [[0, 0], [.03, -.1], [.06, 1], [.1, -.66], [.145, .3], [.17, .04], [.2, .24], [.235, -.05], [.26, 0], [1, 0]];
-  document.querySelectorAll('.ecg canvas, canvas.ecg-pulse, .pdiv canvas').forEach(cv => {
-    const ctx = cv.getContext('2d'), o = cv.dataset, num = (k, v) => o[k] != null ? +o[k] : v, flat = o.look === 'flat', brand = o.look === 'brand', lm = o.loop;
-    let W = 0, H = 0, d = 1, pts = [], acc = [], total = 0, L = 600, lw = 1, vis = true, raf = 0, gen = null, ps = 0;
+  // heartbeat divider (.pdiv, PULSE in build.py): a pen of light writes a cardiogram along an invisible line, climbing and
+  // dropping through every spike, with a turquoise glow and an ivory core. data- attributes: beats = R-peak x positions (fraction of the
+  // width) : height, spf = beat width (fraction of the width), amp = height (fraction of the canvas), x0/x1 = where the line starts and
+  // ends, lw=auto = line widths scaled to the canvas width, speed = seconds the lit section takes to pass a point, trail = how much of
+  // the path stays lit behind the pen; it fades to nothing and nothing shows ahead of the pen (client's choice of 2026-12-20).
+  const BEAT = [[0, 0], [.03, -.1], [.06, 1], [.1, -.66], [.145, .3], [.17, .04], [.2, .24], [.235, -.05], [.26, 0]];
+  document.querySelectorAll('.pdiv canvas').forEach(cv => {
+    const ctx = cv.getContext('2d'), o = cv.dataset, num = (k, v) => o[k] != null ? +o[k] : v;
+    let W = 0, H = 0, d = 1, pts = [], acc = [], total = 0, L = 600, lw = 1, vis = true, raf = 0;
     const size = () => {
       const r = cv.getBoundingClientRect(); d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
       cv.width = W * d; cv.height = H * d;
-      // only whole heartbeats, centred, with a flat lead-in and lead-out (no beat cut in half at either edge)
       lw = o.lw === 'auto' ? Math.max(.45, Math.min(1.1, W / 1250)) : 1;
       const mid = H * num('y', .5), A = H * num('amp', .42), lx = W * num('x0', 0), rx = W * num('x1', 1);
-      let sp, beats;
-      if (o.beats) { sp = W * num('spf', .2); beats = o.beats.split(',').map(b => { const [x, k] = b.split(':').map(Number); return [x * W - .06 * sp, k || 1]; }); }
-      else {
-        sp = W < 600 ? 190 : 340; const cw = .26 * sp, n = Math.max(1, Math.floor((W - cw - sp * .3) / sp) + 1), x0 = (W - (n - 1) * sp - cw) / 2;
-        beats = Array.from({length: n}, (_, i) => [x0 + i * sp, [1, .9, .96, .86][i % 4]]);
-      }
-      if (flat) { gen = () => {
-        const k = Math.min(1, H / 84), R = (a, b) => a + Math.random() * (b - a);
-        let x = lx + R(16, 44) * k; pts = [[lx, mid]];
-        while (x < rx - 70 * k) {
-          if (Math.random() < .3) { const a = R(6, 11) * k * (Math.random() < .25 ? -1 : 1); pts.push([x, mid], [x + 10 * k, mid - a], [x + 19 * k, mid]); x += 19 * k; }
-          else { const a = R(.4, 1.12) * k * (Math.random() < .18 ? -1 : 1); pts.push([x, mid], [x + 11 * k, mid - 30 * a], [x + 27 * k, mid + 32 * a * R(.6, 1.05)], [x + 39 * k, mid]); x += 39 * k; }
-          x += (Math.random() < .14 ? R(60, 110) : R(12, 44)) * k;
-        }
-        pts.push([rx, mid]); lw = Math.max(.75, k);
-        acc = [0]; for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-        total = acc[acc.length - 1]; L = Math.max(240, W * .3);
-      }; gen(); return; }
-      {
+      const sp = W * num('spf', .2), beats = o.beats.split(',').map(b => { const [x, k] = b.split(':').map(Number); return [x * W - .06 * sp, k || 1]; });
       pts = [[lx, mid]];
-      beats.forEach(([bx, k]) => BEAT.forEach(([u, v]) => { if (u <= .26) pts.push([bx + u * sp, mid - v * A * k]); }));
+      beats.forEach(([bx, k]) => BEAT.forEach(([u, v]) => pts.push([bx + u * sp, mid - v * A * k])));
       pts.push([rx, mid]);
-      }
       acc = [0]; for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
       total = acc[acc.length - 1]; L = (total - (rx - lx)) / beats.length + sp * 1.05;   // the lit section: about one heartbeat of path
     };
     const at = s => { let i = 1; while (i < acc.length - 1 && acc[i] < s) i++; const f = (s - acc[i - 1]) / ((acc[i] - acc[i - 1]) || 1); return [i, pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f]; };
     const sub = (s0, s1) => { const [i0, ax, ay] = at(s0), [i1, bx, by] = at(s1), o = [[ax, ay]]; for (let i = i0; i < i1; i++) o.push(pts[i]); o.push([bx, by]); return o; };
-    // brand look: the glow is not drawn as wide strokes (their edges showed as rings, Kostas 2026-12-15) but as one turquoise
+    // the glow is not drawn as wide strokes (their edges showed as rings, Kostas 2026-12-15) but as one turquoise
     // stroke on a hidden canvas, laid over the line twice through a blur filter (a soft and a wide halo)
-    const gcv = brand ? document.createElement('canvas') : null, gx = gcv && gcv.getContext('2d'), canBlur = gx && 'filter' in ctx; let gfade = null;
+    const gcv = document.createElement('canvas'), gx = gcv.getContext('2d'), canBlur = 'filter' in ctx; let gfade = null;
     const gpoly = (q, w, a) => { gx.globalAlpha = a; gx.lineWidth = w * lw; gx.strokeStyle = '#3FD0C0'; gx.beginPath(); q.forEach(([x, y], i) => i ? gx.lineTo(x, y) : gx.moveTo(x, y)); gx.stroke(); };
     const poly = (q, w, col, a) => { ctx.globalAlpha = a; ctx.lineWidth = w * lw; ctx.strokeStyle = col; ctx.beginPath(); q.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
     const glowIn = () => {
@@ -265,48 +153,31 @@
       ctx.imageSmoothingQuality = 'high'; ctx.globalAlpha = 1; ctx.drawImage(gcv, 0, 0, cv.width, cv.height); ctx.globalAlpha = .55; ctx.drawImage(gcv, 0, 0, cv.width, cv.height);
       ctx.restore();
     };
-    // look=brand: the realistic pulse of index-logo3 in the colours of the new brand (turquoise glow, ivory core), Kostas 2026-12-15
-    const LAYERS = flat ? [[2, '#F1FBF9']] : brand ? [[3.4, 'rgba(160,236,226,.9)'], [2, '#F1FBF9']] : [[24, 'rgba(50,130,255,.1)'], [13, 'rgba(60,145,255,.22)'], [7, 'rgba(80,160,255,.5)'], [3.6, 'rgba(150,200,255,.9)'], [2, '#f6faff']];
+    const LAYERS = [[3.4, 'rgba(160,236,226,.9)'], [2, '#F1FBF9']];
     const draw = t => {
       ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
-      // flat look with motion off: the whole line, still, fading out towards both ends
-      const base = a => { const g = ctx.createLinearGradient(pts[0][0], 0, pts[pts.length - 1][0], 0); g.addColorStop(0, 'rgba(241,251,249,0)'); g.addColorStop(.12, '#F1FBF9'); g.addColorStop(.88, '#F1FBF9'); g.addColorStop(1, 'rgba(241,251,249,0)'); ctx.lineCap = 'round'; poly(pts, 2, g, a); ctx.globalAlpha = 1; };
-      if (still) { if (flat) return base(.9); ctx.lineCap = 'round'; LAYERS.forEach(([w, c]) => poly(pts, w, c, 1)); return; }
-      const speed = L / num('speed', .5), P = (total + L) / speed + num('gap', 1), ph = ((t % P) + P) % P;
-      // flat look: when a pass and its pause are over (or the clock restarted), draw a new random line and start again
-      if (flat && (t < ps || t - ps >= P)) { gen(); ps = t; }
-      const head = flat ? (t - ps) * speed : lm ? t * speed : ph * speed;
-      if (!lm && head - L > total) return;
-      const s1 = lm ? head : Math.min(head, total), tail = head - L, fade = L * .3, K = 16, s0 = Math.max(0, tail);
-      if (s1 - s0 < 1) return;
-      ctx.globalCompositeOperation = flat ? 'source-over' : 'lighter';
-      // bands = [from, to, brightness] along the path; with data-loop the path wraps, so a band past the right end comes back in
-      // at the left with no pause (client 2026-12-20). wrap: the lit section rolls straight over to the left edge. sweep: like a
-      // hospital monitor, the pen leaves a long trail that fades out; with data-trail only what the pen has written shows (the
-      // site divider, B1 of 2026-12-20: trail .85), without it the whole line stays on with a short dark gap ahead of the pen.
-      const bands = [];
-      if (lm === 'sweep') {
-        // data-trail = how much of the path stays lit behind the pen (fraction); it fades to nothing, so nothing shows ahead of the pen
-        const tr = o.trail != null, lo = tr ? 0 : .22, hi = .5, E = Math.max(18, total * .035), rest = tr ? Math.max(0, total * num('trail', .7) - L) : total - L - E, N = 24;
-        for (let k = 0; k < N; k++) bands.push([tail - rest + rest * k / N, tail - rest + rest * (k + 1) / N, lo + (hi - lo) * ((k + 1) / N) ** (tr ? 1.6 : 1)]);
-        for (let k = 0; k < K; k++) bands.push([tail + fade * k / K, tail + fade * (k + 1) / K, hi + (1 - hi) * (k + 1) / (K + 1)]);
-      } else for (let k = 0; k < K; k++) bands.push([Math.max(0, tail + fade * k / K), Math.min(s1, tail + fade * (k + 1) / K), (k + 1) / (K + 1)]);
-      bands.push([Math.max(lm === 'sweep' ? -Infinity : 0, tail + fade), s1, 1]);
+      if (still) { ctx.lineCap = 'round'; LAYERS.forEach(([w, c]) => poly(pts, w, c, 1)); return; }
+      const head = t * L / num('speed', .5);
+      const tail = head - L, fade = L * .3, K = 16;
+      if (head < 1) return;
+      ctx.globalCompositeOperation = 'lighter';
+      // bands = [from, to, brightness] along the path. The path wraps: a band past the right end comes back in at the left with no pause.
+      const bands = [], hi = .5, rest = Math.max(0, total * num('trail', .7) - L), N = 24;
+      for (let k = 0; k < N; k++) bands.push([tail - rest + rest * k / N, tail - rest + rest * (k + 1) / N, hi * ((k + 1) / N) ** 1.6]);
+      for (let k = 0; k < K; k++) bands.push([tail + fade * k / K, tail + fade * (k + 1) / K, hi + (1 - hi) * (k + 1) / (K + 1)]);
+      bands.push([tail + fade, head, 1]);
       const pieces = (a, z) => {
         if (z - a <= .5) return [];
-        if (!lm) return [sub(Math.max(0, a), Math.min(total, z))];
         const out = []; for (let k = Math.floor(a / total); k * total < z; k++) { const pa = Math.max(a, k * total) - k * total, pz = Math.min(z, (k + 1) * total) - k * total; if (pz - pa > .5) out.push(sub(pa, pz)); }
         return out;
       };
-      if (brand) {
-        glowIn();
-        bands.forEach(([a, z, al]) => pieces(a, z).forEach(q => gpoly(q, 6, al)));
-        glowOut();
-      }
+      glowIn();
+      bands.forEach(([a, z, al]) => pieces(a, z).forEach(q => gpoly(q, 6, al)));
+      glowOut();
       LAYERS.forEach(([w, c]) => bands.forEach(([a, z, al], i) => { ctx.lineCap = i === bands.length - 1 ? 'round' : 'butt'; pieces(a, z).forEach(q => poly(q, w, c, al)); }));
       // a bright point at the pen
-      const hm = lm ? head % total : head;
-      if (!flat && hm < total) { const [, hx, hy] = at(hm), pa = Math.min(1, hm / 40, (total - hm) / 40), R = 14 * lw, g = ctx.createRadialGradient(hx, hy, 0, hx, hy, R); g.addColorStop(0, brand ? 'rgba(241,251,249,.95)' : 'rgba(240,248,255,.95)'); g.addColorStop(.3, brand ? 'rgba(63,208,192,.45)' : 'rgba(120,185,255,.45)'); g.addColorStop(1, brand ? 'rgba(63,208,192,0)' : 'rgba(60,140,255,0)'); ctx.globalAlpha = Math.max(0, pa); ctx.fillStyle = g; ctx.fillRect(hx - R, hy - R, 2 * R, 2 * R); }
+      const hm = head % total;
+      { const [, hx, hy] = at(hm), pa = Math.min(1, hm / 40, (total - hm) / 40), R = 14 * lw, g = ctx.createRadialGradient(hx, hy, 0, hx, hy, R); g.addColorStop(0, 'rgba(241,251,249,.95)'); g.addColorStop(.3, 'rgba(63,208,192,.45)'); g.addColorStop(1, 'rgba(63,208,192,0)'); ctx.globalAlpha = Math.max(0, pa); ctx.fillStyle = g; ctx.fillRect(hx - R, hy - R, 2 * R, 2 * R); }
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     };
     // the clock restarts each time the divider comes into view, so the first pass always starts at the left edge

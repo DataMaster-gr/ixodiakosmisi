@@ -2,7 +2,8 @@
 /**
  * ΗΧΟΔΙΑΚΟΣΜΗΣΗ: booking form endpoint (kratisi.html).
  *
- * Receives the form from js/main.js and sends it straight away as an e-mail over SMTP.
+ * Receives the form from js/main.js and sends it straight away as an e-mail over SMTP. If the visitor gave an e-mail address,
+ * they get a short «we got your request» message too.
  * Nothing is stored: no database, no files with bookings, no cron.
  *
  *   GET  contact.php  -> { "ok": true, "token": "..." }   signed start time (minimum fill time check)
@@ -17,13 +18,15 @@ declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
-header('X-Content-Type-Options: nosniff');
-header('Referrer-Policy: no-referrer');
+// X-Content-Type-Options, Referrer-Policy and the other security headers come from .htaccess, for every page.
 
 const MIN_FILL_SECONDS = 3;        // faster than this is a bot
 const MAX_TOKEN_AGE    = 43200;    // main.js gets a fresh token if a form was left open for longer
 const RATE_MAX         = 5;        // at most 5 bookings ...
 const RATE_WINDOW      = 600;      // ... per 10 minutes per IP
+const COPY_MAX         = 3;        // at most 3 «we got your request» e-mails ...
+const COPY_WINDOW      = 86400;    // ... per day to the same address
+const EVENT_TYPES      = ['Γάμος', 'Βάφτιση', 'Παιδικό πάρτι', 'Γενέθλια / πάρτι', 'Εταιρικό event', 'Εγκαίνια', 'Gender reveal', 'Άλλο'];   // same list as the form in build.py
 
 function reply(int $status, array $body): never
 {
@@ -160,13 +163,15 @@ if (!preg_match('/^[0-9+()\-.,\/\s]{8,40}$/', $phone) || preg_match_all('/\d/', 
 if ($email !== '' && (strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL))) {
     $fields['email'] = 'Το email δεν φαίνεται σωστό.';
 }
-if ($type === '') {
+if (!in_array($type, EVENT_TYPES, true)) {
     $fields['event_type'] = 'Επιλέξτε είδος εκδήλωσης.';
 }
 if (!$date || $date->format('Y-m-d') !== $str($in['event_date'] ?? '')) {
     $fields['event_date'] = 'Συμπληρώστε την ημερομηνία της εκδήλωσης.';
 } elseif ($date < $today) {
     $fields['event_date'] = 'Η ημερομηνία της εκδήλωσης έχει περάσει.';
+} elseif ($date > $today->modify('+5 years')) {
+    $fields['event_date'] = 'Ελέγξτε το έτος της εκδήλωσης.';
 }
 if ($place === '') {
     $fields['location'] = 'Συμπληρώστε την περιοχή.';
@@ -218,8 +223,8 @@ if ($fields) {
     fail(422, 'validation_failed', implode(' ', $fields), $fields);
 }
 
-/* ---------- Rate limit: timestamps only, under a hash of the IP, in the server's temp folder ---------- */
-function rate_limited(string $secret): bool
+/* ---------- Rate limit: timestamps only, under a hash of the IP (or of the customer's address), in the server's temp folder ---------- */
+function rate_limited(string $secret, string $who, int $max, int $window): bool
 {
     // The server's temp folder, or, where the host's open_basedir allows only the web root,
     // a dot-folder next to this file (.htaccess keeps it from being served).
@@ -234,8 +239,7 @@ function rate_limited(string $secret): bool
         error_log('[contact.php] no writable folder for the rate limit');
         return false;   // never block real people because of a server folder problem
     }
-    $ip   = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
-    $file = $dir . '/' . hash_hmac('sha256', $ip, $secret);
+    $file = $dir . '/' . hash_hmac('sha256', $who, $secret);
     $now  = time();
     $fh = @fopen($file, 'c+');
     if (!$fh) {
@@ -244,9 +248,9 @@ function rate_limited(string $secret): bool
     flock($fh, LOCK_EX);
     $hits = array_filter(
         array_map('intval', explode(',', stream_get_contents($fh) ?: '')),
-        static fn (int $t) => $t > $now - RATE_WINDOW
+        static fn (int $t) => $t > $now - $window
     );
-    $blocked = count($hits) >= RATE_MAX;
+    $blocked = count($hits) >= $max;
     if (!$blocked) {
         $hits[] = $now;
     }
@@ -256,9 +260,9 @@ function rate_limited(string $secret): bool
     flock($fh, LOCK_UN);
     fclose($fh);
 
-    if (mt_rand(1, 50) === 1) {   // now and then, delete files older than the window
+    if (mt_rand(1, 50) === 1) {   // now and then, delete files older than the longest window
         foreach (glob($dir . '/*') ?: [] as $old) {
-            if (@filemtime($old) < $now - RATE_WINDOW) {
+            if (@filemtime($old) < $now - max(RATE_WINDOW, COPY_WINDOW)) {
                 @unlink($old);
             }
         }
@@ -266,7 +270,7 @@ function rate_limited(string $secret): bool
     return $blocked;
 }
 
-if (rate_limited((string) $cfg['secret'])) {
+if (rate_limited((string) $cfg['secret'], $_SERVER['REMOTE_ADDR'] ?? 'unknown', RATE_MAX, RATE_WINDOW)) {
     fail(429, 'rate_limited', 'Πολλές προσπάθειες σε λίγο χρόνο. Δοκιμάστε ξανά σε λίγα λεπτά ή καλέστε μας στο 6945 303 729.');
 }
 
@@ -346,48 +350,51 @@ foreach ($sections as $title => $labels) {
     }
 }
 $logo = @file_get_contents(__DIR__ . '/img/brand/logo-email.png') ?: '';   // travels inside the e-mail, so it shows without «load images»
-$html = '<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' . $h($subject) . '</title></head>'
+$foot = static fn (string $v): string => '</td></tr><tr><td style="padding:16px 28px;background:#F3F8F8;font-size:12px;line-height:18px;color:#56707A">' . $h($v);
+$layout = static fn (string $title, string $inner): string => '<!DOCTYPE html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' . $h($title) . '</title></head>'
     . '<body style="margin:0;padding:0;background:#EAF1F1">'
     . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#EAF1F1"><tr><td align="center" style="padding:24px 12px">'
     . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;background:#FFFFFF;font-family:Arial,Helvetica,sans-serif;text-align:left">'
     . '<tr><td align="center" bgcolor="#0C4B55" style="padding:22px 24px;background:#0C4B55;color:#F1FBF9;font-size:20px;font-weight:bold">'
     . ($logo !== '' ? '<img src="cid:logo@ixodiakosmisi.gr" width="300" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" style="display:block;width:300px;max-width:100%;height:auto;border:0">' : 'ΗΧΟΔΙΑΚΟΣΜΗΣΗ events')
-    . '</td></tr><tr><td style="padding:28px 28px 30px">'
-    . '<h1 style="margin:0;font-size:22px;line-height:29px;color:#0B2A31">Νέο αίτημα κράτησης</h1>'
+    . '</td></tr><tr><td style="padding:28px 28px 30px">' . $inner . '</td></tr></table></td></tr></table></body></html>';
+$html = $layout($subject, '<h1 style="margin:0;font-size:22px;line-height:29px;color:#0B2A31">Νέο αίτημα κράτησης</h1>'
     . '<p style="margin:6px 0 0;font-size:16px;line-height:23px;color:#0B2A31">' . $h("{$type}, {$rows['Ημερομηνία']}, {$place}") . '</p>'
     . '<table width="100%" cellpadding="0" cellspacing="0" border="0">' . $table . '</table>'
     . ($empty ? '<p style="margin:18px 0 0;font-size:13px;line-height:20px;color:#56707A">Δεν συμπληρώθηκαν: ' . $h(implode(', ', $empty)) . '</p>' : '')
     . '<p style="margin:22px 0 0;font-size:15px;line-height:22px;color:#0B2A31"><b>' . $h($replyNote) . '</b></p>'
-    . '</td></tr><tr><td style="padding:16px 28px;background:#F3F8F8;font-size:12px;line-height:18px;color:#56707A">' . $h($sentNote) . '</td></tr>'
-    . '</table></td></tr></table></body></html>';
+    . $foot($sentNote));
 
-/* text + (HTML + logo): each mail program shows the best version it can */
-$bAlt = 'alt-' . bin2hex(random_bytes(12));
-$bRel = 'rel-' . bin2hex(random_bytes(12));
-$part = static fn (string $type, string $body, string $extra = ''): string =>
-    "Content-Type: {$type}\r\nContent-Transfer-Encoding: base64\r\n{$extra}\r\n" . chunk_split(base64_encode($body), 76, "\r\n");
-$body = "--{$bAlt}\r\n" . $part('text/plain; charset=UTF-8', $text)
-    . "--{$bAlt}\r\nContent-Type: multipart/related; type=\"text/html\"; boundary=\"{$bRel}\"\r\n\r\n"
-    . "--{$bRel}\r\n" . $part('text/html; charset=UTF-8', $html)
-    . ($logo !== '' ? "--{$bRel}\r\n" . $part('image/png; name="logo.png"', $logo, "Content-ID: <logo@ixodiakosmisi.gr>\r\nContent-Disposition: inline; filename=\"logo.png\"\r\n") : '')
-    . "--{$bRel}--\r\n--{$bAlt}--\r\n";
-
-$fromDomain = substr(strrchr((string) $cfg['from_email'], '@') ?: '@localhost', 1);
-$headers = [
-    'Date: ' . date(DATE_RFC2822),
-    'From: ' . enc_name($fromName) . ' <' . $cfg['from_email'] . '>',
-    'To: <' . $cfg['to_email'] . '>',
-    'Subject: ' . enc_header($subject),
-    'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . $fromDomain . '>',
-    'MIME-Version: 1.0',
-    "Content-Type: multipart/alternative; boundary=\"{$bAlt}\"",
-    'Auto-Submitted: auto-generated',
-    'X-Mailer: ixodiakosmisi-booking',
-];
-if ($email !== '') {
-    $headers[] = 'Reply-To: ' . enc_name($name) . ' <' . $email . '>';
+/* A complete message: text + (HTML + logo), so each mail program shows the best version it can */
+function message(array $cfg, string $logo, string $fromName, string $to, string $replyTo, string $subject, string $text, string $html, string $auto): string
+{
+    $bAlt = 'alt-' . bin2hex(random_bytes(12));
+    $bRel = 'rel-' . bin2hex(random_bytes(12));
+    $part = static fn (string $type, string $body, string $extra = ''): string =>
+        "Content-Type: {$type}\r\nContent-Transfer-Encoding: base64\r\n{$extra}\r\n" . chunk_split(base64_encode($body), 76, "\r\n");
+    $body = "--{$bAlt}\r\n" . $part('text/plain; charset=UTF-8', $text)
+        . "--{$bAlt}\r\nContent-Type: multipart/related; type=\"text/html\"; boundary=\"{$bRel}\"\r\n\r\n"
+        . "--{$bRel}\r\n" . $part('text/html; charset=UTF-8', $html)
+        . ($logo !== '' ? "--{$bRel}\r\n" . $part('image/png; name="logo.png"', $logo, "Content-ID: <logo@ixodiakosmisi.gr>\r\nContent-Disposition: inline; filename=\"logo.png\"\r\n") : '')
+        . "--{$bRel}--\r\n--{$bAlt}--\r\n";
+    $fromDomain = substr(strrchr((string) $cfg['from_email'], '@') ?: '@localhost', 1);
+    $headers = [
+        'Date: ' . date(DATE_RFC2822),
+        'From: ' . enc_name($fromName) . ' <' . $cfg['from_email'] . '>',
+        'To: <' . $to . '>',
+        'Subject: ' . enc_header($subject),
+        'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . $fromDomain . '>',
+        'MIME-Version: 1.0',
+        "Content-Type: multipart/alternative; boundary=\"{$bAlt}\"",
+        'Auto-Submitted: ' . $auto,
+        'X-Mailer: ixodiakosmisi-booking',
+    ];
+    if ($replyTo !== '') {
+        $headers[] = 'Reply-To: ' . $replyTo;
+    }
+    return implode("\r\n", $headers) . "\r\n\r\n" . $body;
 }
-$data = implode("\r\n", $headers) . "\r\n\r\n" . $body;
+$data = message($cfg, $logo, $fromName, (string) $cfg['to_email'], $email !== '' ? enc_name($name) . ' <' . $email . '>' : '', $subject, $text, $html, 'auto-generated');
 
 /* ---------- Minimal SMTP client: SSL (465) or STARTTLS (587), AUTH LOGIN ---------- */
 final class Smtp
@@ -457,14 +464,52 @@ final class Smtp
     }
 }
 
-try {
+function deliver(array $cfg, string $to, string $data): void
+{
     $secure = strtolower((string) ($cfg['smtp_secure'] ?? ((int) $cfg['smtp_port'] === 465 ? 'ssl' : 'tls')));
     $smtp = new Smtp((string) $cfg['smtp_host'], (int) $cfg['smtp_port'], $secure);
     $smtp->auth((string) $cfg['smtp_user'], (string) $cfg['smtp_pass']);
-    $smtp->send((string) $cfg['from_email'], (string) $cfg['to_email'], $data);
+    $smtp->send((string) $cfg['from_email'], $to, $data);
+}
+
+try {
+    deliver($cfg, (string) $cfg['to_email'], $data);
 } catch (Throwable $e) {
     error_log('[contact.php] send failed: ' . $e->getMessage());   // no visitor data in the log
     fail(502, 'send_failed', 'Κάτι δεν πήγε καλά με την αποστολή. Δοκιμάστε ξανά ή καλέστε μας στο 6945 303 729.');
 }
 
-reply(200, ['ok' => true, 'message' => 'Ευχαριστούμε! Λάβαμε το αίτημα κράτησης και θα σας καλέσουμε σύντομα για επιβεβαίωση.']);
+/* ---------- «We got your request» to the customer ----------
+ * Anyone can type somebody else's address in the form, so this message carries nothing they wrote freely: only the type of event
+ * (from the list), the date, and the area if it is plain words. The booking has already been sent, so a problem here is only logged. */
+$copied = false;
+if ($email !== '' && strcasecmp($email, (string) $cfg['to_email']) !== 0
+    && !rate_limited((string) $cfg['secret'], 'copy:' . strtolower($email), COPY_MAX, COPY_WINDOW)) {
+    $area = preg_match('/^[\p{L}\s,\-]{2,40}$/u', $place) ? $place : '';
+    $facts = array_filter(['Είδος εκδήλωσης' => $type, 'Ημερομηνία' => $rows['Ημερομηνία'], 'Περιοχή' => $area]);
+    $lead = 'Ευχαριστούμε για το ενδιαφέρον σας. Λάβαμε το αίτημά σας και θα σας καλέσουμε σύντομα.';
+    $note = 'Αυτό το μήνυμα δεν είναι ακόμη επιβεβαίωση κράτησης. Η ημερομηνία κλείνει αφού μιλήσουμε και συμφωνήσουμε τις λεπτομέρειες.';
+    $why = 'Λάβατε αυτό το μήνυμα επειδή το email σας δηλώθηκε στη φόρμα κράτησης του ixodiakosmisi.gr. Αν δεν το κάνατε εσείς, αγνοήστε το.';
+    $list = '';
+    $listH = '';
+    foreach ($facts as $l => $v) {
+        $list .= "{$l}: {$v}\n";
+        $listH .= '<tr><td width="36%" valign="top" style="padding:11px 14px 11px 0;font-size:14px;line-height:21px;color:#56707A;border-bottom:1px solid #DDE8E8">' . $h($l) . '</td><td valign="top" style="padding:11px 0;font-size:15px;line-height:21px;color:#0B2A31;border-bottom:1px solid #DDE8E8">' . $h($v) . '</td></tr>';
+    }
+    $pStyle = '<p style="margin:14px 0 0;font-size:16px;line-height:24px;color:#0B2A31">';
+    $cSubject = 'Λάβαμε το αίτημά σας | ΗΧΟΔΙΑΚΟΣΜΗΣΗ events';
+    $cText = "{$lead}\n\n{$list}\n{$note}\n\nΓια ό,τι χρειαστείτε, απαντήστε σε αυτό το email ή καλέστε μας στο 6945 303 729.\n\nΗΧΟΔΙΑΚΟΣΜΗΣΗ events\nhttps://ixodiakosmisi.gr\n\n--\n{$why}\n";
+    $cHtml = $layout($cSubject, '<h1 style="margin:0;font-size:22px;line-height:29px;color:#0B2A31">Λάβαμε το αίτημά σας</h1>' . $pStyle . $h($lead) . '</p>'
+        . '<table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px">' . $listH . '</table>'
+        . $pStyle . '<b>' . $h($note) . '</b></p>'
+        . $pStyle . 'Για ό,τι χρειαστείτε, απαντήστε σε αυτό το email ή καλέστε μας στο ' . $link('tel:+306945303729', '6945 303 729') . '.</p>' . $foot($why));
+    try {
+        deliver($cfg, $email, message($cfg, $logo, 'ΗΧΟΔΙΑΚΟΣΜΗΣΗ events', $email, '<' . $cfg['to_email'] . '>', $cSubject, $cText, $cHtml, 'auto-replied'));
+        $copied = true;
+    } catch (Throwable $e) {
+        error_log('[contact.php] customer copy failed: ' . preg_replace('/<[^>]*>/', '<...>', $e->getMessage()));
+    }
+}
+
+reply(200, ['ok' => true, 'message' => 'Ευχαριστούμε! Λάβαμε το αίτημα κράτησης και θα σας καλέσουμε σύντομα για επιβεβαίωση.'
+    . ($copied ? ' Σας στείλαμε και ένα email με τα βασικά στοιχεία.' : '')]);
