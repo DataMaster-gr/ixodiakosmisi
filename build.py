@@ -346,9 +346,22 @@ SVC_GROUPS = [("Ήχος, φωτισμός & εφέ", ["dj-ixitiki-kalypsi","out
 # Set to False at launch, so pages go back to their own robots setting (indexable unless a page sets one).
 NOINDEX_ALL = True
 GTM_ID = "GTM-KVFW3SVX"
+GA_ID = "G-CH9BK2PF8P"
+# Nothing is requested from Google until the visitor accepts: ixoGtm() adds the Tag Manager script, and it is called
+# here when an earlier acceptance is saved, or by js/consent.js when the visitor accepts now.
+# ga-disable keeps Analytics silent when only advertising was accepted, or when the consent is taken back.
 ANALYTICS = """<script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  function ixoGtm(a, m) {
+    window['ga-disable-%s'] = !a;
+    if (!(a || m) || window.ixoGtmOn) return;
+    window.ixoGtmOn = true;
+    gtag('js', new Date());
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=%s';
+    document.head.appendChild(s);
+  }
   gtag('consent', 'default', {
     analytics_storage: 'denied', ad_storage: 'denied',
     ad_user_data: 'denied', ad_personalization: 'denied',
@@ -359,13 +372,10 @@ ANALYTICS = """<script>
     if (ck && Date.now() - ck.t < 180 * 864e5) {
       var ca = ck.a ? 'granted' : 'denied', cm = ck.m ? 'granted' : 'denied';
       gtag('consent', 'update', { analytics_storage: ca, ad_storage: cm, ad_user_data: cm, ad_personalization: cm });
+      ixoGtm(ck.a, ck.m);
     }
   } catch (e) {}
-</script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=%s"></script>
-<script>
-  gtag('js', new Date());
-</script>""" % GTM_ID
+</script>""" % (GA_ID, GTM_ID)
 
 def esc(s): return html.escape(s, quote=True)
 

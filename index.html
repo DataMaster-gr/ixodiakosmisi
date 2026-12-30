@@ -6,6 +6,15 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  function ixoGtm(a, m) {
+    window['ga-disable-G-CH9BK2PF8P'] = !a;
+    if (!(a || m) || window.ixoGtmOn) return;
+    window.ixoGtmOn = true;
+    gtag('js', new Date());
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-KVFW3SVX';
+    document.head.appendChild(s);
+  }
   gtag('consent', 'default', {
     analytics_storage: 'denied', ad_storage: 'denied',
     ad_user_data: 'denied', ad_personalization: 'denied',
@@ -16,12 +25,9 @@
     if (ck && Date.now() - ck.t < 180 * 864e5) {
       var ca = ck.a ? 'granted' : 'denied', cm = ck.m ? 'granted' : 'denied';
       gtag('consent', 'update', { analytics_storage: ca, ad_storage: cm, ad_user_data: cm, ad_personalization: cm });
+      ixoGtm(ck.a, ck.m);
     }
   } catch (e) {}
-</script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KVFW3SVX"></script>
-<script>
-  gtag('js', new Date());
 </script>
 <title>Ηχοδιακόσμηση events | Έρχεται σύντομα</title>
 <meta name="description" content="DJ, ήχος, φωτισμός και διακόσμηση εκδηλώσεων σε Αθήνα και Αττική. Ο νέος μας ιστότοπος έρχεται σύντομα. Καλέστε μας στο 6945 303 729.">
@@ -71,6 +77,6 @@ small{display:block;margin-top:34px;font-size:13px;color:var(--mute);opacity:.7}
 <div class="soc"><a href="https://www.instagram.com/ixodiakosmisi_events" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61579564143759" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@ixodiakosmisi_events" target="_blank" rel="noopener">TikTok</a></div>
 <small>© 2026 ΗΧΟΔΙΑΚΟΣΜΗΣΗ events</small>
 </main>
-<script src="js/consent.js?v=a396dc2c" defer></script>
+<script src="js/consent.js?v=14da1e10" defer></script>
 </body>
 </html>
