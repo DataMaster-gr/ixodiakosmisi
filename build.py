@@ -581,7 +581,7 @@ HERO_ALT = {
     "gamos": "Πρώτος χορός νεόνυμφων κάτω από disco ball, δίπλα στα φωτεινά γράμματα Just Married",
     "vaftisi": "Ο ιερέας διαβάζει από το βιβλίο της τελετής στη βάφτιση",
     "paidiko-parti": "Αίθουσα στολισμένη για παιδικό πάρτι με μπαλόνια, σερπαντίνες και κονσόλα DJ στη σκηνή",
-    "etairikes-ekdiloseis": "Στήσιμο DJ με ηχεία, κονσόλα και laptop σε ταράτσα με θέα την Ακρόπολη",
+    "etairikes-ekdiloseis": "Κονσόλα DJ, μίκτης και laptop μπροστά στα τραπέζια ενός καταστήματος, σε υπαίθρια εκδήλωση",
     "parti": "Φωτεινή πινακίδα «Let's party» μπροστά σε χρωματιστά φωτάκια",
     "gender-reveal": "Κοριτσάκι με γυρισμένη πλάτη στην αυλή της γιορτής, την ώρα του gender reveal",
     "epikoinonia": "Η νύφη χορεύει με το χέρι ψηλά μέσα σε μπουρμπουλήθρες, με μπλε φωτισμό",
@@ -784,7 +784,7 @@ PAGE_PHOTOS = {  # photo strip under the text of a page
     "genethlia": ["dj-taratsa-akropoli", "parti-vila-mesa", "xoros-kipos-disco", "proposi"],
     "paidiko-parti": ["paidotopos-fota", "paidotopos-mpalonia"],
     "vaftisi": ["trapezi-iliotropia", "vaftisi-iliotropia", "dj-rane-taverna"],
-    "etairikes-ekdiloseis": ["proposi", "dj-paidiko"],
+    "etairikes-ekdiloseis": ["dj-taratsa-akropoli", "proposi", "dj-paidiko"],
     "live-mousiki": ["pompi-nisi"],
     "diakosmisi": [
         ["trapezi-dantela", "trapezi-dantela-2"], ["vaftisi-iliotropia", "kalosorisma-vaftisis", "skala-love"],
@@ -835,7 +835,7 @@ HERO_FOCUS = {  # object-position of the hero photo where the subject is off-cen
     "ypiresies": "50% 45%", "genethlia": "50% 78%",
     "fotografos": "70% 50%", "catering": "50% 48%", "mousika-paixnidia-karaoke": "50% 30%",
     "diakosmisi": "50% 85%", "vaftisi": "50% 60%", "paketa": "62% 55%", "portfolio": "40% 62%", "photobooth": "50% 47%", "animater": "55% 45%",
-    "provoli-projector-othones": "50% 78%", "etairikes-ekdiloseis": "60% 70%", "fotismos": "50% 30%", "parti": "70% 45%",
+    "provoli-projector-othones": "50% 78%", "etairikes-ekdiloseis": "55% 92%", "fotismos": "50% 30%", "parti": "70% 45%",
     "epikoinonia": "50% 45%", "outdoor-party": "50% 75%", "bar": "50% 40%", "ekdiloseis-syllogon-sxoleion": "50% 55%", "epoxiaka": "50% 60%", "gender-reveal": "50% 32%", "paidiko-parti": "60% 60%",
 }
 def _same_file(p, q):
