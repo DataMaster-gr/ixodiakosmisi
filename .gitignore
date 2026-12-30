@@ -1,0 +1,4 @@
+# Booking form settings (SMTP password): only config.example.php is committed
+ixodiakosmisi-config.php
+# Rate-limit counters of contact.php
+.ixodiakosmisi-rl/

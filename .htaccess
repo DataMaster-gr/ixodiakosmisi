@@ -5,6 +5,14 @@
 <FilesMatch "^\.">
     Require all denied
 </FilesMatch>
+# Booking form settings (SMTP password): used by contact.php only, never opened from the web
+<FilesMatch "^(config\.example|ixodiakosmisi-config)\.php">
+    Require all denied
+</FilesMatch>
+# Dot-folders too (.git, and .ixodiakosmisi-rl with the rate-limit counters of contact.php), but not .well-known (SSL)
+<IfModule mod_alias.c>
+    RedirectMatch 404 "/\.(?!well-known/)"
+</IfModule>
 
 # Custom 404 page
 ErrorDocument 404 /404.html
