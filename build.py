@@ -92,6 +92,8 @@ PULSE = PULSE_LEDS   # variation C (chosen)
 PETROL_DIVIDER = '<div class="pdiv" aria-hidden="true"><canvas data-look="brand" data-amp=".36" data-beats=".1:.72,.19:1,.5:.36,.81:1,.9:.72" data-spf=".2" data-gap=".5" data-lw="auto" data-x0=".03" data-x1=".97" data-loop="sweep" data-trail=".85"></canvas></div>'
 
 # ---------------- content ----------------
+# Order of the menu "Εκδηλώσεις" (Kostas 2026-12-30); Gender reveal comes last.
+EVENT_MENU = ["gamos", "vaftisi", "parti", "genethlia", "paidiko-parti", "ekdiloseis-syllogon-sxoleion", "etairikes-ekdiloseis"]
 EVENTS = [("Βαφτίσεις", "vaftisi.html"), ("Παιδικά πάρτι", "paidiko-parti.html"), ("Γάμοι", "gamos.html"), ("Εταιρικά events", "etairikes-ekdiloseis.html"), ("Εγκαίνια", "etairikes-ekdiloseis.html"), ("Gender reveal", "gender-reveal.html"), ("Γενέθλια", "genethlia.html"), ("Πάρτι prive", "parti.html"), ("Εκδηλώσεις συλλόγων & σχολείων", "ekdiloseis-syllogon-sxoleion.html")]
 AREA_LINE = "Εξυπηρετούμε όλη την Αττική (Αθήνα, Πειραιάς, Δυτικά, Βόρεια, Νότια και Ανατολικά Προάστια, Μεσόγεια) και ταξιδεύουμε στην ηπειρωτική επαρχία και στα ελληνικά νησιά κατόπιν συνεννόησης."
 
@@ -377,7 +379,7 @@ def nav(cur, theme=None):
     order = SERVICES[:1] + [x for x in SERVICES if x["slug"] == "outdoor-party"] + [x for x in SERVICES[1:] if x["slug"] != "outdoor-party"]
     sv = "".join(f'<a href="{s["slug"]}.html"{" aria-current=page" if cur==s["slug"] else ""}>{s["name"]}</a>' for s in order) + f'<a href="epoxiaka.html"{" aria-current=page" if cur=="epoxiaka" else ""}>Εποχιακά</a>'
     def a(h, t, k): return f'<a href="{h}"{" aria-current=page" if cur==k else ""}>{t}</a>'
-    ev = "".join(a(e["slug"]+".html", e["nav"], e["slug"]) for e in EVENT_PAGES) + a("gender-reveal.html", "Gender reveal", "gender-reveal")
+    ev = "".join(a(e["slug"]+".html", e["nav"], e["slug"]) for e in sorted(EVENT_PAGES, key=lambda e: EVENT_MENU.index(e["slug"]))) + a("gender-reveal.html", "Gender reveal", "gender-reveal")
     return f'''<header class="top"><div class="wrap">
 <a class="brand" href="{HOME}" aria-label="{NAME} αρχική">{NAV_LOGO.get(theme, NAV_LOGO[None])}</a>
 <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Μενού">{ic("menu","")}</button>
@@ -1333,7 +1335,7 @@ EVENT_PAGES = [
   flow=[("Στήσιμο","Έτοιμοι μισή ώρα πριν έρθουν οι καλεσμένοι."),("Υποδοχή","Μουσική σε χαμηλή ένταση όσο μαζεύεται ο κόσμος."),("Πίστα","Ο ρυθμός ανεβαίνει και τα φώτα ακολουθούν."),("Φινάλε","Καραόκε ή τα τραγούδια που ζητάει η παρέα.")],
   faq=[("Παίζετε και σε σπίτια ή μικρούς χώρους;","Ναι. Προσαρμόζουμε τον εξοπλισμό και την ένταση στον χώρο, ώστε να περάσετε καλά χωρίς να ενοχλήσετε."),("Τι χρειάζεται από εμάς για το στήσιμο;","Μια πρίζα και λίγος χώρος για την κονσόλα και τα ηχεία. Τα υπόλοιπα τα φέρνουμε εμείς. Αν ο χώρος δεν έχει ρεύμα, φέρνουμε αυτόνομο εξοπλισμό μπαταρίας."),("Μπορούμε να ζητάμε τραγούδια στη διάρκεια του πάρτι;","Φυσικά. Ο DJ δέχεται παραγγελιές και τις δένει με το πρόγραμμα."),("Πόσες ώρες μπορεί να κρατήσει;","Όσες συμφωνήσουμε. Το πρόγραμμα σχεδιάζεται γύρω από τη διάρκεια που θέλετε.")],
   rel=["dj-ixitiki-kalypsi","fotismos","mousika-paixnidia-karaoke"]),
- dict(slug="ekdiloseis-syllogon-sxoleion", nav="Σύλλογοι & σχολεία", name="Εκδηλώσεις συλλόγων & σχολείων", pkg="Πακέτο πάρτι",
+ dict(slug="ekdiloseis-syllogon-sxoleion", nav="Σύλλογοι & Σχολεία", name="Εκδηλώσεις συλλόγων & σχολείων", pkg="Πακέτο πάρτι",
   title="DJ & Ηχητική Κάλυψη για Συλλόγους και Σχολεία | Ηχοδιακόσμηση",
   desc="Ηχητική κάλυψη, DJ και φωτισμός για χοροεσπερίδες συλλόγων, σχολικές γιορτές, αποφοιτήσεις και εκδηλώσεις συλλόγων γονέων σε Αθήνα και Αττική.",
   h1="Ήχος, DJ και φωτισμός για εκδηλώσεις συλλόγων και σχολείων",
