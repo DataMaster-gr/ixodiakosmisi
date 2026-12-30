@@ -63,10 +63,13 @@
     });
   }
   window.ixoConsent = { open: open };
+  // Analytics events: generate_lead = booking sent (main.js), phone_tap = tap on a phone link. Dropped, not queued, before consent.
+  window.ixoEvent = function (name, params) { if (window.ixoGtmOn && window.gtag) gtag('event', name, params || {}); };
   function init() {
     document.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('[data-cookie-settings]');
       if (t) { e.preventDefault(); open(); }
+      if (e.target.closest && e.target.closest('a[href^="tel:"]')) ixoEvent('phone_tap');
     });
     if (!read()) open();
   }

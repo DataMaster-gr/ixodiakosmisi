@@ -99,10 +99,7 @@ html.petrol .phero{background:linear-gradient(180deg,#0A3840 0%,var(--bg) 100%)}
 html.petrol .hero.sub h1{max-width:19ch;font-size:clamp(30px,3.1vw,44px)}
 @media(min-width:901px){html.petrol .hero.sub .shade{background:linear-gradient(90deg,rgba(4,29,34,.55) 0%,rgba(4,29,34,0) 50%),linear-gradient(180deg,rgba(4,29,34,.3) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 72%,var(--bg) 100%)}}
 @media(hover:hover){html.petrol .crumbs a:hover{color:var(--gold)}}
-html.petrol .f .checks input,html.petrol .f .consent input,html.petrol dm-contact .dmc-check input{accent-color:var(--gold)}
-html.petrol dm-contact select.dmc-input option{background:var(--deep)}
-html.petrol dm-contact .dmc-button,html.petrol dm-contact .dmc-link{border-radius:999px;font-weight:600;color:#0C4B55}
-@media(hover:hover){html.petrol dm-contact .dmc-button:hover,html.petrol dm-contact .dmc-link:hover{background:var(--hov);color:#07343B}}
+html.petrol .f .checks input,html.petrol .f .consent input{accent-color:var(--gold)}
 html.petrol .filters button{border-radius:999px}
 @media(min-width:901px){html.petrol .hero.sub .slides:has(.pbrand){-webkit-mask-image:none;mask-image:none}html.petrol .hero.sub .slide.pbrand img{right:8%;width:min(58%,480px)}}
 @media(max-width:900px){html.petrol .hero.sub .slide.pbrand img{height:62%;top:50%}}
@@ -120,7 +117,7 @@ html.petrol .filters button{border-radius:999px}
 }
 @media(max-height:500px) and (orientation:landscape){html.petrol .hero.sub .slide.pbrand.tag img{height:calc(50svh - 24px);width:auto;margin-top:12px}}
 
-/* Logo intro (test page index-intro.html, Kostas 2026-12-15): the light of the cardiogram draws the logo. SVG = img/brand/logo-intro.svg
+/* Logo intro (home page, Kostas 2026-12-15): the light of the cardiogram draws the logo. SVG = img/brand/logo-intro.svg
    (generator img/brand/source/intro.py); per-part start times sit in --t. The page adds "run" to start it; without "run"
    (or with reduced motion) the final logo shows straight away. */
 /* The gap is twice the path (dasharray 1 2) and the hidden offset is a hair past 1: with "1 1" and offset 1 the next dash began
@@ -139,15 +136,9 @@ html.petrol .filters button{border-radius:999px}
 @keyframes lgi-ch{to{opacity:1;transform:none}}
 @keyframes lgi-ev{to{opacity:1;transform:none}}
 @keyframes lgi-tg{to{opacity:1}}
-html.petrol .slide.pbrand svg.lgi{position:absolute;top:50%;right:6%;transform:translateY(-50%);width:min(40%,560px);height:auto}
-@media(min-width:1921px){html.petrol .hero .slide.pbrand svg.lgi{right:calc((100% - 1800px) / 2 + 6%)}}
-@media(max-width:900px){html.petrol .slide.pbrand svg.lgi{top:45%;left:50%;right:auto;transform:translate(-50%,-50%);width:auto;height:70%}}
 @media(prefers-reduced-motion:reduce){.lgi.run *{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}}
-.lgi-again{position:absolute;z-index:3;left:max(5vw,16px);bottom:26px;background:none;border:1px solid var(--line2);color:var(--mute);font:600 13px "Manrope",sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer}
-@media(hover:hover){.lgi-again:hover{color:var(--ink);border-color:var(--ink)}}
-@media(max-width:900px){.lgi-again{left:auto;right:12px;bottom:auto;top:12px}}
 
-/* Scroll intro (test page index-intro2.html, js/intro2.js, Kostas 2026-12-15). Without JS: the final hero, logo on the right. */
+/* Scroll intro (home page, js/intro2.js, Kostas 2026-12-15). Without JS: the final hero, logo on the right. */
 .i2-stage{position:relative;overflow:hidden;isolation:isolate;display:flex}
 .i2-in{width:100%;max-width:calc(var(--max) + 10vw);margin:0 auto;padding:clamp(40px,5vw,64px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:5vw;align-items:center}
 .i2-slot{order:2;justify-self:end;width:min(100%,560px)}

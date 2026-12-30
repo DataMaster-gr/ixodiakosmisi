@@ -379,7 +379,7 @@ ANALYTICS = """<script>
 
 def esc(s): return html.escape(s, quote=True)
 
-# Logo per theme. None = the current site; "petrol" = the new brand of 2026-12-13 (test page index-petrol.html).
+# Logo per theme. None = the current site; "petrol" = the new brand of 2026-12-13.
 NAV_LOGO = {None: '<img src="img/logo-mark.webp" srcset="img/logo-mark-240.webp 240w, img/logo-mark-360.webp 360w, img/logo-mark.webp 484w" sizes="115px" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="484" height="312">',
             "petrol": '<img src="img/brand/logo-horizontal.svg" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="1002" height="146">'}
 FOOT_LOGO = {None: '<img src="img/logo-mark.webp" srcset="img/logo-mark-240.webp 240w, img/logo-mark-360.webp 360w, img/logo-mark.webp 484w" sizes="202px" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events" width="484" height="312" loading="lazy">',
@@ -862,7 +862,7 @@ def ideal_html(s):
     return '<ul class="feat" style="margin-bottom:32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))">' + "".join(f"<li><b>{b}</b><span>{t}</span></li>" for b, t in s["ideal"]) + '</ul>'
 
 # Pages whose header shows the logo with the tagline instead of a photo (Kostas 2026-12-29), even if img/<page>.jpg exists.
-TAG_LOGO_PAGES = {"kratisi", "kratisi2", "asfaleia", "epikoinonia", "paketa"}
+TAG_LOGO_PAGES = {"kratisi", "asfaleia", "epikoinonia", "paketa"}
 # Its size and position are the home page's: ".pbrand.tag" in css/petrol.css.
 def fx_photos(names):
     """Photos of one service, uncropped: photos in a row share the same height (flex-grow = aspect ratio)."""
@@ -1012,26 +1012,9 @@ def build():
     # carousel further down the page: photos only, no call/booking buttons (they repeat the hero's; Kostas 2026-12-10)
     car = re.sub(r'<div class="row"><div class="ctas">.*?</div>\s*</div>', '', car, count=1, flags=re.S)
     cut = rest.index('<section class="band"', rest.index('class="facts"')); cut = rest.index('<section class="band"', cut + 10)
-    # HOME in the new brand (Kostas 2026-12-14: "this is the main theme"). `body` above is still the old-brand markup, because the
-    # old test variants below are cut from it; `pet` swaps its first carousel slide (old logo banner) for the new logo on the plain
-    # background. The divider swap happens in page() for every petrol page. index-petrol.html = the same page under the name of
-    # the first prototype (noindex), so links already sent keep working.
-    a0, a1 = body.index('<figure class="slide on"'), body.index(f'<figure class="slide" aria-roledescription="slide" aria-label="2 από {CAR_N}">')
-    pet = body[:a0] + f'<figure class="slide on pbrand" aria-roledescription="slide" aria-label="1 από {CAR_N}"><img src="{ver("img/brand/logo-stacked-tagline.svg")}" width="476" height="327" alt="ΗΧΟΔΙΑΚΟΣΜΗΣΗ events. Styled to wow, tuned to move" fetchpriority="high"></figure>\n' + body[a1:]
-    # HOME, TEST VARIATION "LOGO INTRO" (index-intro.html, Kostas 2026-12-15, idea 1 "heartbeat draws the logo"): the home page with
-    # the first carousel slide drawn by the light of the cardiogram (img/brand/logo-intro.svg, motion in the ".lgi" block of
-    # css/petrol.css). Plays on every visit in this test, with a "replay" button; the carousel waits until it has finished.
-    # Rollback = delete this block, img/brand/logo-intro.svg, img/brand/source/intro.py and the .lgi CSS block.
     lgi = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "img/brand/logo-intro.svg"), encoding="utf-8").read()
-    lgi_js = ("<script>(function(){var s=document.currentScript.previousElementSibling;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
-              "s.classList.add('run');var b=document.querySelector('.lgi-again');if(b)b.addEventListener('click',function(){s.classList.remove('run');void s.getBoundingClientRect();s.classList.add('run');});})();</script>")
-    a0 = pet.index('<figure class="slide on pbrand"'); a1 = pet.index('</figure>', a0) + len('</figure>')
-    intro = pet[:a0] + f'<figure class="slide on pbrand" aria-roledescription="slide" aria-label="1 από {CAR_N}">{lgi}{lgi_js}</figure>' + pet[a1:]
-    intro = intro.replace('<div class="shade"></div>', '<div class="shade"></div><button type="button" class="lgi-again">↻ Ξανά</button>', 1).replace('<section class="hero" ', '<section class="hero" data-first="9000" ', 1)
-    page("index-intro.html", "Δοκιμή: εισαγωγή λογότυπου | Ηχοδιακόσμηση", "Δοκιμαστική αρχική: το λογότυπο σχηματίζεται από το καρδιογράφημα.",
-         intro, [], "index", canon_fn="index.html", robots="noindex", sitemap=False)
-
-    # HOME, TEST VARIATION "SCROLL INTRO" (index-intro2.html, Kostas 2026-12-15): index-intro driven by scroll, in two scrolls.
+    # HOME with the scroll intro (Kostas 2026-12-15), in two scrolls. The test copies (index-intro, index-intro2, index-petrol)
+    # were removed on 2026-12-30.
     # It opens on WELCOME / Καλώς ήλθατε alone (no navbar, no phone bar) with the scroll cue of index-logo3. Scroll 1: the words
     # crumble into dust while the cardiogram light draws the logo in the middle of the screen. Scroll 2: the logo shrinks into
     # its place on the right of the hero (top on phones) while the navbar, the phone bar, the headline and buttons come in.
@@ -1056,16 +1039,9 @@ def build():
 <canvas class="i2-welcome" aria-hidden="true"></canvas>
 <div class="i2-hint" aria-hidden="true"><span class="i2-mouse"><i></i></span><b>Κάντε scroll</b><span class="i2-chev"><i></i><i></i></span></div>
 </div></section>'''
-    page("index-intro2.html", "Δοκιμή: εισαγωγή λογότυπου με scroll | Ηχοδιακόσμηση", "Δοκιμαστική αρχική: καλωσόρισμα και λογότυπο που σχηματίζεται με το scroll.",
-         i2 + rest[:cut] + car2 + rest[cut:], [], "index", extra=f'<script src="{ver("js/intro2.js")}" defer></script>', head=i2pre, canon_fn="index.html", robots="noindex", sitemap=False)
-    # The home page itself (index2.html) opens with this scroll intro (Kostas 2026-12-15). The automatic-carousel home without the
-    # intro is still index-petrol.html.
     page(HOME, "DJ, Ήχος & Διακόσμηση Εκδηλώσεων στην Αθήνα | Ηχοδιακόσμηση",
          "DJ, ηχητικά, φωτορυθμικά και διακόσμηση για βαφτίσεις, γάμους, παιδικά και εταιρικά πάρτι σε Αθήνα και Αττική. 10 χρόνια εμπειρία. Ζητήστε προσφορά.",
          i2 + rest[:cut] + car2 + rest[cut:], [BUSINESS, faq_ld(HOME_FAQ)], "index", extra=f'<script src="{ver("js/intro2.js")}" defer></script>', head=i2pre, robots="noindex" if COMING_SOON else None, sitemap=not COMING_SOON)
-
-    page("index-petrol.html", "Δοκιμή: νέα ταυτότητα (petrol) | Ηχοδιακόσμηση", "Δοκιμαστική αρχική με τη νέα εταιρική ταυτότητα: λογότυπο, χρώματα και γραμματοσειρές.",
-         pet, [], "index", canon_fn="index.html", robots="noindex", sitemap=False)
 
     # SERVICES OVERVIEW
     cr = [("Αρχική",HOME),("Υπηρεσίες","ypiresies.html")]
@@ -1285,21 +1261,6 @@ def build():
     page("kratisi.html","Κράτηση Online για DJ, Ήχο & Διακόσμηση Εκδήλωσης | Ηχοδιακόσμηση",
          "Κλείστε online την ημερομηνία της εκδήλωσής σας. Συμπληρώστε χώρο, ώρες, πακέτο και υπηρεσίες και θα σας καλέσουμε για επιβεβαίωση. Αθήνα και όλη η Αττική.",
          body, [BUSINESS, crumbs_ld(cr)], "kratisi")
-
-    # BOOKING, TEST VARIATION (kratisi2.html): same page, but the form is Kostas's Data Master widget (<dm-contact>), whose
-    # fields are edited in the Data Master form builder. Out of nav and sitemap, noindex, canonical to kratisi.html. kratisi.html is untouched.
-    # The site key only works on ixodiakosmisi.gr and www.ixodiakosmisi.gr, so on GitHub Pages the widget shows its "unavailable" state.
-    # The form renders natively (no Shadow DOM, dmc-* classes) because its appearance is set to "Σχεδιασμός του ιστότοπου" in Data Master;
-    # css/style.css styles the dmc-* classes like the site's own forms.
-    body2 = f'''<section class="phero"><div class="wrap"><div>{crumbs_html(cr)}<h1>Κράτηση online</h1><p class="lead">Συμπληρώστε τα στοιχεία της εκδήλωσής σας και θα επικοινωνήσουμε μαζί σας για να επιβεβαιώσουμε τη διαθεσιμότητα και να κλείσουμε την ημερομηνία.</p></div></div></section>
-{PULSE}<section class="band" style="padding-top:24px"><div class="wrap"><ol class="steps s3">{"".join(f"<li><b>{b}</b><span>{t}</span></li>" for b,t in bsteps)}</ol></div></section>
-<section class="band alt"><div class="wrap bk">
-<dm-contact site="pk_live_ihvvjxcnoi10ekmx5txphe5s" form="kratisi" phone="{PHONE_FMT}"></dm-contact>
-</div></section>'''
-    page("kratisi2.html","Δοκιμή: Κράτηση Online (Data Master) | Ηχοδιακόσμηση",
-         "Δοκιμαστική σελίδα κράτησης με τη φόρμα Data Master.",
-         body2, [BUSINESS, crumbs_ld(cr)], "kratisi", canon_fn="kratisi.html", robots="noindex", sitemap=False,
-         extra='<script src="https://booking.datamaster.gr/widget/v1/widget.js" defer></script>')
 
     # PRIVACY
     cr = [("Αρχική",HOME),("Πολιτική απορρήτου","politiki-aporritou.html")]

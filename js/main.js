@@ -89,7 +89,11 @@
         if (!on.checked) fd.delete('services_other');
         fd.append('token', await getToken());
         const d = await call({ method: 'POST', body: fd });
-        if (d.ok) { bk.reset(); other.hidden = true; token = null; }
+        if (d.ok) {
+          // GA4 event for a sent booking (only with cookie consent); the type of event only, no personal data
+          if (window.ixoEvent) ixoEvent('generate_lead', { form: 'kratisi', event_type: q('event_type').value });
+          bk.reset(); other.hidden = true; token = null;
+        }
         done(d.ok ? d.message : d.error.message);
       } catch (err) { done('Κάτι δεν πήγε καλά με την αποστολή. Δοκιμάστε ξανά ή καλέστε μας στο 6945 303 729.'); }
       btn.disabled = false; btn.textContent = 'Αποστολή';
@@ -107,7 +111,7 @@
     const go = n => { wake(); i = (n + sl.length) % sl.length; sl.forEach((s, k) => s.classList.toggle('on', k === i)); dots.forEach((d, k) => d.setAttribute('aria-current', k === i)); };
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const play = () => { if (!still) { clearInterval(t); t = setInterval(() => go(i + 1), 6000); } };
-    // data-first on .hero = a longer first slide (ms), e.g. while the logo intro plays (index-intro.html)
+    // data-first on .hero = a longer first slide (ms)
     const first = +document.querySelector('.hero').dataset.first || 0;
     dots.forEach(d => d.addEventListener('click', () => { go(+d.dataset.go); play(); }));
     document.querySelectorAll('[data-car]').forEach(b => b.addEventListener('click', () => { go(i + (b.dataset.car === 'next' ? 1 : -1)); play(); }));
