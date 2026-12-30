@@ -92,7 +92,7 @@ PULSE = PULSE_LEDS   # variation C (chosen)
 PETROL_DIVIDER = '<div class="pdiv" aria-hidden="true"><canvas data-look="brand" data-amp=".36" data-beats=".1:.72,.19:1,.5:.36,.81:1,.9:.72" data-spf=".2" data-gap=".5" data-lw="auto" data-x0=".03" data-x1=".97" data-loop="sweep" data-trail=".85"></canvas></div>'
 
 # ---------------- content ----------------
-EVENTS = [("Βαφτίσεις", "vaftisi.html"), ("Παιδικά πάρτι", "paidiko-parti.html"), ("Γάμοι", "gamos.html"), ("Εταιρικά events", "etairikes-ekdiloseis.html"), ("Εγκαίνια", "etairikes-ekdiloseis.html"), ("Gender reveal", "gender-reveal.html"), ("Γενέθλια", "genethlia.html"), ("Πάρτι", "parti.html"), ("Εκδηλώσεις συλλόγων & σχολείων", "ekdiloseis-syllogon-sxoleion.html")]
+EVENTS = [("Βαφτίσεις", "vaftisi.html"), ("Παιδικά πάρτι", "paidiko-parti.html"), ("Γάμοι", "gamos.html"), ("Εταιρικά events", "etairikes-ekdiloseis.html"), ("Εγκαίνια", "etairikes-ekdiloseis.html"), ("Gender reveal", "gender-reveal.html"), ("Γενέθλια", "genethlia.html"), ("Πάρτι prive", "parti.html"), ("Εκδηλώσεις συλλόγων & σχολείων", "ekdiloseis-syllogon-sxoleion.html")]
 AREA_LINE = "Εξυπηρετούμε όλη την Αττική (Αθήνα, Πειραιάς, Δυτικά, Βόρεια, Νότια και Ανατολικά Προάστια, Μεσόγεια) και ταξιδεύουμε στην ηπειρωτική επαρχία και στα ελληνικά νησιά κατόπιν συνεννόησης."
 
 SERVICES = [
@@ -575,7 +575,13 @@ HERO_ALT = {
     "paidiko-parti": "Κουτί σε σχήμα καρδιάς γεμάτο πολύχρωμα γυαλιά για πάρτι",
     "ekdiloseis-syllogon-sxoleion": "Το στήσιμο του DJ με laptop και φωτορυθμικά πάνω από τη γεμάτη πίστα σε χριστουγεννιάτικη γιορτή σχολείου",
     "epoxiaka": "Ο Άγιος Βασίλης με τους τάρανδους δίπλα στο στολισμένο δέντρο, και τα παιδιά στην πίστα της χριστουγεννιάτικης γιορτής",
-    "gender-reveal": "Το ζευγάρι κρατά το μεγάλο μαύρο μπαλόνι «Boy? Girl?» μπροστά σε γιρλάντα από μπαλόνια",
+    # 2026-12-30 set (folder "ekdiloseis" from the customer)
+    "gamos": "Πρώτος χορός νεόνυμφων κάτω από disco ball, δίπλα στα φωτεινά γράμματα Just Married",
+    "vaftisi": "Ο ιερέας διαβάζει από το βιβλίο της τελετής στη βάφτιση",
+    "paidiko-parti": "Αίθουσα στολισμένη για παιδικό πάρτι με μπαλόνια, σερπαντίνες και κονσόλα DJ στη σκηνή",
+    "etairikes-ekdiloseis": "Στήσιμο DJ με ηχεία, κονσόλα και laptop σε ταράτσα με θέα την Ακρόπολη",
+    "parti": "Φωτεινή πινακίδα «Let's party» μπροστά σε χρωματιστά φωτάκια",
+    "gender-reveal": "Κοριτσάκι με γυρισμένη πλάτη στην αυλή της γιορτής, την ώρα του gender reveal",
     "epikoinonia": "Η νύφη χορεύει με το χέρι ψηλά μέσα σε μπουρμπουλήθρες, με μπλε φωτισμό",
     "asfaleia": "Truss με φωτορυθμικά και disco ball πάνω από την πίστα, με συντριβάνια ψυχρής φλόγας και φωτεινά γράμματα",
 }
@@ -629,6 +635,12 @@ PHOTOS = {
     "nyfi-konsola": "Η νύφη στην κονσόλα του DJ με το χέρι ψηλά, δίπλα σε κινητό φωτιστικό",
     "mr-mrs": "Φωτεινά γράμματα MR & MRS σε δεξίωση δίπλα στη θάλασσα, στο ηλιοβασίλεμα",
     "proposi": "Ασπρόμαυρη φωτογραφία από χαμηλά: παρέα τσουγκρίζει τα ποτήρια της σε κύκλο",
+    "paidotopos-mpalonia": "Παιδότοπος στολισμένος για πάρτι γενεθλίων, με μπαλόνια στο πάτωμα και στρωμένο τραπέζι",
+    "paidotopos-fota": "Παιδότοπος με μοβ φωτορυθμικά, μπαλόνια και παιχνίδια πριν αρχίσει το παιδικό πάρτι",
+    "konsola-nyxta": "Λευκή κονσόλα DJ και laptop φωτισμένα μέσα στη νύχτα",
+    "gender-reveal-zevgari": "Το ζευγάρι με το μαύρο μπαλόνι «Boy? Girl?» κάτω από αψίδα με μπαλόνια",
+    "gender-reveal-komfeti": "Η στιγμή του reveal: κομφετί και καπνός γύρω από το ζευγάρι",
+    "gender-reveal-cupcakes": "Cupcakes με ροζ και γαλάζια ζαχαρωτά για gender reveal",
     "parti-vila": "Βραδινό πάρτι σε βίλα, δίπλα σε φωτισμένη πισίνα",
     "potiria-aperitif": "Σειρές από ποτήρια με απεριτίφ πάνω στο bar, έτοιμα για το καλωσόρισμα των καλεσμένων",
     "koufeta": "Λευκά κουφέτα σε γυάλινη μπομπονιέρα πάνω σε δαντέλα",
@@ -708,11 +720,12 @@ PAGE_PHOTOS = {  # photo strip under the text of a page
     "dj-ixitiki-kalypsi": ["dj-rane-taverna", "dj-aithousa-tourta", "kefi-disco-kitrino", "pista-disco"],
     "pyrotexnimata": ["protos-xoros-aithousa-truss", "protos-xoros-4-sintrivania", "katarraktis-zevgari", "katarraktis-silouet"],
     "enaeria-pyrotexnimata": ["enaeria-zevgari", "enaeria-mple", "enaeria-agkalia"],
-    "gamos": ["katarraktis-silouet", "dj-aithousa-tourta", "kyklos-gamos-disco", "sikoma-gampros", "nyfi-xoros-nyxta", "anthodesmi-roz"],
-    "parti": ["parea-pista", "xoros-kipos-disco", "parti-vila", "parti-vila-mesa", "dj-taratsa-akropoli", "pista-kokkini"],
+    "gamos": ["xeria-ekklisaki", "koufeta", "kalosorisma-gamou", "nyfika-papoutsia"],
+    "parti": ["parti-vila", "parti-vila-mesa", "konsola-nyxta"],
     "genethlia": ["parti-vila-mesa", "xoros-kipos-disco", "proposi"],
-    "paidiko-parti": ["paidiko-kipos", "trapezi-glykon-kipos", "zografiki-prosopou", "dj-paidiko"],
-    "vaftisi": ["vaftisi-iliotropia", "trapezi-iliotropia", "koufeta", "teleti-vivlio"],
+    "paidiko-parti": ["paidotopos-fota", "paidotopos-mpalonia"],
+    "vaftisi": ["trapezi-iliotropia", "vaftisi-iliotropia", "dj-rane-taverna"],
+    "etairikes-ekdiloseis": ["proposi", "dj-paidiko"],
     "live-mousiki": ["pompi-nisi", "live-mousikoi-gamos"],
     "diakosmisi": ["trapezi-iliotropia", "vaftisi-iliotropia", "skala-love", "trapezi-gamou-mpomponieres", "kalosorisma-gamou"],
     "bar": ["potiria-aperitif", "karafa-krasi", "proposi"],
@@ -720,24 +733,32 @@ PAGE_PHOTOS = {  # photo strip under the text of a page
     "fotografos": ["xeria-ekklisaki", "nyfika-papoutsia", "katarraktis-zevgari", "enaeria-nyfi"],
     "outdoor-party": ["outdoor-kipos-trapezia", "outdoor-omprela", "outdoor-tourta-kipos", "trapezi-thalassa", "xoros-kipos-disco", "kyklos-disco"],
     "ekdiloseis-syllogon-sxoleion": ["sxoleio-dj-gymnastirio", "sxoleio-xristougenna"],
-    "gender-reveal": ["gender-reveal-mov", "gender-reveal-mpaloni"],
+    "gender-reveal": ["gender-reveal-zevgari", "gender-reveal-komfeti", "gender-reveal-cupcakes"],
 }
-STRIP_WIDE = {"outdoor-party": {"xoros-kipos-disco", "kyklos-disco"}, "diakosmisi": {"trapezi-iliotropia", "trapezi-gamou-mpomponieres", "kalosorisma-gamou"}, "gamos": {"katarraktis-silouet", "dj-aithousa-tourta"}, "parti": {"parea-pista", "xoros-kipos-disco"}}  # landscape photos over two columns, so the rows stay complete
+STRIP_WIDE = {"outdoor-party": {"xoros-kipos-disco", "kyklos-disco"}, "diakosmisi": {"trapezi-iliotropia", "trapezi-gamou-mpomponieres", "kalosorisma-gamou"}}  # landscape photos over two columns, so the rows stay complete
+# Event pages with the photos the customer sent (folder "ekdiloseis", 2026-12-30): shown uncropped, in one row on computers.
+STRIP_ALT = {("etairikes-ekdiloseis", "dj-paidiko"): "Κονσόλα DJ με πικάπ και ακουστικά, έτοιμη για εταιρική εκδήλωση"}
+STRIP_FIT = {"gamos", "vaftisi", "paidiko-parti", "etairikes-ekdiloseis", "parti", "gender-reveal"}
 def photo_strip(slug, h="Από τις εκδηλώσεις μας"):
     ns = PAGE_PHOTOS.get(slug)
     if not ns: return ""
+    if slug in STRIP_FIT:
+        wh = {n: img_wh(f"img/photos/{n}.jpg") or (3, 2) for n in ns}
+        ar = sum(w / h for w, h in wh.values())
+        figs = "".join(f'<figure{" class=land" if w > h else ""} style="--ar:{w/h:.3f}">{photo(n, "(max-width:640px) 100vw, 50vw" if w > h else "(max-width:640px) 50vw, 33vw", alt=STRIP_ALT.get((slug, n)))}</figure>' for n, (w, h) in wh.items())
+        return f'<section class="band"><div class="wrap"><div class="head"><h2>{h}</h2><p class="mute"><a href="portfolio.html">Δείτε όλες τις δουλειές μας →</a></p></div><div class="fxg row n{len(ns)}" style="--sum:{ar:.3f}">{figs}</div></div></section>'
     figs = "".join(f'<figure{" class=\"wide\"" if n in STRIP_WIDE.get(slug, ()) else ""}>{photo(n, "(max-width:640px) 100vw, 50vw") if n in STRIP_WIDE.get(slug, ()) else photo(n)}</figure>' for n in ns)
     return f'<section class="band"><div class="wrap"><div class="head"><h2>{h}</h2><p class="mute"><a href="portfolio.html">Δείτε όλες τις δουλειές μας →</a></p></div><div class="gal strip n{len(ns)}">{figs}</div></div></section>'
 
 
 HERO_FOCUS = {  # object-position of the hero photo where the subject is off-centre
-    "pyrotexnimata": "55% 50%", "enaeria-pyrotexnimata": "50% 40%", "gamos": "62% 50%",
+    "pyrotexnimata": "55% 50%", "enaeria-pyrotexnimata": "50% 40%", "gamos": "50% 75%",
     "live-mousiki": "50% 35%", "dj-ixitiki-kalypsi": "50% 60%",
     "ypiresies": "50% 45%", "genethlia": "60% 55%",
     "fotografos": "70% 50%", "catering": "50% 40%", "mousika-paixnidia-karaoke": "50% 55%",
-    "diakosmisi": "45% 50%", "vaftisi": "55% 55%", "paketa": "62% 55%", "portfolio": "40% 62%", "photobooth": "60% 25%", "animater": "55% 45%",
-    "provoli-projector-othones": "50% 45%", "etairikes-ekdiloseis": "50% 100%", "fotismos": "50% 40%", "parti": "45% 45%",
-    "epikoinonia": "50% 45%", "outdoor-party": "50% 70%", "bar": "50% 50%", "ekdiloseis-syllogon-sxoleion": "50% 55%", "epoxiaka": "50% 60%", "gender-reveal": "50% 40%",
+    "diakosmisi": "45% 50%", "vaftisi": "50% 60%", "paketa": "62% 55%", "portfolio": "40% 62%", "photobooth": "60% 25%", "animater": "55% 45%",
+    "provoli-projector-othones": "50% 45%", "etairikes-ekdiloseis": "60% 70%", "fotismos": "50% 40%", "parti": "70% 45%",
+    "epikoinonia": "50% 45%", "outdoor-party": "50% 70%", "bar": "50% 50%", "ekdiloseis-syllogon-sxoleion": "50% 55%", "epoxiaka": "50% 60%", "gender-reveal": "50% 32%", "paidiko-parti": "60% 60%",
 }
 def _same_file(p, q):
     d = os.path.dirname(os.path.abspath(__file__))
@@ -801,7 +822,7 @@ def hero_fig(slug, alt):
 
 def svc_hero(slug, cr, h1, lead, quote_href="kratisi.html", alt=None):
     fig = hero_fig(slug, alt or HERO_ALT.get(slug) or h1)
-    return f'''<section class="hero sub"><div class="slides">{fig}</div><div class="shade"></div>
+    return f'''<section class="hero sub{" tall" if slug in STRIP_FIT else ""}"><div class="slides">{fig}</div><div class="shade"></div>
 <div class="in">{crumbs_html(cr)}<h1>{h1}</h1><p class="lead">{lead}</p>
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="{quote_href}">Κράτηση online</a></div></div></section>'''
 
@@ -1295,7 +1316,7 @@ EVENT_PAGES = [
   flow=[("Υποδοχή","Χαλαρή μουσική και στολισμένος χώρος, η παρέα μαζεύεται."),("Η τούρτα","Τραγούδι, φως και συντριβάνια για τις ευχές."),("Χορός","Ο DJ ανεβάζει τον ρυθμό και η πίστα γεμίζει."),("Καραόκε","Το φινάλε με το μικρόφωνο στα χέρια της παρέας.")],
   faq=[("Μπορεί το πάρτι να γίνει στο σπίτι;","Ναι. Προσαρμόζουμε τον εξοπλισμό και την ένταση στον χώρο σας. Χρειαζόμαστε μια πρίζα και λίγο χώρο για το στήσιμο."),("Αναλαμβάνετε και πάρτι έκπληξη;","Ναι. Συνεννοούμαστε με όποιον το οργανώνει και στήνουμε πριν φτάσει ο εορτάζων, ώστε όλα να είναι έτοιμα τη στιγμή της εισόδου."),("Μπορούμε να δώσουμε λίστα με τραγούδια;","Φυσικά. Κρατάμε τις επιλογές σας και τις δένουμε με τη ροή της βραδιάς."),("Πόσο νωρίτερα έρχεστε για το στήσιμο;","Ο εξοπλισμός είναι στημένος και ελεγμένος τουλάχιστον μισή ώρα πριν από τη συμφωνημένη έναρξη.")],
   rel=["dj-ixitiki-kalypsi","diakosmisi","mousika-paixnidia-karaoke"]),
- dict(slug="parti", nav="Πάρτι", name="Πάρτι", pkg="Πακέτο πάρτι",
+ dict(slug="parti", nav="Πάρτι prive", name="Πάρτι prive", pkg="Πακέτο πάρτι",
   title="DJ για Πάρτι στην Αθήνα: Ήχος, Φώτα & Καραόκε | Ηχοδιακόσμηση",
   desc="DJ, ηχητικά και φωτορυθμικά για ιδιωτικά πάρτι σε Αθήνα και Αττική: ονομαστικές γιορτές, επέτειοι, bachelor, αποφοιτήσεις και πάρτι σε σπίτι ή κήπο.",
   h1="DJ, ήχος και φωτορυθμικά για το πάρτι σας",

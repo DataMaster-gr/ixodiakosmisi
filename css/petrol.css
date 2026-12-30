@@ -226,3 +226,5 @@ html.petrol .rv-btn .gl{width:18px;height:18px}
 @media(max-width:900px) and (max-height:500px) and (orientation:landscape){.hero.low .slides,.hero.low .car{height:80svh}.hero.low .shade{height:80svh}}
 @media(min-width:901px) and (max-width:1180px){html.petrol .hero.low{min-height:clamp(400px,43vw,520px)}}
 @media(min-width:901px) and (max-height:500px) and (orientation:landscape){.hero.low .slides,.hero.low .car,.hero.low .shade{height:auto!important}.hero.low .car{aspect-ratio:auto}}
+/* event pages with the customer's header photos: no dark left side on phones and tablets, where the text is under the photo */
+@media(max-width:900px){html.petrol .hero.sub.tall .shade{background:linear-gradient(180deg,rgba(4,29,34,0) 70%,var(--bg) 100%)}}
