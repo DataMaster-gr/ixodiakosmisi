@@ -62,32 +62,37 @@
         .catch(() => done('Κάτι δεν πήγε καλά. Καλέστε μας στο 6945 303 729 ή στείλτε email στο events@ixodiakosmisi.gr.'));
     });
   }
-  // online booking form (kratisi.html): one «Αποστολή» button. Delivery to the business is the server's job:
-  // set data-endpoint on #booking-form (POST, FormData + a ready plain-text 'summary' field). The visitor never picks a channel.
+  // online booking form (kratisi.html): one «Αποστολή» button. It posts to contact.php (data-endpoint), which checks the fields
+  // and e-mails the booking. Where PHP does not run (GitHub Pages, previews) the visitor sees the phone number instead.
   const bk = document.getElementById('booking-form');
   if (bk) {
-    const q = n => bk.elements[n];
+    const q = n => bk.elements[n], endpoint = bk.dataset.endpoint;
     try { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); q('event_date').min = d.toISOString().slice(0, 10);
       const p = new URLSearchParams(location.search).get('paketo'); if (p) [...q('package').options].forEach(o => { if (o.text === p) o.selected = true; }); } catch (e) {}
     const other = document.getElementById('b-other'), on = document.getElementById('b-other-on');
     on.addEventListener('change', () => { other.hidden = !on.checked; });
-    bk.addEventListener('submit', e => {
+    const call = (opt = {}) => fetch(endpoint, { ...opt, cache: 'no-store', headers: { Accept: 'application/json' } })
+      .then(r => { if (!(r.headers.get('content-type') || '').includes('json')) throw 0; return r.json(); });
+    // signed start time from the server: it turns away forms sent faster than a person can fill them, or left open for half a day
+    let token = null, at = 0;
+    const getToken = () => { if (!token || Date.now() - at > 36e6) { at = Date.now(); token = call().then(d => d.token || '').catch(() => { token = null; return ''; }); } return token; };
+    bk.addEventListener('focusin', getToken);
+    bk.addEventListener('submit', async e => {
       e.preventDefault();
       if (!bk.reportValidity()) return;
-      const v = n => (q(n).value || '').trim(), dt = v('event_date').split('-').reverse().join('/');
-      const sv = [...bk.querySelectorAll('[name=services]:checked')].map(x => x.value === 'Άλλο' && v('services_other') ? 'Άλλο: ' + v('services_other') : x.value);
-      const rows = [['Είδος εκδήλωσης', v('event_type')], ['Ονοματεπώνυμο', v('client_name')], ['Τηλέφωνο', v('phone')], ['Email', v('email')], ['Ημερομηνία', dt], ['Χώρος', v('venue')], ['Διεύθυνση χώρου', v('venue_address')], ['Περιοχή', v('location')],
-        ['Καλεσμένοι', v('guests')], ['Ηλικίες', v('ages')], ['Στήσιμο από', v('setup_time')], ['Ώρα έναρξης', v('start_time')], ['Ώρα λήξης', v('end_time')], ['Πακέτο', v('package')], ['Υπηρεσίες', sv.join(', ')], ['Μουσικές προτιμήσεις', v('music')], ['Σημειώσεις', v('notes')]];
-      const text = 'ΑΙΤΗΜΑ ΚΡΑΤΗΣΗΣ\n\n' + rows.filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n');
-      const done = msg => { let ok = bk.querySelector('.ok'); if (!ok) { ok = document.createElement('p'); ok.className = 'ok'; bk.appendChild(ok); } ok.textContent = msg; };
-      const endpoint = bk.dataset.endpoint, btn = bk.querySelector('button[type=submit]');
-      if (!endpoint) { done('Η online αποστολή ενεργοποιείται σύντομα. Μέχρι τότε καλέστε μας στο 6945 303 729 για να κλείσουμε την ημερομηνία σας.'); return; }
-      const fd = new FormData(bk); fd.append('summary', text);
+      const done = msg => { let ok = bk.querySelector('.ok'); if (!ok) { ok = document.createElement('p'); ok.className = 'ok'; ok.setAttribute('role', 'status'); bk.appendChild(ok); } ok.textContent = msg; };
+      const btn = bk.querySelector('button[type=submit]');
       btn.disabled = true; btn.textContent = 'Αποστολή…';
-      fetch(endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
-        .then(r => { if (!r.ok) throw 0; bk.reset(); other.hidden = true; done('Ευχαριστούμε! Λάβαμε το αίτημα κράτησης και θα σας καλέσουμε σύντομα για επιβεβαίωση.'); })
-        .catch(() => done('Κάτι δεν πήγε καλά με την αποστολή. Δοκιμάστε ξανά ή καλέστε μας στο 6945 303 729.'))
-        .finally(() => { btn.disabled = false; btn.textContent = 'Αποστολή'; });
+      try {
+        const fd = new FormData(bk), sv = fd.getAll('services');
+        fd.delete('services'); sv.forEach(x => fd.append('services[]', x)); // PHP needs [] to keep more than one
+        if (!on.checked) fd.delete('services_other');
+        fd.append('token', await getToken());
+        const d = await call({ method: 'POST', body: fd });
+        if (d.ok) { bk.reset(); other.hidden = true; token = null; }
+        done(d.ok ? d.message : d.error.message);
+      } catch (err) { done('Κάτι δεν πήγε καλά με την αποστολή. Δοκιμάστε ξανά ή καλέστε μας στο 6945 303 729.'); }
+      btn.disabled = false; btn.textContent = 'Αποστολή';
     });
   }
   // hero carousel
