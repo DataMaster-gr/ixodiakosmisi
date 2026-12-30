@@ -555,7 +555,7 @@ HERO_ALT = {
     "diakosmisi": "Αίθουσα δεξίωσης με καμάρες LED, disco ball και φωτορυθμικά την ώρα της ανθοδέσμης",
     "fotismos": "Η νύφη χορεύει με τους καλεσμένους σε πίστα με φωτισμό LED και χρωματιστά φώτα",
     "parti": "Οι φίλοι σηκώνουν τον γαμπρό στους ώμους σε βραδινό πάρτι κάτω από φωτάκια",
-    "genethlia": "Στήσιμο DJ για πάρτι γενεθλίων σε ταράτσα με μπαλόνια και θέα την Ακρόπολη",
+    "genethlia": "Παρέα χορεύει με τα χέρια ψηλά ανάμεσα σε μπαλόνια και κομφετί",
     "vaftisi": "Συντριβάνια ψυχρής φλόγας στην πίστα αίθουσας, με το σταντ του DJ στο πλάι",
     "ypiresies": "Γεμάτη πίστα σε υπαίθρια δεξίωση, με disco ball, φωτορυθμικά σε truss και μπουρμπουλήθρες",
     "fotografos": "Πρώτος χορός σε αίθουσα δεξίωσης μέσα σε καπνό ξηρού πάγου",
@@ -756,7 +756,7 @@ def photo_strip(slug, h="Από τις εκδηλώσεις μας"):
 HERO_FOCUS = {  # object-position of the hero photo where the subject is off-centre
     "pyrotexnimata": "55% 50%", "enaeria-pyrotexnimata": "50% 40%", "gamos": "50% 75%",
     "live-mousiki": "50% 35%", "dj-ixitiki-kalypsi": "50% 60%",
-    "ypiresies": "50% 45%", "genethlia": "60% 55%",
+    "ypiresies": "50% 45%", "genethlia": "50% 35%",
     "fotografos": "70% 50%", "catering": "50% 40%", "mousika-paixnidia-karaoke": "50% 55%",
     "diakosmisi": "45% 50%", "vaftisi": "50% 60%", "paketa": "62% 55%", "portfolio": "40% 62%", "photobooth": "60% 25%", "animater": "55% 45%",
     "provoli-projector-othones": "50% 45%", "etairikes-ekdiloseis": "60% 70%", "fotismos": "50% 40%", "parti": "70% 45%",
@@ -824,7 +824,7 @@ def hero_fig(slug, alt):
 
 def svc_hero(slug, cr, h1, lead, quote_href="kratisi.html", alt=None):
     fig = hero_fig(slug, alt or HERO_ALT.get(slug) or h1)
-    return f'''<section class="hero sub{" tall" if slug in STRIP_FIT else ""}"><div class="slides">{fig}</div><div class="shade"></div>
+    return f'''<section class="hero sub{" tall" if slug in STRIP_FIT or slug == "genethlia" else ""}"><div class="slides">{fig}</div><div class="shade"></div>
 <div class="in">{crumbs_html(cr)}<h1>{h1}</h1><p class="lead">{lead}</p>
 <div class="ctas"><a class="btn btn-p" href="tel:{PHONE}">{ic("phone","")}Καλέστε μας</a><a class="btn btn-g" href="{quote_href}">Κράτηση online</a></div></div></section>'''
 
