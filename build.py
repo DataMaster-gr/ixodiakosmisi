@@ -575,7 +575,7 @@ HERO_ALT = {
     "fotismos": "Γεμάτη πίστα κάτω από disco ball, μωβ δέσμη φωτός και φωτορυθμικά σε truss",
     "parti": "Καλεσμένοι χορεύουν μέσα σε μπουρμπουλήθρες καπνού κάτω από disco ball",
     "paidiko-parti": "Κουτί σε σχήμα καρδιάς γεμάτο πολύχρωμα γυαλιά για πάρτι",
-    "ekdiloseis-syllogon-sxoleion": "Το στήσιμο του DJ με laptop και φωτορυθμικά πάνω από τη γεμάτη πίστα σε χριστουγεννιάτικη γιορτή σχολείου",
+    "ekdiloseis-syllogon-sxoleion": "Κονσόλα DJ, laptop, ηχείο και φωτορυθμικά σε υπαίθριο χώρο με θέα την πόλη στο ηλιοβασίλεμα",
     "epoxiaka": "Ο Άγιος Βασίλης με τους τάρανδους δίπλα στο στολισμένο δέντρο, και τα παιδιά στην πίστα της χριστουγεννιάτικης γιορτής",
     # 2026-12-30 set (folder "ekdiloseis" from the customer)
     "gamos": "Πρώτος χορός νεόνυμφων κάτω από disco ball, δίπλα στα φωτεινά γράμματα Just Married",
@@ -719,6 +719,7 @@ PHOTOS = {
     "provoli-just-married": "Προβολή «Just Married» σε κουρτίνα πάνω από καλεσμένους που χορεύουν",
     "provoli-trapezi": "Φωτογραφία του ζευγαριού προβάλλεται σε κουρτίνα πίσω από το τραπέζι των νεόνυμφων",
     "provoleas-desmi": "Προτζέκτορας σε σκοτεινό χώρο με φωτεινή δέσμη από τον φακό",
+    "sxoleio-dj-pista": "Το στήσιμο του DJ με laptop και φωτορυθμικά πάνω από τη γεμάτη πίστα σε χριστουγεννιάτικη γιορτή σχολείου",
     "mousikes-karekles": "Παιδιά παίζουν μουσικές καρέκλες σε αυλή και σε υπαίθρια γιορτή",
     "dielkystinda": "Παιδιά τραβούν το σχοινί στη διελκυστίνδα, πάνω στο γρασίδι",
     "limbo-kipos": "Παρέα με χαβανέζικα πουκάμισα παίζει λίμπο σε κήπο",
@@ -799,14 +800,14 @@ PAGE_PHOTOS = {  # photo strip under the text of a page
     "provoli-projector-othones": ["provoli-just-married", "provoli-trapezi", "provoleas-desmi"],
     "fotografos": ["xeria-ekklisaki", "nyfika-papoutsia", "katarraktis-zevgari", "enaeria-nyfi"],
     "outdoor-party": ["outdoor-tourta-kipos", "outdoor-kipos-trapezia", "outdoor-omprela"],
-    "ekdiloseis-syllogon-sxoleion": ["sxoleio-dj-gymnastirio", "sxoleio-xristougenna"],
+    "ekdiloseis-syllogon-sxoleion": ["sxoleio-dj-pista", "sxoleio-dj-gymnastirio", "sxoleio-xristougenna"],
     "gender-reveal": ["gender-reveal-zevgari", "gender-reveal-komfeti", "gender-reveal-cupcakes"],
 }
 STRIP_WIDE = {}  # {page: {landscape photos over two columns}}, for the strips that are not in STRIP_FIT
 # Pages with the photos the customer sent (folders "ekdiloseis" and "ypiresies", 2026-12-30): shown uncropped, in one row on computers.
 # A list of lists in PAGE_PHOTOS = several rows.
 STRIP_ALT = {("etairikes-ekdiloseis", "dj-paidiko"): "Κονσόλα DJ με πικάπ και ακουστικά, έτοιμη για εταιρική εκδήλωση"}
-STRIP_FIT = {"gamos", "genethlia", "vaftisi", "paidiko-parti", "etairikes-ekdiloseis", "parti", "gender-reveal",
+STRIP_FIT = {"gamos", "ekdiloseis-syllogon-sxoleion", "genethlia", "vaftisi", "paidiko-parti", "etairikes-ekdiloseis", "parti", "gender-reveal",
              "dj-ixitiki-kalypsi", "enaeria-pyrotexnimata", "live-mousiki", "diakosmisi", "bar", "catering", "outdoor-party", "animater", "photobooth", "mousika-paixnidia-karaoke", "provoli-projector-othones"}
 # Service pages with a new header photo of the customer (same date): a taller header on very big screens, like the event pages.
 TALL = STRIP_FIT - {"dj-ixitiki-kalypsi"} | {"pyrotexnimata", "fotismos"}
@@ -836,7 +837,7 @@ HERO_FOCUS = {  # object-position of the hero photo where the subject is off-cen
     "fotografos": "70% 50%", "catering": "50% 48%", "mousika-paixnidia-karaoke": "50% 30%",
     "diakosmisi": "50% 85%", "vaftisi": "55% 90%", "paketa": "62% 55%", "portfolio": "40% 62%", "photobooth": "50% 47%", "animater": "55% 45%",
     "provoli-projector-othones": "50% 78%", "etairikes-ekdiloseis": "55% 92%", "fotismos": "50% 30%", "parti": "70% 45%",
-    "epikoinonia": "50% 45%", "outdoor-party": "50% 75%", "bar": "50% 40%", "ekdiloseis-syllogon-sxoleion": "50% 55%", "epoxiaka": "50% 60%", "gender-reveal": "50% 32%", "paidiko-parti": "60% 60%",
+    "epikoinonia": "50% 45%", "outdoor-party": "50% 75%", "bar": "50% 40%", "ekdiloseis-syllogon-sxoleion": "50% 62%", "epoxiaka": "50% 60%", "gender-reveal": "50% 32%", "paidiko-parti": "60% 60%",
 }
 def _same_file(p, q):
     d = os.path.dirname(os.path.abspath(__file__))
